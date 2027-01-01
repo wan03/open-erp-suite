@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rental_reminder_step_list" model="ir.ui.view">
+        <field name="name">rental.reminder.step.list</field>
+        <field name="model">rental.reminder.step</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="days" />
+                <field name="mail_template_id" />
+                <field name="create_activity" />
+                <field name="active" widget="boolean_toggle" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="show"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="rental_reminder_step_action" model="ir.actions.act_window">
+        <field name="name">Overdue reminder steps</field>
+        <field name="path">rental_reminder_steps</field>
+        <field name="res_model">rental.reminder.step</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+</odoo>

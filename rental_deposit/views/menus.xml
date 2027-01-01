@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R110: Rentals > Invoicing > Deposits -->
+    <menuitem
+        id="menu_rental_deposits"
+        name="Deposits"
+        parent="rental_base.menu_customer_invoices"
+        action="rental_deposit_action"
+        sequence="30"
+        groups="sales_team.group_sale_salesman,stock.group_stock_user,account.group_account_invoice"
+    />
+</odoo>

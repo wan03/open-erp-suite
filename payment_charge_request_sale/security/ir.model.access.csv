@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_payment_charge_assign_order_salesman,payment.charge.assign.order salesman,model_payment_charge_assign_order,sales_team.group_sale_salesman,1,1,1,0
+access_payment_charge_assign_order_invoice,payment.charge.assign.order invoicing,model_payment_charge_assign_order,account.group_account_invoice,1,1,1,0

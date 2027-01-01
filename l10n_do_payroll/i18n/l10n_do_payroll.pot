@@ -1,0 +1,2982 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_payroll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 22:02+0000\n"
+"PO-Revision-Date: 2026-12-31 22:02+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid "%(count)s payslips confirmed."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid ""
+"%(employee)s already has a confirmed payslip for this period: %(number)s."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/computation.py:0
+msgid ""
+"%(employee)s does not contribute to Social Security (foreign worker without "
+"residence)."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/computation.py:0
+msgid "%(employee)s has no NSS; the TSS will identify them by their cédula."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/computation.py:0
+msgid ""
+"%(employee)s only has a passport but contributes to Social Security: check "
+"their NSS."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid ""
+"%(rule)s (%(code)s): the credit account is the placeholder %(account)s; use "
+"the account where the company books advances."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.actions.report,print_report_name:l10n_do_payroll.report_volante_pago
+msgid "'Volante - %s' % (object.number or '')"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:mail.template,body_html:l10n_do_payroll.mail_template_volante_pago
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p>\n"
+"        Hello <t t-out=\"object.employee_id.name or ''\"/>,\n"
+"    </p>\n"
+"    <p>\n"
+"        Your pay stub <t t-out=\"object.number or ''\"/> for the period from\n"
+"        <t t-out=\"format_date(object.date_from) if object.date_from else ''\"/> to\n"
+"        <t t-out=\"format_date(object.date_to) if object.date_to else ''\"/> is attached.\n"
+"    </p>\n"
+"    <p>\n"
+"        <t t-out=\"object.company_id.name or ''\"/>\n"
+"    </p>\n"
+"</div>\n"
+"        "
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid "<strong>Accounts to review:</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Company</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Department</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Employee</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Hire date</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Job position</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>NSS</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Net pay</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Number</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Pay date</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>Period</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "<strong>RNC</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid "<strong>Still empty:</strong>"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_reversed
+msgid "A confirmed refund reverses this payslip."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/employee_data.py:0
+msgid "A credit is a positive amount."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/employee_data.py:0
+msgid "A dependant cannot end before the day it starts."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter__l10n_do_figure
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_figure
+msgid ""
+"A legal figure of Dominican payroll: each version needs a source, and only "
+"payroll managers change it."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_payslip.py:0
+msgid ""
+"A monthly payslip covers one calendar month, from its first day to its last."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_salary_rule_view_form
+msgid ""
+"A pay item of a Dominican structure needs every one of these set, so that "
+"its tax and contribution treatment is known."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid "A pending version has no value yet (%(code)s)."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid ""
+"A provisional figure was used: «%(name)s» from %(date)s (%(src)s). Check "
+"whether the final figure has been published."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_afp
+msgid "AFP (employee)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_afp_pat
+msgid "AFP (employer)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_afp_base
+msgid "AFP contribution base"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid "Accounting"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__accounts_to_review
+msgid "Accounts to review"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_dependant
+msgid "Additional dependant"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_dep
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__l10n_do_dependant_ids
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_dependant_count
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_employee_view_form
+msgid "Additional dependants"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_dependant_charge
+msgid "Additional dependants' charge"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__adviser_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__adviser
+msgid "Advised by"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__adviser_role
+msgid "Adviser's role"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_other_employer__agent_id
+msgid "Agent"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_altered
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form_control
+msgid "Altered"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.actions.act_window,name:l10n_do_payroll.action_altered_payslips
+#: model:ir.ui.menu,name:l10n_do_payroll.menu_altered_payslips
+msgid "Altered payslips"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d2_siempre
+msgid "Always: SFS, AFP and SRL are computed on the company's minimum wage"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__amount
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__amount
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "Amount"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d10_proporcional
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d10_segunda_quincena
+msgid "An operating choice, not a legal one (our design)."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d6_anualizar_todo
+msgid ""
+"Annualise everything: the month's taxable pay, irregular items included, × "
+"12, scale, ÷ 12"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_withholding_agent__kind__otro_agente
+msgid "Another employer is the single withholding agent"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/decision.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__answer_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.decision_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.decision_view_list
+msgid "Answer"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__answer_in_force_id
+msgid "Answer in force"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.decision_answer_view_form
+msgid "Answer to a legal decision"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_decision_answer
+msgid "Answer to a payroll decision"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__answered
+msgid "Answered"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__answer_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.decision_view_form
+msgid "Answers"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/decision.py:0
+msgid "Answers to legal decisions are kept as history and cannot be deleted."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/decision.py:0
+msgid ""
+"Answers to legal decisions are not edited. Record a new answer from the date"
+" it applies."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__date_from
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__date_from
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__date_from
+msgid "Applies from"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_tss_base__d7
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_tss_field__d7
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_tss_base__d7
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_tss_field__d7
+msgid "As decision D7 says"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d9_tal_cual
+msgid ""
+"As reported: the amount reported by the other employer is added as it is"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__attachment_ids
+msgid "Attachments"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__balance
+msgid "Balance"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_cred_ir13
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_isr_credit__credit_type__saldo_favor_ir13
+msgid "Balance in favour (IR-13)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_credit_ir13
+msgid "Balance in favour applied"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule.category,name:l10n_do_payroll.category_bases
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form
+msgid "Bases"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_bracket_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid "Brackets"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d1_dias_calendario
+msgid ""
+"By calendar days: monthly salary × calendar days paid ÷ days of the month"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d1_dias_2383
+msgid ""
+"By days on 23.83: monthly salary ÷ 23.83 × working days paid (Monday to "
+"Friday 1, Saturday 0.5), at most the monthly salary"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d1_horas
+msgid ""
+"By hours: monthly salary × paid scheduled hours ÷ scheduled hours of the "
+"month"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.holiday_load_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.payslip_reverse_view_form
+msgid "Cancel"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_check_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form
+msgid "Checks"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_dependant__relationship__child
+msgid "Child over 21, or over 18 and not studying"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/holiday.py:0
+msgid "Choose the working schedules."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_employee__l10n_do_contributes
+msgid ""
+"Clear it only for a foreign worker without legal residence: such a worker is"
+" registered with the TSS and pays ISR and INFOTEP, but no SFS, AFP or SRL."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__code
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_option__code
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_check__code
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__code
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__code
+msgid "Code"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_com
+msgid "Commissions"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_other_employer__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__company_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid "Company"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d4_completo
+msgid "Company policy (Labour Code art. 50)."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__size
+msgid "Company size (CNS)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_run_view_form
+msgid "Confirm payslips"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form_control
+msgid "Confirmation"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/decision.py:0
+#: code:addons/l10n_do_payroll/models/figure.py:0
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_payslip_count
+msgid "Confirmed payslips"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_affected_payslip_count
+msgid "Confirmed payslips in later periods"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_payslip_count
+msgid "Confirmed payslips that used this version."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__affected_payslip_count
+msgid "Confirmed payslips with another answer"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__l10n_do_contributes
+msgid "Contributes to Social Security"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_tss_field__salary
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_tss_field__salary
+msgid "Contributory salary"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_correction_ids
+msgid "Corrected by"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid "Corrected payslip"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_corrects_id
+msgid "Corrects"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "Corrects pay stub %(number)s"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip_line__l10n_do_ordinary
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_salary_rule__l10n_do_ordinary
+msgid "Counts as ordinary salary for the Christmas salary and severance."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_line__l10n_do_infotep_base
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__l10n_do_infotep_base
+msgid "Counts for the INFOTEP base"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_line__l10n_do_tss_base
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__l10n_do_tss_base
+msgid "Counts for the TSS base"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form_control
+msgid "Create corrected payslip"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_option__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday_load__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_other_employer__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_check__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_reverse__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_option__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday_load__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_other_employer__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_check__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_reverse__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__credit_id
+msgid "Credit"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_id_type__cedula
+msgid "Cédula"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_partner__dgii
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_partner__dgii
+msgid "DGII"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d9_neto_tss
+msgid "DGII IR-3 guide: the base excludes AFP and SFS."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d8_reembolsar
+msgid "DGII guide 25: the employer refunds it."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d8_compensar
+msgid "DGII guide 25; Law 179-09 as amended by Law 30-26 art. 26."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__dgii_partner_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_res_company__l10n_do_dgii_partner_id
+msgid "DGII partner"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__dgii_reference
+msgid "DGII reference"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d5_no
+msgid ""
+"DGII's IR-3 guide excludes only the AFP and SFS contributions from the base."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday__date
+msgid "Date"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__decision_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_option__decision_id
+msgid "Decision"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__decision_code
+msgid "Decision code"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_payslip_decision
+msgid "Decision used by a payslip"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_decision_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form
+msgid "Decisions used"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule.category,name:l10n_do_payroll.category_deductions
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "Deductions"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_department
+msgid "Department"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_view_form
+msgid "Description"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_department__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_leave_type__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payroll_structure__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_input__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_line__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_worked_days__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule_category__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_version__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_option__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday_load__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_other_employer__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_check__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_locked__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_reverse__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_res_company__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_id_number
+msgid "Document number"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll.decision_d5
+msgid "Does the charge for additional dependants reduce the ISR base?"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__l10n_do_figure
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_figure
+msgid "Dominican legal figure"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payroll_structure__l10n_do_kind
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_employee_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_salary_rule_view_form
+msgid "Dominican payroll"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_leave_type__l10n_do_work_entry_code
+msgid "Dominican payroll code"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_payslip.py:0
+msgid ""
+"Dominican payroll is computed only for companies of the Dominican Republic "
+"whose currency is DOP."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/setup.py:0
+#: model:ir.actions.server,name:l10n_do_payroll.action_setup
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_setup
+#: model:ir.ui.menu,name:l10n_do_payroll.menu_setup
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid "Dominican payroll settings"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.actions.server,name:l10n_do_payroll.cron_verify_integrity_ir_actions_server
+msgid "Dominican payroll: verify the integrity of payslips"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_structure_kind
+msgid "Dominican structure"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_decision__stopped_payslip_count
+msgid ""
+"Draft payslips of the company that cannot be computed because this decision "
+"has no answer."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.constraint,message:l10n_do_payroll.constraint_l10n_do_payroll_decision_code_unique
+msgid "Each decision has one code."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid "Each version of a legal figure needs its source (%(code)s)."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule.category,name:l10n_do_payroll.category_earnings
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.report_volante_pago_document
+msgid "Earnings"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_cred_ir18
+msgid "Education credit (IR-18)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_credit_ir18
+msgid "Education credit applied"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_reemb
+msgid "Education credit refund"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_isr_credit__credit_type__gastos_educativos_ir18
+msgid "Education expenses (IR-18)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_employee
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__employee_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__employee_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__employee_id
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_partner__employee
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_partner__employee
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form
+msgid "Employee"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_version
+msgid "Employee Contract"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule.category,name:l10n_do_payroll.category_employer
+msgid "Employer contributions"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_costo_pat
+msgid "Employer cost"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__date_end
+msgid "End date"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_payslip_check__severity__error
+msgid "Error"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_error_count
+msgid "Errors"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_isr__exempt
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_isr__exempt
+msgid "Exempt"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_tss_field__exempt
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_tss_field__exempt
+msgid "Exempt income"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_exempt_income
+msgid "Exempt income by TSS code"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_line__l10n_do_exempt_code
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__l10n_do_exempt_code
+msgid "Exempt income code"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_line__l10n_do_tss_field
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__l10n_do_tss_field
+msgid "Field of the TSS file"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__parameter_name
+msgid "Figure"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_payslip_figure
+msgid "Figure used by a payslip"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid "Figure version"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_figure_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form
+msgid "Figures used"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_fingerprint
+msgid "Fingerprint"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "First fortnight"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__fixed_amount
+msgid "Fixed amount"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_decision_answer__adviser_role
+msgid "For example: external accountant."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_kind__fortnightly
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_structure_kind__fortnightly
+msgid "Fortnightly"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__fortnight_answer_id
+msgid "Fortnightly method (D10)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/setup.py:0
+msgid "Fortnightly method (decision D10)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid "Fortnightly pay"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_payslip.py:0
+msgid ""
+"Fortnightly payslips run from the 1st to the 15th and from the 16th to the "
+"last day of the month."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__amount_from
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__date_from
+msgid "From"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/employee_data.py:0
+msgid "Give the RNC of the employer that withholds the ISR."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid "Give the reason for reversing the payslip."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d4_mitad
+msgid "Half the salary"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday_load__holiday_ids
+msgid "Holidays"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll.decision_d9
+msgid ""
+"How are other employers' pay amounts added to the ISR base when this company"
+" is the single withholding agent?"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll.decision_d6
+msgid ""
+"How is ISR withheld in a month with irregular pay (incentives, bonuses, "
+"overtime)?"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll.decision_d1
+msgid ""
+"How is a monthly salary paid for part of a month (hire, exit, salary change,"
+" unpaid leave)?"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll.decision_d8
+msgid ""
+"How is an education-expense credit notified by the DGII (IR-18) given to the"
+" employee?"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_department__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_leave_type__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payroll_structure__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_input__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_line__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_worked_days__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule_category__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_version__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_option__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday_load__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_other_employer__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_check__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_locked__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_reverse__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_res_company__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_infotep
+msgid "INFOTEP"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_base_infotep
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_base_infotep
+msgid "INFOTEP base"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_line__l10n_do_isr
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__l10n_do_isr
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form
+msgid "ISR"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_base_isr
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_base_isr
+msgid "ISR base of the month"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_isr_bruto
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_isr_before_credits
+msgid "ISR before credits"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_isr_credit
+msgid "ISR credit"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_payslip_credit
+msgid "ISR credit used by a payslip"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__l10n_do_credit_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_employee_view_form
+msgid "ISR credits"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_credit_use_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form
+msgid "ISR credits used"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule.category,name:l10n_do_payroll.category_isr_detail
+msgid "ISR detail"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_isr_bracket
+msgid "ISR scale bracket"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_isr
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_isr_withheld
+msgid "ISR withheld"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_withholding_agent
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__l10n_do_withholding_agent_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_employee_view_form
+msgid "ISR withholding agent"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_id_type
+msgid "Identity document"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_inc
+msgid "Incentives and bonuses"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip_line__l10n_do_irregular
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_salary_rule__l10n_do_irregular
+msgid ""
+"Incentives, bonuses, overtime and other pay that is not paid every month: "
+"decision D6 says how its ISR is withheld."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_payslip_check__severity__info
+msgid "Information"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_line__l10n_do_irregular
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__l10n_do_irregular
+msgid "Irregular pay"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll.decision_d7
+msgid ""
+"Is statutory vacation pay part of the salary that contributes to the TSS?"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll.decision_d2
+msgid ""
+"Is there a minimum contribution base (Law 87-01 art. 57: the minimum "
+"contributory salary is one legal minimum wage)?"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d1_horas
+msgid ""
+"Labour Code art. 192: the salary pays the work done; public holidays are "
+"paid rest (art. 165)."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d4_mitad
+msgid ""
+"Labour Code art. 239: the employer pays half the salary and the social "
+"insurer the other half."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d3_completo
+msgid ""
+"Labour Code art. 50 allows a contract or collective agreement to provide it."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d3_nada
+msgid ""
+"Labour Code arts. 50 and 51.6: suspension frees the employer from paying; "
+"Law 87-01 art. 131: the SFS pays a subsidy from the 4th day."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_setup__size__grande
+msgid "Large"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_option__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday_load__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_other_employer__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_check__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_reverse__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_option__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday_load__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_other_employer__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_check__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_reverse__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_integrity_date
+msgid "Last integrity check"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d3_tres_dias
+msgid "Law 87-01 art. 131."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d4_nada
+msgid ""
+"Law 87-01 art. 132: the SFS maternity subsidy of 14 weeks frees the employer"
+" from paying the salary of Labour Code art. 239."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d2_ninguno
+msgid "Law 87-01 art. 57 does not say who applies the minimum."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d2_siempre
+msgid "Law 87-01 art. 57, literal reading."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__amount_to
+msgid "Leave at zero for the last bracket."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_date_to
+msgid ""
+"Leave empty when the figure stays until a new version replaces it. Yearly "
+"figures end on 31 December, so that a later payslip never takes them "
+"silently."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.decision_view_form
+msgid "Legal decision"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.actions.act_window,name:l10n_do_payroll.action_decisions
+#: model:ir.ui.menu,name:l10n_do_payroll.menu_decisions
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid "Legal decisions"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_view_form
+msgid "Legal figure"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.actions.act_window,name:l10n_do_payroll.action_figures
+#: model:ir.ui.menu,name:l10n_do_payroll.menu_figures
+msgid "Legal figures"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.decision_answer_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid "List them"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.actions.act_window,name:l10n_do_payroll.action_holiday_load
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.holiday_load_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid "Load holidays"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_holiday_load
+msgid "Load public holidays"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d6_marginal
+msgid ""
+"Marginal: the regular pay is annualised; the irregular items add tax(12 × "
+"regular + irregular) − tax(12 × regular) in the month"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.leave.type,name:l10n_do_payroll.leave_type_maternity
+msgid "Maternity leave"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_setup__size__mediana
+msgid "Medium"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_check__message
+msgid "Message"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_setup__size__micro
+msgid "Micro"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid "Minimum wage"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__l10n_do_min_wage_warning
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_version__l10n_do_min_wage_warning
+msgid "Minimum wage warning"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_kind__monthly
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_structure_kind__monthly
+msgid "Monthly"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_other_employer__monthly_pay
+msgid "Monthly pay"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_option__name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday__name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_other_employer__name
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__name
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_view_form
+msgid "Name"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__condition
+msgid "Needed when"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d9_neto_tss
+msgid ""
+"Net of TSS: the employee's SFS and AFP on that amount, at the rates and caps"
+" in force, are deducted first; the caps apply to the other employers' pay "
+"alone"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_neto
+#: model:hr.salary.rule.category,name:l10n_do_payroll.category_net
+msgid "Net pay"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_infotep_base__no
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_irregular__no
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_ordinary__no
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_tss_base__no
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_infotep_base__no
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_irregular__no
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_ordinary__no
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_tss_base__no
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d5_no
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d7_no
+msgid "No"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d1_dias_calendario
+msgid "No official source was found; common market practice."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.actions.act_window,help:l10n_do_payroll.action_altered_payslips
+msgid "No payslip changed after its confirmation."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_partner__none
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_tss_field__none
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_partner__none
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_tss_field__none
+msgid "None"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d2_ninguno
+msgid ""
+"None: the payroll uses the actual base and leaves the minimum to the TSS "
+"notice"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_note
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid "Note"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__note
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.decision_answer_view_form
+msgid "Notes"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d4_nada
+msgid "Nothing"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d3_nada
+msgid "Nothing for the days of leave"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__date_notified
+msgid "Notified on"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_view_search
+msgid "Of the company"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__base_time_parameter_version__l10n_do_state__oficial
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_payslip_figure__state__oficial
+msgid "Official"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_state
+msgid ""
+"Official: published by the authority. Provisional: expected to change; used "
+"with a warning. Pending: a change is known but its value is not published; "
+"payslips that need it stop."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d8_compensar
+msgid ""
+"Offset: it reduces the employee's ISR withholding month by month until used "
+"up"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_setup__posting_mode__run
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__res_company__l10n_do_payroll_posting__run
+msgid "One entry per pay run"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_setup__posting_mode__payslip
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__res_company__l10n_do_payroll_posting__payslip
+msgid "One entry per payslip"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid "Only a confirmed payslip that is not reversed yet can be reversed."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid "Only a reversed payslip can be corrected."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid "Only payroll managers can change legal figures."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/setup.py:0
+msgid "Only payroll managers can change the payroll settings."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/holiday.py:0
+msgid "Only payroll managers can load public holidays."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid "Only payroll managers can reverse a payslip."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_employee.py:0
+msgid ""
+"Only payroll managers can set a reason for paying less than the minimum "
+"wage."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "Only payroll officers and managers send payslips."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_withholding_agent__kind__unico_empleador
+msgid "Only this employer"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__option_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__option_code
+msgid "Option"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__option_in_force_id
+msgid "Option in force"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__option_name
+msgid "Option name"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_decision_option
+msgid "Option of a payroll decision"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__option_ids
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__decision_option_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.decision_view_form
+msgid "Options"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_line__l10n_do_ordinary
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__l10n_do_ordinary
+msgid "Ordinary salary"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_dependant__relationship__other
+msgid "Other"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_desc
+msgid "Other deductions"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_other_employer
+msgid "Other employer of an employee"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__other_employer_ids
+msgid "Other employers"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__other_pay
+msgid "Other employers' monthly pay"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_other_employers_pay
+msgid "Other employers' pay"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_other_pay_total
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_tss_field__other
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_tss_field__other
+msgid "Other remuneration"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_setup__sector__otro_sector
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__res_company__l10n_do_payroll_sector__otro_sector
+msgid "Other sector (own minimum wage)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_otr
+msgid "Other taxable pay"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d2_proporcional
+msgid ""
+"Our reading of Law 87-01 art. 57 with the sixth point of resolution "
+"CNS-01-2025 on part time."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_isr__outside
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_isr__outside
+msgid "Outside the ISR base"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__amount_over
+msgid "Over"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_hex
+msgid "Overtime"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_dependant__relationship__parent
+msgid "Parent"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_dependant__relationship__parent_in_law
+msgid "Parent-in-law"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_payslip_locked
+msgid "Part of a payslip locked once confirmed"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_line__l10n_do_partner
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_salary_rule__l10n_do_partner
+msgid "Partner of the entry"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_id_type__pasaporte
+msgid "Passport"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid "Pay run %(run)s"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+#: model:ir.actions.report,name:l10n_do_payroll.report_volante_pago
+msgid "Pay stub"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_department__l10n_do_analytic_account_id
+msgid "Payroll analytic account"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__journal_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_res_company__l10n_do_payroll_journal_id
+msgid "Payroll journal"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_decision
+msgid "Payroll legal decision"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/setup.py:0
+msgid "Payroll settings"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/setup.py:0
+msgid "Payroll settings saved."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:mail.template,name:l10n_do_payroll.mail_template_volante_pago
+msgid "Payroll: pay stub"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_payslip
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_check__payslip_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__payslip_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__payslip_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__payslip_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_reverse__payslip_id
+msgid "Payslip"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_payslip_run
+msgid "Payslip Batches"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_payslip_input
+msgid "Payslip Input"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_payslip_line
+msgid "Payslip Line"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_payslip_worked_days
+msgid "Payslip Worked Days"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_payslip_check
+msgid "Payslip check"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid "Payslip of %(employee)s"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_review_date
+msgid "Payslips from this date on warn that the figure should be checked."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid "Payslips not confirmed because of errors"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid "Payslips to review"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_error_count
+msgid "Payslips with errors"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip_run__l10n_do_warning_count
+msgid "Payslips with warnings"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__base_time_parameter_version__l10n_do_state__pendiente
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_payslip_figure__state__pendiente
+msgid "Pending"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__posting_mode
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_res_company__l10n_do_payroll_posting
+msgid "Posting mode"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_setup__sector__privado_no_sectorizado
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__res_company__l10n_do_payroll_sector__privado_no_sectorizado
+msgid "Private, non-sectorised"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d10_proporcional
+msgid ""
+"Proportional: the first fortnight withholds half of the month projected from"
+" it; the second withholds the rest of the month"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d2_proporcional
+msgid ""
+"Proportional: the minimum is reduced for part-time hours and for the part of"
+" the month worked"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__base_time_parameter_version__l10n_do_state__provisional
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_payslip_figure__state__provisional
+msgid "Provisional"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_holiday
+msgid "Public holiday"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.actions.act_window,name:l10n_do_payroll.action_holidays
+#: model:ir.ui.menu,name:l10n_do_payroll.menu_holidays
+msgid "Public holidays"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__question
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__decision_question
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.decision_answer_view_form
+msgid "Question"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_other_employer__rnc
+msgid "RNC"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_agent_rnc
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__agent_rnc
+msgid "RNC of the withholding agent"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__rate
+msgid "Rate (%)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_reverse__reason
+msgid "Reason"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__l10n_do_min_wage_exception
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_version__l10n_do_min_wage_exception
+msgid "Reason for the minimum wage exception"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_reversal_reason
+msgid "Reason for the reversal"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_answer__user_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_decision__user_id
+msgid "Recorded by"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.decision_answer_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.decision_answer_view_list
+msgid "Recorded on"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_payslip_credit__use__isr
+msgid "Reduces the ISR"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d8_reembolsar
+msgid "Refund: it is paid in full on the next payslip as a non-taxable refund"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_payslip_credit__use__refund
+msgid "Refunded"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d6_anualizar_todo
+msgid ""
+"Regulation 139-98 art. 65 and its paragraph: other payments are added to the"
+" salary for the month's withholding."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__kind
+msgid ""
+"Regulation 139-98 art. 73: when the employee has several employers, one of "
+"them withholds the ISR on the sum of the pay."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d1_dias_2383
+msgid ""
+"Regulation 258-93 art. 32 d, daily rate; 23.83 = 5.5 days × 52 weeks ÷ 12 "
+"months (our inference)."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__relationship
+msgid "Relationship"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.ui.menu,name:l10n_do_payroll.menu_reports
+msgid "Reports"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_setup__size
+msgid ""
+"Resolution CNS-01-2025 classifies companies by number of workers or by gross"
+" yearly sales; when the two give different tiers, the higher one applies. "
+"Choose the tier: the module does not compute it."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "Reversal of pay stub %(number)s"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form_control
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.payslip_reverse_view_form
+msgid "Reverse"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_l10n_do_payroll_payslip_reverse
+msgid "Reverse a payslip"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.payslip_reverse_view_form
+msgid "Reverse payslip"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_reversed
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form_control
+msgid "Reversed"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_review_date
+msgid "Review from"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_sfs
+msgid "SFS (employee)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_sfs_pat
+msgid "SFS (employer)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_sfs_base
+msgid "SFS contribution base"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_fingerprint
+msgid ""
+"SHA-256 of the payslip's employee, dates, structure and lines, taken when it"
+" was confirmed."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_srl
+msgid "SRL"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_srl_base
+msgid "SRL contribution base"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__srl_rate
+msgid "SRL rate (%)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_sal
+msgid "Salary"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_salary_rule
+msgid "Salary Rule"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_salary_rule_category
+msgid "Salary Rule Category"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_payroll_structure
+msgid "Salary Structure"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_ant
+msgid "Salary advance"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/computation.py:0
+msgid "Salary below the minimum with a recorded exception: %(reason)s."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_sal_lm
+msgid "Salary during maternity leave (50 %)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__sector
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_res_company__l10n_do_payroll_sector
+msgid "Salary sector"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid "Save"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+msgid "Second fortnight"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d10_segunda_quincena
+msgid ""
+"Second fortnight: the first fortnight withholds nothing; the second "
+"withholds the whole month"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__min_wage_company
+msgid "Sector minimum wage"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_run_view_form
+msgid "See them"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/document.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form_control
+msgid "Send pay stub"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__sequence
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_option__sequence
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_check__severity
+msgid "Severity"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_view_search
+msgid "Shared"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_shipped
+msgid "Shipped"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_employee__l10n_do_min_wage_warning
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_version__l10n_do_min_wage_warning
+msgid ""
+"Shown when the wage is below the company's minimum wage in force on the "
+"version's start date."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.leave.type,name:l10n_do_payroll.leave_type_sick
+msgid "Sick leave"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__kind
+msgid "Situation"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_setup__size__pequena
+msgid "Small"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_source
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday__source
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__source
+msgid "Source"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_source_url
+msgid "Source URL"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__srl_source
+msgid "Source of the SRL rate"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__min_wage_source
+msgid "Source of the sector minimum wage"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__size_source
+msgid "Source of the size tier"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_option__basis
+msgid "Source or basis"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_res_company__l10n_do_dgii_partner_id
+msgid "Stands for the DGII in entries."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_res_company__l10n_do_tss_partner_id
+msgid "Stands for the TSS in entries."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_dependant__date_start
+msgid "Start date"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_state
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__state
+msgid "State"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__missing_items
+msgid "Still empty"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision__stopped_payslip_count
+msgid "Stopped draft payslips"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_partner__tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_partner__tss
+msgid "TSS"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_base_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_base_tss
+msgid "TSS base"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_leave_type__l10n_do_tss_change_code
+msgid "TSS change code"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d7_no
+msgid ""
+"TSS frequently asked questions, definition of other remuneration, which also"
+" lists statutory vacation."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d7_si
+msgid ""
+"TSS frequently asked questions, definition of the salary that contributes to"
+" social security (ordinary salary, commissions and statutory vacation)."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d9_tal_cual
+msgid ""
+"TSS frequently asked questions, field for pay from other agents; Regulation "
+"139-98 art. 73."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_employee__l10n_do_tss_income_type
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_version__l10n_do_tss_income_type
+msgid "TSS income type"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__tss_partner_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_res_company__l10n_do_tss_partner_id
+msgid "TSS partner"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter__l10n_do_scale
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_scale
+msgid "Tax scale"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_isr__taxable
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_isr__taxable
+msgid "Taxable"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_isr_credit__balance
+msgid "The amount less what confirmed payslips used of it."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid ""
+"The brackets of the scale must be ascending, each one starting where the "
+"previous one ends, and only the last one without a top."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d5_si
+msgid ""
+"The charge is a health insurance (SFS) per capita that the TSS deducts from "
+"the worker."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip_line__l10n_do_exempt_code
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_salary_rule__l10n_do_exempt_code
+msgid "The code of the exempt income in the TSS file, for example 02."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_leave_type__l10n_do_tss_change_code
+msgid ""
+"The code of this leave in the changes reported to the TSS, for example LV, "
+"LD or LM."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_leave_type__l10n_do_work_entry_code
+msgid ""
+"The code of this leave in the worked days of Dominican payslips: DO_LV "
+"unpaid leave, DO_LD sick leave, DO_LM maternity leave. The Dominican "
+"structures read the leave by this code."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/res_company.py:0
+msgid ""
+"The company size «%(size)s» is not one of: large, medium, small, micro."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_setup__srl_rate
+msgid ""
+"The company's total occupational risk rate: 1 % plus the 0.10 to 0.30 % "
+"assigned to its risk class."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_altered
+msgid "The content of the payslip changed after it was confirmed."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid "The content of this payslip changed after it was confirmed."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/computation.py:0
+msgid "The cédula %(cedula)s of %(employee)s is not valid."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/computation.py:0
+msgid "The cédula, NSS or passport of %(employee)s is missing."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_setup__date_from
+msgid ""
+"The date from which a new size tier, SRL rate or sector minimum wage "
+"applies."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d5
+msgid "The employee has additional dependants in the month."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d8
+msgid "The employee has an education credit with a balance."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d9
+msgid "The employee has other employers' pay in the month."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d1
+msgid ""
+"The employee is not employed for the whole month, or leave reduces the paid "
+"time."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__agent_rnc
+msgid "The employer that withholds the ISR, when it is another one."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid ""
+"The entry of %(label)s does not balance: debit %(debit)s, credit %(credit)s."
+" Check the accounts of its rules."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_department__l10n_do_analytic_account_id
+msgid ""
+"The expense lines of the payroll entries of the department's employees go to"
+" it when their version has no analytic account."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid ""
+"The figure «%(name)s» (%(code)s) from %(date)s is waiting to be published "
+"(%(src)s). Enter the published value before computing this payslip."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid ""
+"The figure «%(name)s» (%(code)s) in force on %(date)s is missing. A payroll "
+"administrator can add it, with its source, in Payroll › Configuration › "
+"Legal figures."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid ""
+"The figure «%(name)s» has not been reviewed since %(date)s. Check that it is"
+" still in force."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d3_tres_dias
+msgid "The first 3 days, which the subsidy does not cover, and nothing after"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_payslip.py:0
+msgid ""
+"The first fortnight of %(employee)s for this month, %(payslip)s, is still a "
+"draft: confirm it before computing the second."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_payslip.py:0
+msgid ""
+"The fortnightly structure pays versions paid twice a month; that of "
+"%(employee)s is «%(schedule)s»."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d3_completo
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d4_completo
+msgid "The full salary"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.holiday_load_view_form
+msgid ""
+"The holidays are added to each schedule as time off of the whole company. A "
+"holiday already on a schedule is not added twice. Other years are typed or "
+"imported in Payroll › Configuration › Public holidays."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.actions.act_window,help:l10n_do_payroll.action_altered_payslips
+msgid ""
+"The integrity check of confirmed payslips runs every day; a payslip whose "
+"content no longer matches its fingerprint is listed here."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_decision_option__basis
+msgid "The legal source or reasoning behind this option."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d2
+msgid ""
+"The month's TSS base is above zero and below the company's minimum wage."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_payslip.py:0
+msgid ""
+"The monthly structure pays versions with a monthly pay schedule; that of "
+"%(employee)s is «%(schedule)s»."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid ""
+"The net pay of %(employee)s is negative (%(amount)s). Reduce the deductions."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/decision.py:0
+msgid "The option must be one of the decision's options."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_withholding_agent__other_employer_ids
+msgid "The other employers and their monthly pay, from the employee's IR-10."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip_line__l10n_do_partner
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_salary_rule__l10n_do_partner
+msgid ""
+"The partner of the liability line this rule posts in a Dominican payroll "
+"entry: the employee's work contact, the TSS or the DGII partner of the "
+"payroll settings, or none. Expense lines never have a partner. Empty: the "
+"partner OCA payroll chooses by account type."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/salary_rule.py:0
+msgid ""
+"The pay item «%(name)s» (%(code)s) cannot be used in a Dominican structure "
+"until these are set: %(flags)s."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid "The payslip %(payslip)s cannot be confirmed:"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d6
+msgid "The payslip has a taxable pay item marked as irregular."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d7
+msgid "The payslip has the vacation pay item."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d10
+msgid "The payslip uses the fortnightly structure."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d4
+msgid "The period has maternity leave."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d3
+msgid "The period has sick leave."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_decision_answer__adviser_name
+msgid "The person who advised this answer."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_holiday__source
+msgid "The publication that lists this holiday."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_source
+msgid "The publication the value comes from."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__amount_over
+msgid "The rate applies to the income above this amount."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.payslip_reverse_view_form
+msgid ""
+"The refund has the opposite amounts, is confirmed at once and posts the "
+"reversing entry. Then create the corrected payslip from the reversed one."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_corrects_id
+msgid "The reversed payslip this one corrects."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid ""
+"The rule «%(rule)s» (%(code)s) has no %(side)s account for %(company)s."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/accounting.py:0
+msgid ""
+"The rule «%(rule)s» has no account: the account %(code)s is missing from the"
+" company's chart."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_employee.py:0
+msgid ""
+"The salary of %(employee)s (%(salary)s) is below the minimum of %(minimum)s "
+"in force on %(date)s for %(scope)s."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d6_marginal
+msgid "The same article, read as taxing the one-off amount once."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/computation.py:0
+msgid ""
+"The single ISR withholding agent of %(employee)s is another employer (RNC "
+"%(rnc)s)."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid ""
+"The size tier follows resolution CNS-01-2025: by number of workers or by "
+"gross yearly sales; when the two give different tiers, the higher one "
+"applies. A new size, SRL rate or sector minimum wage applies from the date "
+"above."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payroll_structure__l10n_do_kind
+msgid "The structure computes Dominican payslips: monthly, or twice a month."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/hr_payslip.py:0
+msgid ""
+"The structure «%(structure)s» does not use these inputs: %(codes)s. Remove "
+"them or use another structure."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_employee__l10n_do_tss_income_type
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_version__l10n_do_tss_income_type
+msgid ""
+"The type of income reported to the TSS. Its values come with the TSS file "
+"module."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter__l10n_do_scale
+#: model:ir.model.fields,help:l10n_do_payroll.field_base_time_parameter_version__l10n_do_scale
+msgid "The value is an income tax scale, entered one row per bracket."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid "The value «%(value)s» is not valid for the figure %(code)s."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/holiday.py:0
+msgid ""
+"There are no public holidays for %(year)s. Add them to the list of holidays "
+"first, with their source."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.constraint,message:l10n_do_payroll.constraint_l10n_do_payroll_holiday_date_unique
+msgid "There is already a holiday on this date."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_withholding_agent__kind__esta_empresa
+msgid "This company is the single withholding agent"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid "This payslip already has a corrected payslip: %(number)s."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/payslip_control.py:0
+msgid ""
+"This payslip is confirmed and cannot be changed. To correct it, use "
+"«Reverse» and create a corrected payslip."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/decision.py:0
+msgid ""
+"This payslip needs a decision that the company has not made yet: %(code)s "
+"«%(question)s». A payroll administrator must record it, with its adviser, in"
+" Payroll › Configuration › Legal decisions."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/figure.py:0
+msgid ""
+"This version of «%(name)s» was used by %(count)s confirmed payslips and "
+"cannot be changed or deleted. Add a new version and correct the payslips "
+"instead."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_hr_leave_type
+msgid "Time Off Type"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_base_time_parameter
+msgid "Time Parameter"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model,name:l10n_do_payroll.model_base_time_parameter_version
+msgid "Time Parameter Version"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__amount_to
+msgid "To"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_total_desc
+msgid "Total deductions"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_bruto
+msgid "Total earnings"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule.category,name:l10n_do_payroll.category_totals
+msgid "Totals"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_viat
+msgid "Travel allowances"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__credit_type
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__credit_type
+msgid "Type"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.leave.type,name:l10n_do_payroll.leave_type_unpaid
+msgid "Unpaid leave"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_credit__use
+msgid "Use"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_credit__use_ids
+msgid "Uses"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_vac
+msgid "Vacation"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_bvac
+msgid "Vacation bonus"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_base_time_parameter_version__l10n_do_date_to
+msgid "Valid until"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__value
+msgid "Value"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_view_form_control
+msgid "Verify integrity"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__version_id
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__version_id
+msgid "Version"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_payslip_figure__date_from
+msgid "Version start"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__l10n_do_payroll_payslip_check__severity__warning
+msgid "Warning"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_warning_count
+msgid "Warnings"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll.decision_d4
+msgid "What does the employer pay during maternity leave?"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll.decision_d3
+msgid "What does the employer pay for days of sick leave?"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_decision__condition
+msgid "When a payslip needs an answer to this decision."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll.decision_d10
+msgid "When are TSS contributions and ISR withheld in fortnightly pay?"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.payslip_reverse_view_form
+msgid "Why the payslip is reversed, for example a wrong salary"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_employee__l10n_do_min_wage_exception
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_version__l10n_do_min_wage_exception
+msgid ""
+"Why this version may pay less than the minimum wage. Only payroll managers "
+"set it."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.setup_view_form
+msgid ""
+"With one entry per payslip, accountants see each employee's amounts in the "
+"entries; with one entry per pay run, they see totals by account and "
+"department, and the net pay of each employee."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday_load__calendar_ids
+msgid "Working schedules"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday__year
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_holiday_load__year
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.holiday_view_search
+msgid "Year"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_infotep_base__yes
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_irregular__yes
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_ordinary__yes
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip_line__l10n_do_tss_base__yes
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_infotep_base__yes
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_irregular__yes
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_ordinary__yes
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_salary_rule__l10n_do_tss_base__yes
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d5_si
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll.decision_d7_si
+msgid "Yes"
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/res_company.py:0
+msgid "company size: %(size)s"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.decision_answer_view_form
+msgid ""
+"confirmed payslips of later periods used another answer. They do not change."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid ""
+"confirmed payslips of periods ending on or after this start date used this "
+"figure. They do not change."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid ""
+"confirmed payslips used this version: its value cannot change. Add a new "
+"version instead."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_version_view_form
+msgid "e.g. resolution, notice or article"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_run_view_form
+msgid "payslips with errors,"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll.hr_payslip_run_view_form
+msgid "with warnings."
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:mail.template,subject:l10n_do_payroll.mail_template_volante_pago
+msgid "{{ object.company_id.name or '' }}: Pay stub {{ object.number or '' }}"
+msgstr ""
