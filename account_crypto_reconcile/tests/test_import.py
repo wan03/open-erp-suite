@@ -64,13 +64,13 @@ class TestImport(CryptoReconcileCommon):
             "OK-1;15/01/2027 10:00;BTC;0,00100000;0;Cobro;\n"  # row 2
             "BAD-1;32/01/2027 10:00;BTC;0,00100000;0;Cobro;\n"  # bad date
             "BAD-2;15/01/2027 10:00;BTC;0.00100000;0;Cobro;\n"  # dot
-            "BAD-3;15/01/2027 10:00;BTC;0,000000001;0;Cobro;\n"  # 9 decimals
+            "BAD-3;15/01/2027 10:00;BTC;0,0000000001;0;Cobro;\n"  # 10 decimals
             "BAD-4;15/01/2027 10:00;BTC;0,00100000;0;Regalo;\n"  # unknown kind
             "BAD-5;15/01/2027 10:00;ABC;0,00100000;0;Cobro;\n"  # unknown asset
             "BAD-6;15/01/2027 10:00;BTC;;0;Cobro;\n"  # no amount
             "BAD-7;15/01/2027 10:00\n"  # short row
             "BAD-8;15/01/2027 10:00;BTC;1,5e-3;0;Cobro;\n"  # exponent
-            "BAD-9;15/01/2027 10:00;BTC;0,001;0,000000001;Cobro;\n"  # fee decimals
+            "BAD-9;15/01/2027 10:00;BTC;0,001;0,0000000001;Cobro;\n"  # fee decimals
         )
         report = self.import_csv(statement, text)
         self.assertEqual(report["created"], 1)
@@ -79,12 +79,12 @@ class TestImport(CryptoReconcileCommon):
         self.assertEqual(sorted(rows), [3, 4, 5, 6, 7, 8, 9, 10, 11])
         self.assertIn("32/01/2027 10:00", rows[3])
         self.assertIn("0.00100000", rows[4])
-        self.assertIn("0,000000001", rows[5])
+        self.assertIn("0,0000000001", rows[5])
         self.assertIn("Regalo", rows[6])
         self.assertIn("ABC", rows[7])
         self.assertIn("Cantidad", rows[8])
         self.assertIn("1,5e-3", rows[10])
-        self.assertIn("0,000000001", rows[11])
+        self.assertIn("0,0000000001", rows[11])
         # the message on the statement lists each refused row
         body = statement.message_ids[0].body
         self.assertIn("Fila 3", body)

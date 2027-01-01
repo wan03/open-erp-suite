@@ -49,7 +49,7 @@ def locked_error(env):
 
 
 class HrPayslip(models.Model):
-    _inherit = "hr.payslip"
+    _inherit = "hr.payslip"  # pylint: disable=consider-merging-classes-inherited
 
     l10n_do_fingerprint = fields.Char(
         string="Fingerprint",
@@ -539,7 +539,7 @@ class HrPayslipRun(models.Model):
     """R75: the pay run counts its payslips with errors and warnings, lists
     them, and confirms those without errors."""
 
-    _inherit = "hr.payslip.run"
+    _inherit = "hr.payslip.run"  # pylint: disable=consider-merging-classes-inherited
 
     l10n_do_error_count = fields.Integer(
         string="Payslips with errors", compute="_compute_l10n_do_check_counts"

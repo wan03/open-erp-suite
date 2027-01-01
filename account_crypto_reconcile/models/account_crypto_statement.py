@@ -306,7 +306,6 @@ class AccountCryptoStatement(models.Model):
             money = result.get("money_balances") or {}
         else:
             source_rows, balance, money = result, None, {}
-        _ = self.env._
         rows = []
         errors = []
         for number, row in enumerate(source_rows, start=1):
@@ -320,7 +319,9 @@ class AccountCryptoStatement(models.Model):
             try:
                 atomic = coin._crypto_parse(decimal_text(balance))
             except (ValueError, ValidationError):
-                report["errors"].append((0, _("balance %s is not valid.", balance)))
+                report["errors"].append(
+                    (0, self.env._("balance %s is not valid.", balance))
+                )
             else:
                 self.reported_balance_text = coin._crypto_format(atomic)
         for code, amount in money.items():
@@ -347,20 +348,23 @@ class AccountCryptoStatement(models.Model):
         code; default the place's coin), ``quantity`` (signed, in units, as
         text), ``fee``, ``order_ref`` and ``raw`` (the row as received).
         """
-        _ = self.env._
         if not isinstance(row, dict):
-            raise RowError(_("the row is not a set of named values."))
+            raise RowError(self.env._("the row is not a set of named values."))
         kind = row.get("kind")
         if kind not in dict(LINE_KINDS):
-            raise RowError(_("the kind «%s» is not known.", kind))
+            raise RowError(self.env._("the kind «%s» is not known.", kind))
         quantity = row.get("quantity")
         if quantity in (None, False, ""):
-            raise RowError(_("the row %s has no quantity.", row.get("reference") or ""))
+            raise RowError(
+                self.env._("the row %s has no quantity.", row.get("reference") or "")
+            )
         try:
             quantity = decimal_text(to_decimal(str(quantity)))
             fee = decimal_text(to_decimal(str(row.get("fee") or "0")))
         except ValueError as error:
-            raise RowError(_("%s is not a number.", row.get("quantity"))) from error
+            raise RowError(
+                self.env._("%s is not a number.", row.get("quantity"))
+            ) from error
         raw = row.get("raw") or {key: row[key] for key in row if key != "time"}
         return {
             "reference": str(row.get("reference") or "").strip(),
@@ -410,7 +414,6 @@ class AccountCryptoStatement(models.Model):
         and what is outside the period or of another crypto asset, then
         match. Returns a report."""
         self.ensure_one()
-        _ = self.env._
         coin = self.coin_id
         Coin = self.env["account.crypto.coin"].with_context(active_test=False)
         report = {
@@ -477,7 +480,6 @@ class AccountCryptoStatement(models.Model):
     def _crypto_line_values(self, row, coin, Coin):
         """Line values of a row, or None for a row of another crypto
         asset."""
-        _ = self.env._
         asset = (row.get("asset") or "").strip()
         values = {
             "reference": row["reference"] or False,
@@ -494,7 +496,7 @@ class AccountCryptoStatement(models.Model):
                 parse_quantity(row["fee"], coin.decimals)
             except ValueError as error:
                 raise RowError(
-                    _(
+                    self.env._(
                         "%(qty)s or its fee %(fee)s is not a quantity of %(coin)s "
                         "(at most %(dec)s decimals).",
                         qty=self._crypto_shown(row, "amount"),
@@ -512,7 +514,7 @@ class AccountCryptoStatement(models.Model):
         if Coin.search_count([("code", "=", asset.upper())]):
             return None
         raise RowError(
-            _(
+            self.env._(
                 "the asset «%(asset)s» is neither %(coin)s, another crypto asset nor "
                 "a currency.",
                 asset=asset,
@@ -528,8 +530,7 @@ class AccountCryptoStatement(models.Model):
         )
 
     def _crypto_post_report(self, report, origin):
-        _ = self.env._
-        body = Markup("<p>%s</p>") % _(
+        body = Markup("<p>%s</p>") % self.env._(
             "%(origin)s: %(created)s lines added, %(duplicates)s already imported, "
             "%(outside)s outside the period, %(other)s of another crypto asset, "
             "%(errors)s refused.",
@@ -543,15 +544,14 @@ class AccountCryptoStatement(models.Model):
         if report["errors"]:
             items = Markup().join(
                 Markup("<li>%s</li>")
-                % _("Row %(row)s: %(error)s", row=row, error=error)
+                % self.env._("Row %(row)s: %(error)s", row=row, error=error)
                 for row, error in report["errors"]
             )
             body += Markup("<ul>%s</ul>") % items
         self.sudo().message_post(body=body)
 
     def _crypto_report_action(self, report):
-        _ = self.env._
-        message = _(
+        message = self.env._(
             "%(created)s lines added, %(duplicates)s already imported, %(outside)s "
             "outside the period, %(other)s of another crypto asset, %(errors)s "
             "refused.",
@@ -563,14 +563,14 @@ class AccountCryptoStatement(models.Model):
         )
         if report["errors"]:
             message += "\n" + "\n".join(
-                _("Row %(row)s: %(error)s", row=row, error=error)
+                self.env._("Row %(row)s: %(error)s", row=row, error=error)
                 for row, error in report["errors"][:20]
             )
         return {
             "type": "ir.actions.client",
             "tag": "display_notification",
             "params": {
-                "title": _("Statement %s", self.name),
+                "title": self.env._("Statement %s", self.name),
                 "message": message,
                 "type": "warning" if report["errors"] else "success",
                 "sticky": bool(report["errors"]),
@@ -806,7 +806,6 @@ class AccountCryptoStatement(models.Model):
     # closing (R86)
     def _crypto_problems(self):
         self.ensure_one()
-        _ = self.env._
         problems = []
         states = dict(
             self.env["account.crypto.statement.line"]
@@ -819,7 +818,7 @@ class AccountCryptoStatement(models.Model):
             )
             if count:
                 problems.append(
-                    _(
+                    self.env._(
                         "%(count)s lines are «%(state)s».",
                         count=count,
                         state=states[state],
@@ -827,14 +826,14 @@ class AccountCryptoStatement(models.Model):
                 )
         if self.gap_open_count:
             problems.append(
-                _(
+                self.env._(
                     "%s movements in «Missing in the source» have no note.",
                     self.gap_open_count,
                 )
             )
         if self.balance_differs and not (self.balance_note or "").strip():
             problems.append(
-                _(
+                self.env._(
                     "The balance difference of %(coin)s (%(diff)s) is not explained.",
                     coin=self.coin_id.code,
                     diff=self.balance_difference_display,
@@ -843,7 +842,7 @@ class AccountCryptoStatement(models.Model):
         for money in self.money_ids:
             if money._crypto_differs() and not (money.note or "").strip():
                 problems.append(
-                    _(
+                    self.env._(
                         "The balance difference in %s is not explained.",
                         money.currency_id.name,
                     )

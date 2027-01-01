@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 
 from odoo.exceptions import UserError
 from odoo.tests import tagged
+from odoo.tests.common import JsonRpcException
 
 from .common import RentalDepositDemoCommon
 
@@ -108,9 +109,15 @@ class TestOnline(RentalDepositDemoCommon):
         amount, and a wrong access token."""
         order = self._so_a()
         deposit = order.rental_deposit_id
-        with self.assertRaises(Exception), self.assertLogs(level="WARNING"):
+        with (
+            self.assertRaises(JsonRpcException),
+            self.assertLogs(level="WARNING"),
+        ):
             self._pay_online(deposit, 12000.0)
-        with self.assertRaises(Exception), self.assertLogs(level="WARNING"):
+        with (
+            self.assertRaises(JsonRpcException),
+            self.assertLogs(level="WARNING"),
+        ):
             self._pay_online(deposit, 1000.0, access_token="not-the-token")
         self.assertFalse(
             self.env["payment.transaction"]

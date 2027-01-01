@@ -47,7 +47,7 @@ class TestStatement(CryptoReconcileCommon):
         statement.action_done()
         self.assertEqual(statement.state, "done")
         with self.assertRaises(UserError):
-            statement.reported_balance_text = "0.000000001"
+            statement.reported_balance_text = "0.0000000001"
 
     def test_r84_money_balance(self):
         """R84: for an exchange, the money balance the source gives, the

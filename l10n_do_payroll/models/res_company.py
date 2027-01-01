@@ -22,7 +22,7 @@ POSTING_MODES = [
 
 
 class ResCompany(models.Model):
-    _inherit = "res.company"
+    _inherit = "res.company"  # pylint: disable=consider-merging-classes-inherited
 
     l10n_do_payroll_sector = fields.Selection(
         SECTORS,

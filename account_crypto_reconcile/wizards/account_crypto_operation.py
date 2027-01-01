@@ -50,7 +50,7 @@ class AccountCryptoOperationMixin(models.AbstractModel):
             for key, value in self.env.context.items()
             if not key.startswith("default_")
         }
-        this = self.with_context(context)
+        this = self.with_context(context)  # pylint: disable=context-overridden
         corrected = this._crypto_corrected_movement()
         if corrected:
             if corrected != line.movement_id:
