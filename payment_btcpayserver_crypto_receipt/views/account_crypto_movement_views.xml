@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <record id="account_crypto_movement_view_form" model="ir.ui.view">
+        <field name="name">account.crypto.movement.form.btcpay</field>
+        <field name="model">account.crypto.movement</field>
+        <field
+            name="inherit_id"
+            ref="payment_crypto_receipt.account_crypto_movement_view_form"
+        />
+        <field name="arch" type="xml">
+            <field name="crypto_payment_ref" position="after">
+                <field name="btcpay_payment_fee" invisible="not btcpay_payment_fee" />
+            </field>
+        </field>
+    </record>
+</odoo>

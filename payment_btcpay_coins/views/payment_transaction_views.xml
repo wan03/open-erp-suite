@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <!-- R44-R47: the BTCPay facts of a transaction. -->
+    <record id="payment_transaction_form" model="ir.ui.view">
+        <field name="name">payment.transaction.form.btcpay.coins</field>
+        <field name="model">payment.transaction</field>
+        <field name="inherit_id" ref="payment.payment_transaction_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group
+                    name="btcpay_coins"
+                    string="BTCPay"
+                    invisible="provider_code != 'btcpayserver'"
+                >
+                    <group>
+                        <field name="btcpay_place_id" />
+                        <field name="btcpay_invoice_status" />
+                        <field name="btcpay_additional_status" />
+                        <field name="btcpay_paid_amount" />
+                        <field name="btcpay_expiration_time" />
+                        <field name="btcpay_monitoring_expiration" />
+                        <field
+                            name="btcpay_invoice_url"
+                            widget="url"
+                            invisible="not btcpay_invoice_url"
+                        />
+                        <field
+                            name="btcpay_credited_review_id"
+                            invisible="not btcpay_credited_review_id"
+                        />
+                    </group>
+                    <group>
+                        <field name="btcpay_method_code" />
+                        <field name="btcpay_crypto_code" />
+                        <field name="btcpay_rate" />
+                        <field name="btcpay_crypto_due" />
+                        <field name="btcpay_crypto_paid" />
+                        <field name="btcpay_network_fee" />
+                        <field
+                            name="btcpay_other_methods"
+                            invisible="not btcpay_other_methods"
+                        />
+                        <field name="btcpay_refund_route" />
+                    </group>
+                    <field
+                        name="btcpay_review_ids"
+                        colspan="2"
+                        invisible="not btcpay_review_ids"
+                    >
+                        <list>
+                            <field name="name" />
+                            <field name="kind" />
+                            <field name="state" />
+                            <field name="amount_received" />
+                            <field name="currency_id" column_invisible="1" />
+                        </list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
