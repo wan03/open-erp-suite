@@ -121,7 +121,7 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `l10n_do_payroll_christmas`                    | Dominican Christmas salary: December run, five-minimum-wage cap, tax limit, leavers, differences (AGPL-3, survey H5).              |
 | `l10n_do_payroll_overtime`                     | Dominican overtime: weekly hours sheets, overtime tiers, night, holiday and rest work on payslips (AGPL-3, survey H6).             |
 | `hr_appraisal_oca`                             | Employee appraisals; manager feedback hidden until shared, self-assessment until published (OCA 18.0 port, AGPL-3, H13).           |
-| `l10n_do_payroll_payment`                      | Dominican salaries paid by Banesco payroll file: net pay, the payslip's cédula, decision DP1 (AGPL-3, survey H9).                  |
+| `l10n_do_payroll_payment`                      | Dominican salaries paid by Banesco payroll file: net pay, the payslip's cédula, decision DB1 (AGPL-3, survey H9).                  |
 | `l10n_do_payroll_portal_test`                  | Test-only: the Dominican pay stub of `l10n_do_payroll` downloaded from the portal of `payroll_portal`.                             |
 | `l10n_do_bill_qr`                              | Find DGII's e-CF QR code in suppliers' PDF files and photos, on the company's server, and check it is DGII's own.                  |
 | `l10n_do_bill_pdf_text_rnc_registry`           | Supplier names from the local DGII taxpayer list on read vendor bills; create a supplier from the list in one click.               |

@@ -481,8 +481,8 @@ class HrPayslip(models.Model):
             return snapshots[key]
 
         payslip_checks = self._l10n_do_payslip_checks_all()
-        for payslip in self:
-            computation = stash.pop(payslip.id)
+        computations = {payslip: stash.pop(payslip.id) for payslip in self}
+        for payslip, computation in computations.items():
             collector = computation.collector
             payslip.sudo().write(computation.values)
             checks = rows["l10n_do.payroll.payslip.check"]
@@ -520,6 +520,13 @@ class HrPayslip(models.Model):
         for model, values in rows.items():
             if values:
                 self.env[model].sudo().create(values)
+        for payslip, computation in computations.items():
+            payslip._l10n_do_store(computation)
+
+    def _l10n_do_store(self, computation):
+        """Called for each payslip once its computation is stored: a module
+        that computes more values of a payslip keeps them here."""
+        self.ensure_one()
 
     # Confirmation (R2) ------------------------------------------------------------
 

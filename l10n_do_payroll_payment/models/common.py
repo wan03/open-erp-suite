@@ -3,7 +3,7 @@
 """Codes shared by the models and wizards of the module."""
 
 # R46: the decision on how payment by bank transfer is allowed, and its options.
-DP1 = "DP1"
+DB1 = "DB1"
 INDIVIDUAL = "aceptacion_individual"
 AGREEMENT = "convenio_colectivo"
 # R48: the Banesco transaction type of payroll.

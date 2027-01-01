@@ -6,7 +6,7 @@ payslips) and `l10n_do_bank_payment_file` (the Banesco file).
 - The Dominican structure's net-pay rule (`DO_NETO`) is marked as the rule whose
   result the employee receives, so its journal item is what payroll orders pay.
 - With one journal entry per pay run, each payslip keeps its own net-pay item.
-- Decision **DP1** asks how the company knows that salaries may be paid by bank
+- Decision **DB1** asks how the company knows that salaries may be paid by bank
   transfer: each employee's acceptance, dated on their employee record, or a
   collective agreement or arbitral award whose reference is noted. Nothing is chosen
   for the company; until it answers, payslips are not paid by bank. With individual

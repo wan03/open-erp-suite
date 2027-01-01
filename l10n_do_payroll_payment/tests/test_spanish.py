@@ -50,9 +50,9 @@ class TestSpanish(DoPaymentCase):
             options, {"none": "Ninguno", "work": "Correo y móvil de trabajo"}
         )
 
-    def test_dp1_in_spanish(self):
-        """Appendix A, decision DP1: question and options; codes stay."""
-        decision = self.env.ref(f"{MODULE}.decision_dp1")
+    def test_db1_in_spanish(self):
+        """Appendix A, decision DB1: question and options; codes stay."""
+        decision = self.env.ref(f"{MODULE}.decision_db1")
         self.assertEqual(
             decision.question,
             "¿Cómo consta que el salario puede pagarse por transferencia bancaria?",

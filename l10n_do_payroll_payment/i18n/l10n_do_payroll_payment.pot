@@ -16,7 +16,7 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: l10n_do_payroll_payment
-#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_payment.decision_dp1_convenio_colectivo
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_payment.decision_db1_convenio_colectivo
 msgid ""
 "A collective agreement or an arbitral award provides payment by transfer; "
 "write down its reference."
@@ -65,7 +65,7 @@ msgid "Display Name"
 msgstr ""
 
 #. module: l10n_do_payroll_payment
-#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_payment.decision_dp1_aceptacion_individual
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_payment.decision_db1_aceptacion_individual
 msgid ""
 "Each employee accepts being paid by transfer; the date goes on their "
 "employee record."
@@ -91,7 +91,7 @@ msgid ""
 msgstr ""
 
 #. module: l10n_do_payroll_payment
-#: model:l10n_do.payroll.decision,question:l10n_do_payroll_payment.decision_dp1
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_payment.decision_db1
 msgid "How is it on record that salary may be paid by bank transfer?"
 msgstr ""
 
@@ -108,7 +108,7 @@ msgid "ID"
 msgstr ""
 
 #. module: l10n_do_payroll_payment
-#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_payment.decision_dp1_aceptacion_individual
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_payment.decision_db1_aceptacion_individual
 msgid ""
 "ILO Convention 95, art. 5 (salary is paid directly to the worker unless the "
 "law, a collective agreement or an award provides otherwise, or the worker "
@@ -116,7 +116,7 @@ msgid ""
 msgstr ""
 
 #. module: l10n_do_payroll_payment
-#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_payment.decision_dp1_convenio_colectivo
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_payment.decision_db1_convenio_colectivo
 msgid "ILO Convention 95, art. 5."
 msgstr ""
 
@@ -126,7 +126,7 @@ msgid "None"
 msgstr ""
 
 #. module: l10n_do_payroll_payment
-#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_payment.decision_dp1
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_payment.decision_db1
 msgid ""
 "Pay by bank for the payslips of a Dominican company, on the execution date."
 msgstr ""
@@ -166,7 +166,7 @@ msgstr ""
 #. module: l10n_do_payroll_payment
 #: model:ir.model.fields,help:l10n_do_payroll_payment.field_hr_employee__l10n_do_transfer_accepted_date
 msgid ""
-"The day the employee accepted being paid by bank transfer. With decision DP1"
+"The day the employee accepted being paid by bank transfer. With decision DB1"
 " answered “each employee accepts”, an employee without a date on or before "
 "the execution date is not paid by bank."
 msgstr ""
@@ -203,5 +203,5 @@ msgstr ""
 #: code:addons/l10n_do_payroll_payment/models/hr_payslip.py:0
 msgid ""
 "there is no record that the employee accepted being paid by transfer "
-"(decision DP1)."
+"(decision DB1)."
 msgstr ""

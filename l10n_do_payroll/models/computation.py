@@ -404,7 +404,7 @@ class DoComputation:
             # R57: half of the month computed on twice the fortnight's earnings;
             # credits are the second fortnight's.
             doubled = [(rule, total * TWO) for rule, total in earnings]
-            results, values = self._month(doubled, credits=False)
+            results, values = self._month(doubled, with_credits=False)
             self.results = {
                 code: money(amount / TWO) for code, amount in results.items()
             }
@@ -500,9 +500,9 @@ class DoComputation:
             "l10n_do_id_number": document,
         }
 
-    def _month(self, earnings, credits=True):
+    def _month(self, earnings, with_credits=True):
         """The month of section F for these earnings: the result of each line
-        code and the R98 values. Credits are applied unless ``credits`` is
+        code and the R98 values. Credits are applied unless ``with_credits`` is
         False (the first fortnight, R57)."""
         employee = self.employee
         bases = self._bases(earnings)
@@ -534,7 +534,7 @@ class DoComputation:
         isr = self._isr(agent, isr_base, bases["irregular"])
         applied = (
             self._apply_credits(isr)
-            if credits
+            if with_credits
             else {"saldo_favor_ir13": ZERO, "gastos_educativos_ir18": ZERO}
         )
         isr_withheld = isr - sum(applied.values())

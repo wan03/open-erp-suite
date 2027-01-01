@@ -201,12 +201,13 @@ class HrPayslip(models.Model):
         }
 
     def _l10n_do_store(self, computation):
-        super()._l10n_do_store(computation)
+        res = super()._l10n_do_store(computation)
         if isinstance(computation, ChristmasComputation):
             values = computation.christmas_values()
             if not self.l10n_do_christmas_year:
                 values["l10n_do_christmas_year"] = computation.salary.year
             self.sudo().write(values)
+        return res
 
     @api.model
     def _l10n_do_confirmed_payslips(self, employee, date_from, date_to):
@@ -261,11 +262,12 @@ class HrPayslip(models.Model):
             number=", ".join(others.mapped(lambda p: p._l10n_do_label())),
         )
 
-    def _l10n_do_payslip_checks(self):
-        checks = super()._l10n_do_payslip_checks()
-        message = self._l10n_do_christmas_duplicate()
-        if message:
-            checks.append(("N-E1", message))
+    def _l10n_do_payslip_checks_all(self):
+        checks = super()._l10n_do_payslip_checks_all()
+        for payslip in self:
+            message = payslip._l10n_do_christmas_duplicate()
+            if message:
+                checks[payslip].append(("N-E1", message))
         return checks
 
     def _l10n_do_check_christmas_once(self):
@@ -362,3 +364,15 @@ class HrPayslip(models.Model):
         for employee, year in pairs:
             Difference._l10n_do_refresh(employee, year)
         return res
+
+    def _l10n_do_compute_each(self):
+        """Compute each payslip on its own; return {payslip: message} of
+        those whose computation stopped, which are left as they were."""
+        failed = {}
+        for payslip in self:
+            try:
+                with self.env.cr.savepoint():
+                    payslip.compute_sheet()
+            except UserError as error:
+                failed[payslip] = str(error.args[0] if error.args else error)
+        return failed

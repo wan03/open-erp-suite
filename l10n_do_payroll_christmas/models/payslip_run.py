@@ -188,19 +188,3 @@ class HrPayslipRun(models.Model):
                 "next": {"type": "ir.actions.client", "tag": "soft_reload"},
             },
         }
-
-
-class HrPayslip(models.Model):
-    _inherit = "hr.payslip"
-
-    def _l10n_do_compute_each(self):
-        """Compute each payslip on its own; return {payslip: message} of
-        those whose computation stopped, which are left as they were."""
-        failed = {}
-        for payslip in self:
-            try:
-                with self.env.cr.savepoint():
-                    payslip.compute_sheet()
-            except UserError as error:
-                failed[payslip] = str(error.args[0] if error.args else error)
-        return failed

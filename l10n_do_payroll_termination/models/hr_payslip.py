@@ -119,11 +119,12 @@ class HrPayslip(models.Model):
         }
 
     def _l10n_do_store(self, computation):
-        super()._l10n_do_store(computation)
+        res = super()._l10n_do_store(computation)
         if isinstance(computation, SettlementComputation):
             values = dict(computation.summary)
             values["l10n_do_term_details"] = computation.details or False
             self.sudo().write(values)
+        return res
 
     # T-E6: the settlement replaces the regular payslip of its period ------------------
 
@@ -245,12 +246,13 @@ class HrPayslip(models.Model):
                 )
         return super(HrPayslip, self - settlements)._l10n_do_check_christmas_once()
 
-    def _l10n_do_payslip_checks(self):
-        checks = super()._l10n_do_payslip_checks()
-        if self._l10n_do_is_settlement():
-            # The Christmas module's N-E1 compares whole Christmas salaries; a
-            # settlement pays only what is left (checked on confirmation).
-            checks = [check for check in checks if check[0] != "N-E1"]
+    def _l10n_do_payslip_checks_all(self):
+        checks = super()._l10n_do_payslip_checks_all()
+        for payslip in self:
+            if payslip._l10n_do_is_settlement():
+                # The Christmas module's N-E1 compares whole Christmas salaries; a
+                # settlement pays only what is left (checked on confirmation).
+                checks[payslip] = [c for c in checks[payslip] if c[0] != "N-E1"]
         return checks
 
     def action_payslip_done(self):

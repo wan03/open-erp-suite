@@ -33,7 +33,7 @@ all present: ``payroll_payment_batch`` (payroll payment orders),
   payroll orders pay.
 - With one journal entry per pay run, each payslip keeps its own net-pay
   item.
-- Decision **DP1** asks how the company knows that salaries may be paid
+- Decision **DB1** asks how the company knows that salaries may be paid
   by bank transfer: each employee's acceptance, dated on their employee
   record, or a collective agreement or arbitral award whose reference is
   noted. Nothing is chosen for the company; until it answers, payslips
@@ -66,7 +66,7 @@ all present: ``payroll_payment_batch`` (payroll payment orders),
 Usage
 =====
 
-1. In **Payroll › Configuration › Legal decisions**, answer DP1 with the
+1. In **Payroll › Configuration › Legal decisions**, answer DB1 with the
    date from which it applies and the adviser. For a collective
    agreement, write its reference in the notes.
 2. With individual acceptance, open each employee's **Dominican

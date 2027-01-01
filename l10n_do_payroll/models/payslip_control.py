@@ -132,7 +132,9 @@ class HrPayslip(models.Model):
 
     def _l10n_do_payslip_checks_all(self):
         """:meth:`_l10n_do_payslip_checks` of each payslip, with one search of
-        the confirmed payslips for all of them (issue #346)."""
+        the confirmed payslips for all of them (issue #346). A module with
+        checks of its own extends this method, the only one a computation
+        calls."""
         result = {payslip: [] for payslip in self}
         candidates = self.filtered(lambda p: not p.credit_note)
         if not candidates:

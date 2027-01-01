@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 from odoo import models
 
-from .common import DP1, INDIVIDUAL
+from .common import DB1, INDIVIDUAL
 
 
 class HrPayslip(models.Model):
@@ -15,13 +15,13 @@ class HrPayslip(models.Model):
             self._l10n_do_applies() and self.company_id._l10n_do_payroll_is_dominican()
         )
 
-    def _l10n_do_dp1_option(self, date):
-        """R46: the option of DP1 the company chose, in force on ``date``."""
+    def _l10n_do_db1_option(self, date):
+        """R46: the option of DB1 the company chose, in force on ``date``."""
         self.ensure_one()
         decision = (
             self.env["l10n_do.payroll.decision"]
             .sudo()
-            .search([("code", "=", DP1)], limit=1)
+            .search([("code", "=", DB1)], limit=1)
         )
         if not decision:
             return False
@@ -49,19 +49,19 @@ class HrPayslip(models.Model):
         return None
 
     def _payroll_plan(self, journal, date):
-        """R47, DO-S1: with DP1 answered “each employee accepts”, an employee
+        """R47, DO-S1: with DB1 answered “each employee accepts”, an employee
         paid by bank needs an acceptance dated on or before the execution
         date."""
         code, result = super()._payroll_plan(journal, date)
         if code or not self._l10n_do_payroll_payment_applies():
             return code, result
-        if self._l10n_do_dp1_option(date) == INDIVIDUAL:
+        if self._l10n_do_db1_option(date) == INDIVIDUAL:
             accepted = self.employee_id.sudo().l10n_do_transfer_accepted_date
             if not accepted or accepted > date:
                 return "DO-S1", self._l10n_do_skip_text(
                     self.env._(
                         "there is no record that the employee accepted being paid "
-                        "by transfer (decision DP1)."
+                        "by transfer (decision DB1)."
                     )
                 )
         return code, result

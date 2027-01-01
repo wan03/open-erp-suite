@@ -72,7 +72,7 @@ the **accountant**, and **employees**, current and former.
   | Module                    | Purpose                                                                                                                                       | Depends on                                                                                    | Licence |
   | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------- |
   | `payroll_payment_batch`   | Pays the net pay of confirmed payslips through OCA payment orders, never twice, with approval of changed accounts and payroll confidentiality | `payroll_account`, `account_payment_batch_oca`                                                | AGPL-3  |
-  | `l10n_do_payroll_payment` | Dominican glue: `DO_NETO` is the net-pay rule, Banesco `PN` file for payroll orders with the payslip's identity document, decision DP1        | `payroll_payment_batch`, `l10n_do_payroll`, `l10n_do_bank_payment_file`; `auto_install: True` | AGPL-3  |
+  | `l10n_do_payroll_payment` | Dominican glue: `DO_NETO` is the net-pay rule, Banesco `PN` file for payroll orders with the payslip's identity document, decision DB1        | `payroll_payment_batch`, `l10n_do_payroll`, `l10n_do_bank_payment_file`; `auto_install: True` | AGPL-3  |
   | `payroll_portal`          | Employees see and download their own confirmed payslips in the portal; the former-employee access policy                                      | `payroll`, `portal`                                                                           | LGPL-3  |
 
 - **R2.** `payroll_payment_batch` and `l10n_do_payroll_payment` are **AGPL-3** because
@@ -321,7 +321,7 @@ the **accountant**, and **employees**, current and former.
 
 - **R45.** On install, `l10n_do_payroll`'s `DO_NETO` rule is flagged as the net-pay rule
   (R5). No other shipped rule is.
-- **R46.** **Decision DP1** is added to `l10n_do_payroll`'s decisions (its R19–R27, same
+- **R46.** **Decision DB1** is added to `l10n_do_payroll`'s decisions (its R19–R27, same
   mechanism, same rule: nothing pre-selected). Question: **¿Cómo consta que el salario
   puede pagarse por transferencia bancaria?** Options and basis:
   - **aceptacion_individual**: each employee's acceptance is recorded on the employee
@@ -335,7 +335,7 @@ the **accountant**, and **employees**, current and former.
     [official, S2].
 
   Needed when: Pagar por banco for a Dominican company, on the execution date. With no
-  answer in force, Pagar por banco stops with `l10n_do_payroll`'s D-E4 naming DP1.
+  answer in force, Pagar por banco stops with `l10n_do_payroll`'s D-E4 naming DB1.
 
 - **R47.** The employee gets **Aceptó el pago por transferencia el** (date) and an
   optional document, readable and editable by payroll users only. With
@@ -456,7 +456,7 @@ the **accountant**, and **employees**, current and former.
 
 - **R74.** All user-visible text is written in English in the source and translated in a
   complete Spanish (`es`) translation shipped with each module, using the Spanish texts
-  of Appendix A. Codes (`DP1`, `P-E1`, option keys) are not translated.
+  of Appendix A. Codes (`DB1`, `P-E1`, option keys) are not translated.
 - **R75.** Tests use only the fictional data of "Acceptance tests", run without network
   access, cite the requirement they cover, compare amounts to the cent and bank files
   byte for byte (expected files written by hand from this spec, kept in `tests/files/`
@@ -484,7 +484,7 @@ In our own terms; technical names are suggestions under each module's prefix
 
 `l10n_do_payroll_payment`:
 
-- **Decision DP1** record in `l10n_do_payroll`'s decisions (R46).
+- **Decision DB1** record in `l10n_do_payroll`'s decisions (R46).
 - **Employee**: accepted-transfer date and document (R47).
 - **Company**: contact data in the bank file (R50).
 
@@ -679,13 +679,13 @@ In our own terms; technical names are suggestions under each module's prefix
 - March 2026 payslips confirmed: Ana net 52,967.35 (survey example A), Darío net
   37,193.35 (40,000.00 − SFS 1,216.00 − AFP 1,148.00 − ISR 442.65, computed with
   `l10n_do_payroll`'s 2026 figures).
-- DP1 answered `convenio_colectivo` from 2026-01-01, note "Convenio colectivo 2025-2027,
+- DB1 answered `convenio_colectivo` from 2026-01-01, note "Convenio colectivo 2025-2027,
   cláusula 12 (ficticio)", unless a test says otherwise. Today 2026-03-30.
 
 21. (R45) After install, `DO_NETO` is flagged; `DO_SFS`, `DO_AFP` and the ISR rule are
     not.
-22. (R46) No DP1 answer: Pagar por banco fails with D-E4 naming DP1.
-23. (R46, R47) DP1 answered `aceptacion_individual` from 2026-01-01; Ana accepted on
+22. (R46) No DB1 answer: Pagar por banco fails with D-E4 naming DB1.
+23. (R46, R47) DB1 answered `aceptacion_individual` from 2026-01-01; Ana accepted on
     2025-01-02, Darío has no date: the order has Ana only; Darío is skipped with DO-S1.
 24. (R48, R49, R53, R13) Pagar por banco, description "Nómina marzo 2026", execution
     date 2026-03-31. Confirm, approve, generate. The file is exactly these three records
@@ -890,7 +890,7 @@ number format.
   empresa**, **Sigue durante un plazo**, **Sin límite**; **Días después de la salida**;
   **Desde**; **Asesor (nombre y cargo)**; **Nota**; **Adjunto**; **Historial**.
 
-### Decision DP1
+### Decision DB1
 
 - Question: **¿Cómo consta que el salario puede pagarse por transferencia bancaria?**
 - **aceptacion_individual** — "Cada empleado acepta cobrar por transferencia; se anota
@@ -968,6 +968,6 @@ Skip reasons (after "{número} ({empleado}): "):
 - **P-S11** "es de otra empresa o de otra moneda que el diario."
 - **P-S12** "la cuenta de neto {cuenta} no es conciliable."
 - **DO-S1** "no consta que el empleado aceptara cobrar por transferencia (decisión
-  DP1)."
+  DB1)."
 - **DO-S2** "la cuenta {cuenta} no tiene tipo de cuenta dominicano (ahorro o
   corriente)."

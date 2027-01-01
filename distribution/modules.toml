@@ -1269,7 +1269,7 @@ covers = "Net pay of confirmed payslips paid through OCA payment orders, never t
 [module.l10n_do_payroll_payment]
 source = "suite"
 licence = "AGPL-3"
-covers = "Dominican salaries paid by Banesco payroll file: DO_NETO as net pay, the payslip's identity document in the file, decision DP1 on payment by transfer, employees' contact data in the file"
+covers = "Dominican salaries paid by Banesco payroll file: DO_NETO as net pay, the payslip's identity document in the file, decision DB1 on payment by transfer, employees' contact data in the file"
 
 # Test-only: holds acceptance test 43 of specs/payroll_payment_batch.md, the
 # Dominican pay stub downloaded from the portal, which needs both payroll_portal and

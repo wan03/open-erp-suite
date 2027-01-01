@@ -76,7 +76,7 @@ class HrEmployee(models.Model):
             companies = (
                 self.env["res.company"]
                 .sudo()
-                .search([])
+                .search([])  # pylint: disable=no-search-all
                 .filtered(lambda c: c.country_id.code == "DO")
             )
             employees = self.sudo().search(

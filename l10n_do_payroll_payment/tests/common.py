@@ -27,13 +27,13 @@ TEXT_MODULES = [
     "l10n_do_bank_payment_file",
 ]
 APPROVER_GROUP = "payroll_payment_batch.group_payroll_payment_approver"
-DP1_NOTE = "Convenio colectivo 2025-2027, cláusula 12 (ficticio)"
+DB1_NOTE = "Convenio colectivo 2025-2027, cláusula 12 (ficticio)"
 
 
 class DoPaymentData(DoPayrollData):
     @classmethod
     def _setup_payment(cls):
-        """The whole fixture: company, people, users, bank, DP1 answered with
+        """The whole fixture: company, people, users, bank, DB1 answered with
         ``convenio_colectivo`` from 2026-01-01."""
         cls._setup_company()
         cls._users()
@@ -43,7 +43,7 @@ class DoPaymentData(DoPayrollData):
         cls.company.partner_id.lang = LANG
         cls._payment_users()
         cls._setup_bank()
-        cls.dp1 = cls._answer_dp1("convenio_colectivo", D(2026, 1, 1), note=DP1_NOTE)
+        cls.db1 = cls._answer_db1("convenio_colectivo", D(2026, 1, 1), note=DB1_NOTE)
 
     @classmethod
     def _spanish_texts(cls):
@@ -151,8 +151,8 @@ class DoPaymentData(DoPayrollData):
         return account
 
     @classmethod
-    def _answer_dp1(cls, option, start, **extra):
-        decision = cls.env["l10n_do.payroll.decision"].search([("code", "=", "DP1")])
+    def _answer_db1(cls, option, start, **extra):
+        decision = cls.env["l10n_do.payroll.decision"].search([("code", "=", "DB1")])
         values = {
             "decision_id": decision.id,
             "option_id": decision.option_ids.filtered(lambda o: o.code == option).id,

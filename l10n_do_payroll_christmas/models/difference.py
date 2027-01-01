@@ -44,7 +44,7 @@ class ChristmasDifference(models.Model):
     difference = fields.Float(digits="Payroll", readonly=True)
     # N-W2, in the language of whoever reads it.
     message = fields.Text(string="Warning", compute="_compute_message")
-    complement_id = fields.Many2one("hr.payslip", string="Complement", readonly=True)
+    complement_id = fields.Many2one("hr.payslip", readonly=True)
 
     @api.depends("employee_id", "year", "paid", "recomputed")
     def _compute_message(self):

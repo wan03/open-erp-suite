@@ -1,4 +1,4 @@
-1. In **Payroll › Configuration › Legal decisions**, answer DP1 with the date from
+1. In **Payroll › Configuration › Legal decisions**, answer DB1 with the date from
    which it applies and the adviser. For a collective agreement, write its reference
    in the notes.
 2. With individual acceptance, open each employee's **Dominican payroll** tab and

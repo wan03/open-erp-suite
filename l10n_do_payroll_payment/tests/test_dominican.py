@@ -9,7 +9,7 @@ from datetime import datetime
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
 
-from .common import DP1_NOTE, MODULE, D, DoPaymentCase
+from .common import DB1_NOTE, MODULE, D, DoPaymentCase
 
 
 @tagged("post_install", "-at_install")
@@ -46,12 +46,12 @@ class TestDominican(DoPaymentCase):
 
     # Test 22
 
-    def test_22_no_dp1_answer(self):
-        """Test 22 (R46): with no answer to DP1, Pagar por banco stops with
-        l10n_do_payroll's D-E4 naming DP1, and no order is created."""
+    def test_22_no_db1_answer(self):
+        """Test 22 (R46): with no answer to DB1, Pagar por banco stops with
+        l10n_do_payroll's D-E4 naming DB1, and no order is created."""
         self.env.cr.execute(
             "DELETE FROM l10n_do_payroll_decision_answer WHERE id = %s",
-            (self.dp1.id,),
+            (self.db1.id,),
         )
         self.env.invalidate_all()
         Order = self.env["account.payment.order"]
@@ -59,7 +59,7 @@ class TestDominican(DoPaymentCase):
         with self.assertRaises(UserError) as error:
             self.pay(self.slip_ana | self.slip_dario)
         message = str(error.exception)
-        self.assertIn("DP1", message)
+        self.assertIn("DB1", message)
         self.assertIn(
             "¿Cómo consta que el salario puede pagarse por transferencia bancaria?",
             message,
@@ -72,20 +72,20 @@ class TestDominican(DoPaymentCase):
         2026-04-01 does not cover an order executed on 2026-03-31."""
         self.env.cr.execute(
             "DELETE FROM l10n_do_payroll_decision_answer WHERE id = %s",
-            (self.dp1.id,),
+            (self.db1.id,),
         )
         self.env.invalidate_all()
-        self._answer_dp1("convenio_colectivo", D(2026, 4, 1), note=DP1_NOTE)
-        with self.assertRaisesRegex(UserError, "DP1"):
+        self._answer_db1("convenio_colectivo", D(2026, 4, 1), note=DB1_NOTE)
+        with self.assertRaisesRegex(UserError, "DB1"):
             self.pay(self.slip_ana)
         result = self.pay(self.slip_ana, date=D(2026, 4, 1))
         self.assertTrue(result["order"])
 
-    def test_46_dp1_options(self):
-        """R46: DP1 has the two options of the spec, nothing pre-selected, and
+    def test_46_db1_options(self):
+        """R46: DB1 has the two options of the spec, nothing pre-selected, and
         the collective agreement needs its reference in the notes."""
-        decision = self.env.ref(f"{MODULE}.decision_dp1")
-        self.assertEqual(decision.code, "DP1")
+        decision = self.env.ref(f"{MODULE}.decision_db1")
+        self.assertEqual(decision.code, "DB1")
         self.assertEqual(
             decision.option_ids.mapped("code"),
             ["aceptacion_individual", "convenio_colectivo"],
@@ -95,18 +95,18 @@ class TestDominican(DoPaymentCase):
             "¿Cómo consta que el salario puede pagarse por transferencia bancaria?",
         )
         with self.assertRaises(ValidationError):
-            self._answer_dp1("convenio_colectivo", D(2026, 2, 1))
+            self._answer_db1("convenio_colectivo", D(2026, 2, 1))
         with self.assertRaises(ValidationError):
-            self._answer_dp1("convenio_colectivo", D(2026, 2, 1), note="   ")
-        self.assertTrue(self._answer_dp1("aceptacion_individual", D(2026, 2, 1)))
+            self._answer_db1("convenio_colectivo", D(2026, 2, 1), note="   ")
+        self.assertTrue(self._answer_db1("aceptacion_individual", D(2026, 2, 1)))
 
     # Test 23
 
     def test_23_individual_acceptance(self):
-        """Test 23 (R46, R47): DP1 answered aceptacion_individual; Ana accepted
+        """Test 23 (R46, R47): DB1 answered aceptacion_individual; Ana accepted
         on 2025-01-02, Darío has no date: the order has Ana only and Darío is
         skipped with DO-S1."""
-        self._answer_dp1("aceptacion_individual", D(2026, 1, 1))
+        self._answer_db1("aceptacion_individual", D(2026, 1, 1))
         self.ana.with_user(self.manager).l10n_do_transfer_accepted_date = D(2025, 1, 2)
         result = self.pay(self.slip_ana | self.slip_dario)
         self.assertEqual(
@@ -116,17 +116,17 @@ class TestDominican(DoPaymentCase):
         self.assertEqual(self.skipped(result), {"Darío Muestra Peña": "DO-S1"})
         self.assertIn(
             "(Darío Muestra Peña): no consta que el empleado aceptara cobrar por "
-            "transferencia (decisión DP1).",
+            "transferencia (decisión DB1).",
             self.skipped_text(result),
         )
 
     def test_47_accepted_after_execution_date(self):
         """R47: an acceptance dated after the execution date does not count."""
-        self._answer_dp1("aceptacion_individual", D(2026, 1, 1))
+        self._answer_db1("aceptacion_individual", D(2026, 1, 1))
         self.ana.l10n_do_transfer_accepted_date = D(2026, 4, 1)
         with self.assertRaises(UserError) as error:
             self.pay(self.slip_ana)
-        self.assertIn("DP1", str(error.exception))
+        self.assertIn("DB1", str(error.exception))
         self.ana.l10n_do_transfer_accepted_date = D(2026, 3, 31)
         self.assertTrue(self.pay(self.slip_ana)["order"])
 

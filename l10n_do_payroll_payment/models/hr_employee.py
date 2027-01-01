@@ -13,7 +13,7 @@ class HrEmployee(models.Model):
         string="Accepted payment by transfer on",
         groups=PAYROLL_GROUPS,
         help="The day the employee accepted being paid by bank transfer. With "
-        "decision DP1 answered “each employee accepts”, an employee without a "
+        "decision DB1 answered “each employee accepts”, an employee without a "
         "date on or before the execution date is not paid by bank.",
     )
     l10n_do_transfer_document = fields.Binary(
