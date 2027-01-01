@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="account_crypto_statement_import_wizard_view_form" model="ir.ui.view">
+        <field name="model">account.crypto.statement.import.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="statement_id" readonly="1" />
+                    <field name="company_id" invisible="1" />
+                    <field name="template_id" options="{'no_create': True}" />
+                    <field name="data_file" filename="filename" />
+                    <field name="filename" invisible="1" />
+                </group>
+                <p class="text-muted">
+                    The first row of the file names the columns. Rows already imported for this place are skipped; refused rows are listed with their number.
+                </p>
+                <footer>
+                    <button
+                        name="action_import"
+                        type="object"
+                        string="Import"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_statement_explain_wizard_view_form" model="ir.ui.view">
+        <field name="model">account.crypto.statement.explain.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="line_id" readonly="1" />
+                    <field
+                        name="note"
+                        placeholder="Why the line differs from the books"
+                    />
+                </group>
+                <footer>
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Explain"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_exchange_fee_wizard_view_form" model="ir.ui.view">
+        <field name="model">account.crypto.exchange.fee.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="place_id" options="{'no_create': True}" />
+                        <field name="coin_id" />
+                        <field name="fee_kind" />
+                        <field name="time" />
+                        <field name="quantity_text" />
+                    </group>
+                    <group>
+                        <field name="price_id" options="{'no_create': True}" />
+                        <field name="price_text" />
+                        <field name="price_currency_id" />
+                        <field name="company_id" invisible="1" />
+                    </group>
+                </group>
+                <field name="preview_html" />
+                <footer>
+                    <button
+                        name="action_post"
+                        type="object"
+                        string="Post"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

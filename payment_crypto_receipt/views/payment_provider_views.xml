@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">payment.provider.form.crypto</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Crypto assets" name="crypto_places">
+                    <p class="text-muted">
+                        Where the crypto assets received through this provider are held, per crypto asset and network.
+                    </p>
+                    <field name="crypto_place_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="company_id" column_invisible="1" />
+                            <field name="coin_id" options="{'no_create': True}" />
+                            <field name="network" />
+                            <field name="place_key" />
+                            <field name="place_id" options="{'no_create': True}" />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

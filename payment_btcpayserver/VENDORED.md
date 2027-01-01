@@ -36,3 +36,10 @@
   - `README.md` replaced by `readme/` fragments; tests added in `tests/` (BTCPay mocked
     by an in-memory fake of the Greenfield API), and the customer flows in the test-only
     module `payment_btcpayserver_flow_test`.
+- Hooks for `payment_btcpay_coins` (issue #254, spec `specs/payment_btcpay_coins.md`
+  section 2.2, A3 and A4), version 19.0.1.1.0: the checkout builds the body of the
+  create-invoice request with `payment.transaction._btcpay_invoice_request_values()`
+  (same body as before) and reuses a stored invoice only if
+  `_btcpay_invoice_reusable(invoice)` agrees (always, in this module); the webhook also
+  hands the fetched invoice to the transaction, under the key `invoice` of the payment
+  data.

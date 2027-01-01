@@ -1,0 +1,16 @@
+// Copyright 2026 open-erp-suite contributors
+// License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl).
+// R42: the page fits a 360-pixel-wide screen.
+.o_charge_page {
+    .o_charge_container {
+        max-width: 640px;
+    }
+    .o_charge_logo {
+        max-height: 56px;
+        max-width: 120px;
+        object-fit: contain;
+    }
+    .o_charge_root {
+        overflow-wrap: anywhere;
+    }
+}

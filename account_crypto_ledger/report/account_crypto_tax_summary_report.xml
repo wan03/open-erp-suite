@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <template id="tax_summary_body">
+        <div class="o_crypto_tax_summary">
+            <h3>Crypto tax summary</h3>
+            <p>
+                <span t-out="doc.company_id.name" />:
+                <span t-out="doc.date_from" /> - <span t-out="doc.date_to" />
+            </p>
+            <h4>Policy in force</h4>
+            <p t-if="not data['policy']">No policy confirmed for this period.</p>
+            <table class="table table-sm" t-if="data['policy']">
+                <thead>
+                    <tr>
+                        <th>Choice</th>
+                        <th>Option</th>
+                        <th>Chosen by</th>
+                        <th>Chosen at</th>
+                        <th>Source</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="data['choices']" t-as="choice">
+                        <td t-out="choice['label']" />
+                        <td t-out="choice['value']" />
+                        <td t-out="choice['by']" />
+                        <td t-out="choice['at']" />
+                        <td>
+                            <small t-out="choice['source']" />
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <h4>Tax gains and losses</h4>
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Crypto asset</th>
+                        <th>Term</th>
+                        <th class="text-end">Gains</th>
+                        <th class="text-end">Losses</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="data['totals']" t-as="row">
+                        <td t-out="row['coin']" />
+                        <td t-out="row['term']" />
+                        <td class="text-end" t-out="'%.2f' % row['gains']" />
+                        <td class="text-end" t-out="'%.2f' % row['losses']" />
+                    </tr>
+                </tbody>
+            </table>
+            <t t-if="data['review']">
+                <h4
+                >Disposals not converted into money - review with your accountant</h4>
+                <table class="table table-sm o_crypto_review">
+                    <thead>
+                        <tr>
+                            <th>Movement</th>
+                            <th>Date</th>
+                            <th>Kind</th>
+                            <th>Quantity</th>
+                            <th class="text-end">Fair value</th>
+                            <th class="text-end">Book gain or loss</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="data['review']" t-as="movement">
+                            <td t-out="movement.name" />
+                            <td t-out="movement.date" />
+                            <td>
+                                <span t-field="movement.kind" />
+                            </td>
+                            <td t-out="movement.quantity_display" />
+                            <td class="text-end" t-out="'%.2f' % movement.fair_value" />
+                            <td class="text-end" t-out="'%.2f' % movement.book_gain" />
+                        </tr>
+                    </tbody>
+                </table>
+            </t>
+        </div>
+    </template>
+    <template id="report_crypto_tax_summary">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <t t-call="account_crypto_ledger.tax_summary_body">
+                            <t t-set="data" t-value="doc._crypto_data()" />
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+    <record id="action_report_crypto_tax_summary" model="ir.actions.report">
+        <field name="name">Crypto tax summary</field>
+        <field name="model">account.crypto.tax.summary</field>
+        <field name="report_type">qweb-pdf</field>
+        <field
+            name="report_name"
+        >account_crypto_ledger.report_crypto_tax_summary</field>
+        <field
+            name="report_file"
+        >account_crypto_ledger.report_crypto_tax_summary</field>
+    </record>
+</odoo>

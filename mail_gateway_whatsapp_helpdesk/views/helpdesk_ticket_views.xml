@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="ticket_view_form" model="ir.ui.view">
+        <field
+            name="name"
+        >helpdesk.ticket.form (in mail_gateway_whatsapp_helpdesk)</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.ticket_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//form/header" position="inside">
+                <field name="whatsapp_available" invisible="1" />
+                <!-- R10 -->
+                <button
+                    name="action_whatsapp_open_composer"
+                    type="object"
+                    string="WhatsApp"
+                    icon="fa-whatsapp"
+                    groups="mail_gateway.gateway_user"
+                    invisible="not whatsapp_available"
+                />
+            </xpath>
+            <!-- R12 -->
+            <div name="button_box" position="inside">
+                <field name="whatsapp_channel_id" invisible="1" />
+                <button
+                    class="oe_stat_button"
+                    type="object"
+                    name="action_whatsapp_open_conversation"
+                    icon="fa-whatsapp"
+                    string="WhatsApp conversation"
+                    groups="mail_gateway.gateway_user"
+                    invisible="not whatsapp_channel_id"
+                />
+            </div>
+            <div name="button_box" position="after">
+                <div
+                    class="alert alert-info py-1 mb-2"
+                    role="status"
+                    name="whatsapp_window"
+                    invisible="not whatsapp_channel_id"
+                    groups="mail_gateway.gateway_user"
+                >
+                    <i class="fa fa-whatsapp me-1" title="WhatsApp" />
+                    <field name="whatsapp_window_summary" class="d-inline" />
+                </div>
+            </div>
+        </field>
+    </record>
+    <!-- R13 -->
+    <record id="ticket_view_tree" model="ir.ui.view">
+        <field
+            name="name"
+        >helpdesk.ticket.list (in mail_gateway_whatsapp_helpdesk)</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.ticket_view_tree" />
+        <field name="arch" type="xml">
+            <field name="last_stage_update" position="after">
+                <field name="whatsapp_last_message_date" optional="show" readonly="1" />
+            </field>
+        </field>
+    </record>
+    <!-- R15 -->
+    <record id="helpdesk_ticket_view_search" model="ir.ui.view">
+        <field
+            name="name"
+        >helpdesk.ticket.search (in mail_gateway_whatsapp_helpdesk)</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.helpdesk_ticket_view_search" />
+        <field name="arch" type="xml">
+            <filter name="open" position="after">
+                <filter
+                    string="By WhatsApp"
+                    name="whatsapp"
+                    domain="[('whatsapp_from_channel', '=', True)]"
+                />
+            </filter>
+        </field>
+    </record>
+    <record id="view_helpdesk_ticket_kanban" model="ir.ui.view">
+        <field
+            name="name"
+        >helpdesk.ticket.kanban (in mail_gateway_whatsapp_helpdesk)</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.view_helpdesk_ticket_kanban" />
+        <field name="arch" type="xml">
+            <field name="assigned_date" position="after">
+                <field name="whatsapp_channel_id" />
+            </field>
+            <xpath expr="//t[@t-name='card']//field[@name='number']" position="before">
+                <i
+                    t-if="record.whatsapp_channel_id.raw_value"
+                    class="fa fa-whatsapp text-success"
+                    title="WhatsApp"
+                    role="img"
+                    aria-label="WhatsApp"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

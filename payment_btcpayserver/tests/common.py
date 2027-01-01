@@ -14,6 +14,7 @@ import itertools
 import json
 from types import SimpleNamespace
 from unittest.mock import patch
+from urllib.parse import parse_qsl
 
 import requests
 
@@ -25,6 +26,8 @@ from odoo.addons.payment_btcpayserver.models.libs.greenfield_client import (
 FAKE_HOST = "https://btcpay.example.test"
 STORE_ID = "StoreFakeA1"
 API_KEY = "fake-api-key-ABCDEF0123456789"
+# Fictional rates of the store, per crypto currency and for any fiat currency.
+RATES = {"BTC": "50000.00", "LTC": "80.00"}
 
 
 class FakeResponse:
@@ -42,7 +45,9 @@ class FakeResponse:
 
 class FakeBTCPayServer:
     """In-memory BTCPay Server speaking the subset of the Greenfield API the
-    module uses. Several stores and API keys can live on one fake server."""
+    module uses, and the store's rates and an invoice's payment methods,
+    which modules built on it read (#295). Several stores and API keys can
+    live on one fake server."""
 
     def __init__(self, host=FAKE_HOST):
         self.host = host
@@ -52,6 +57,8 @@ class FakeBTCPayServer:
         self.webhooks = {}
         self.pull_payments = {}
         self.payment_methods = {}
+        self.rates = dict(RATES)
+        self.paid = {}  # invoice id -> {payment method id: crypto amount paid}
         self.calls = []
         self.unreachable = False
         self.failures = {}
@@ -85,6 +92,8 @@ class FakeBTCPayServer:
         "webhooks",
         "pull_payments",
         "payment_methods",
+        "rates",
+        "paid",
         "unreachable",
         "failures",
     )
@@ -101,6 +110,21 @@ class FakeBTCPayServer:
         self.invoices[invoice_id].update(values)
         return self.invoices[invoice_id]
 
+    def settle(self, invoice_id, method_id=None):
+        """The customer paid the invoice in full and BTCPay settled it: the
+        invoice's paid amount and the payment of its method (the first one
+        the invoice offers by default), as the Greenfield API reports them."""
+        invoice = self.invoices[invoice_id]
+        method_id = method_id or self._invoice_method_ids(invoice)[0]
+        rate = float(self.rates[method_id.split("-")[0]])
+        self.paid[invoice_id] = {method_id: f"{float(invoice['amount']) / rate:.8f}"}
+        return self.set_invoice(
+            invoice_id,
+            status="Settled",
+            additionalStatus="None",
+            paidAmount=invoice["amount"],
+        )
+
     def calls_to(self, method, fragment):
         return [c for c in self.calls if c[0] == method and fragment in c[1]]
 
@@ -111,7 +135,7 @@ class FakeBTCPayServer:
         self.calls.append((method, url, json))
         if self.unreachable or not url.startswith(f"{self.host}/api/v1/"):
             raise requests.exceptions.ConnectionError("connection refused")
-        path = url[len(f"{self.host}/api/v1") :]
+        path, _sep, query = url[len(f"{self.host}/api/v1") :].partition("?")
         for (f_method, fragment), status in self.failures.items():
             if f_method == method and fragment in path:
                 return FakeResponse(status, {"code": "error", "message": "Failure"})
@@ -130,13 +154,30 @@ class FakeBTCPayServer:
         ):
             return FakeResponse(403, {"code": "forbidden", "message": "Forbidden"})
         rest = parts[2:]
-        return self._route(method, store_id, rest, json)
+        return self._route(method, store_id, rest, json, dict(parse_qsl(query)))
 
-    def _route(self, method, store_id, rest, body):  # noqa: C901
+    def _route(self, method, store_id, rest, body, query=None):  # noqa: C901
+        query = query or {}
         if not rest and method == "GET":
             return FakeResponse(200, self.stores[store_id])
         if rest == ["payment-methods"] and method == "GET":
-            return FakeResponse(200, self.payment_methods[store_id])
+            methods = self.payment_methods[store_id]
+            if query.get("onlyEnabled") == "true":
+                methods = [m for m in methods if m["enabled"]]
+            return FakeResponse(200, methods)
+        if rest == ["rates"] and method == "GET":
+            pair = query.get("currencyPair", "")
+            rate = self.rates.get(pair.split("_")[0])
+            return FakeResponse(
+                200,
+                [
+                    {
+                        "currencyPair": pair,
+                        "rate": rate,
+                        "errors": [] if rate else ["No rate available"],
+                    }
+                ],
+            )
         if rest == ["invoices"] and method == "POST":
             invoice_id = f"Inv{next(self._ids):04d}"
             invoice = {
@@ -148,6 +189,7 @@ class FakeBTCPayServer:
                 "checkout": body.get("checkout") or {},
                 "status": "New",
                 "additionalStatus": "None",
+                "paidAmount": "0.00",
                 "checkoutLink": f"{self.host}/i/{invoice_id}",
             }
             self.invoices[invoice_id] = invoice
@@ -158,6 +200,8 @@ class FakeBTCPayServer:
                 return FakeResponse(404, {"code": "invoice-not-found", "message": "No"})
             if len(rest) == 2 and method == "GET":
                 return FakeResponse(200, invoice)
+            if rest[2:] == ["payment-methods"] and method == "GET":
+                return FakeResponse(200, self._invoice_payment_methods(invoice))
             if rest[2:] == ["refund"] and method == "POST":
                 pp_id = f"PP{next(self._ids):04d}"
                 pull_payment = {
@@ -191,6 +235,34 @@ class FakeBTCPayServer:
                 del self.webhooks[rest[1]]
                 return FakeResponse(200)
         return FakeResponse(404, {"code": "not-found", "message": "Unknown route"})
+
+    def _invoice_method_ids(self, invoice):
+        """The methods an invoice offers: those it was created with, else
+        the store's enabled ones."""
+        return invoice["checkout"].get("paymentMethods") or [
+            m["paymentMethodId"]
+            for m in self.payment_methods[invoice["storeId"]]
+            if m["enabled"]
+        ]
+
+    def _invoice_payment_methods(self, invoice):
+        paid = self.paid.get(invoice["id"], {})
+        answer = []
+        for method_id in self._invoice_method_ids(invoice):
+            rate = self.rates.get(method_id.split("-")[0], "1")
+            method_paid = paid.get(method_id, "0.00000000")
+            answer.append(
+                {
+                    "paymentMethodId": method_id,
+                    "currency": method_id.split("-")[0],
+                    "rate": rate,
+                    "amount": f"{float(invoice['amount']) / float(rate):.8f}",
+                    "paymentMethodPaid": method_paid,
+                    "paymentMethodFee": "0.00000000",
+                    "payments": [],
+                }
+            )
+        return answer
 
 
 def sign(body, secret):

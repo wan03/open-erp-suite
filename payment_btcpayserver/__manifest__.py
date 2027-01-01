@@ -7,7 +7,7 @@
     "author": "BTCPay Server team and contributors, open-erp-suite contributors",
     "website": "https://github.com/wan03/open-erp-suite",
     "category": "Accounting/Payment Providers",
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.1.0",
     "license": "GPL-3",
     "development_status": "Beta",
     "application": False,

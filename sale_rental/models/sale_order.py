@@ -17,10 +17,21 @@ logger = logging.getLogger(__name__)
 class SaleOrder(models.Model):
     _inherit = "sale.order"
 
+    def _action_cancel(self):
+        """When a confirmed sale of rented items is cancelled, the items
+        still with the customer are expected back again."""
+        rentals = self.order_line.filtered(
+            lambda line: line.sell_rental_id and line.state == "sale"
+        ).sell_rental_id
+        res = super()._action_cancel()
+        if rentals:
+            rentals.sudo()._restore_rental_returns()
+        return res
+
     def action_cancel(self):
         """
         When the user cancels a rental extension, Odoo writes the initial
-        end date on the return picking
+        end date on every open return move of the rental
         """
         res = super().action_cancel()
         for order in self:
@@ -29,9 +40,9 @@ class SaleOrder(models.Model):
                 and lin.extension_rental_id
             ):
                 initial_end_date = line.extension_rental_id.end_date
-                line.extension_rental_id.in_move_id.write(
+                line.extension_rental_id.sudo()._get_rental_open_return_moves().write(
                     {
-                        "date": initial_end_date,
+                        "date": fields.Datetime.to_datetime(initial_end_date),
                     }
                 )
         return res
@@ -124,19 +135,34 @@ class SaleOrderLine(models.Model):
                     )
                 # the module sale_start_end_dates checks that, when we have
                 # must_have_dates, we have start + end dates
-            elif line.sell_rental_id:
-                if line.product_uom_qty != line.sell_rental_id.rental_qty:
-                    raise ValidationError(
-                        self.env._(
-                            "On the sale order line with product %(name)s "
-                            "you are trying to sell a rented product with a "
-                            "quantity (%(uom_qty)s) that is different from the rented "
-                            "quantity (%(rental_qty)s). This is not supported.",
-                            name=line.product_id.display_name,
-                            uom_qty=line.product_uom_qty,
-                            rental_qty=line.sell_rental_id.rental_qty,
-                        )
+            elif line.sell_rental_id and line.state in ("draft", "sent"):
+                line._check_sell_rental_qty()
+
+    def _check_sell_rental_qty(self):
+        """A sale of rented items is for every item of the rental still with
+        the customer or still to be delivered, and no more: the sale cancels
+        every open return of the rental. Checked on quotations, and again
+        when the order is confirmed, since items may have come back in the
+        meantime."""
+        for line in self.filtered("sell_rental_id"):
+            rental = line.sell_rental_id
+            uom = rental.rented_product_id.uom_id
+            qty = line.product_uom_id._compute_quantity(line.product_uom_qty, uom)
+            left = rental._get_rental_sellable_qty()
+            if uom.compare(qty, left):
+                raise ValidationError(
+                    self.env._(
+                        "The sale order line with product %(product)s sells "
+                        "%(qty)s %(uom)s of the rental %(rental)s, but "
+                        "%(left)s %(uom)s are still with the customer or still "
+                        "to be delivered. Sell exactly that quantity.",
+                        product=line.product_id.display_name,
+                        qty=f"{qty:g}",
+                        uom=uom.name,
+                        rental=rental.display_name,
+                        left=f"{left:g}",
                     )
+                )
 
     def _prepare_rental(self):
         self.ensure_one()
@@ -220,24 +246,18 @@ class SaleOrderLine(models.Model):
                 line.rental_type == "rental_extension"
                 and line.product_id.rented_product_id
                 and line.extension_rental_id
-                and line.extension_rental_id.in_move_id
             ):
+                # Every return still to come, whatever part of the rental
+                # it brings back. Returns created later take the rental's
+                # end date (see stock.rule).
                 end_datetime = fields.Datetime.to_datetime(line.end_date)
-                line.extension_rental_id.in_move_id.write(
+                line.extension_rental_id.sudo()._get_rental_open_return_moves().write(
                     {
                         "date": end_datetime,
                     }
                 )
             elif line.sell_rental_id:
-                if line.sell_rental_id.out_move_id.state != "done":
-                    raise UserError(
-                        self.env._(
-                            "Cannot sell the rental %(name)s because it has "
-                            "not been delivered",
-                            name=line.sell_rental_id.display_name,
-                        )
-                    )
-                line.sell_rental_id.in_move_id._action_cancel()
+                line._sell_rented_items()
 
         if errors:
             raise UserError("\n".join(errors))
@@ -247,6 +267,33 @@ class SaleOrderLine(models.Model):
             previous_product_uom_qty=previous_product_uom_qty
         )
         return res
+
+    def _sell_rented_items(self):
+        """Check that some items of the rental to sell are with the customer
+        or on their way, and stop waiting for the return of any of them."""
+        self.ensure_one()
+        rental = self.sell_rental_id
+        uom = rental.rented_product_id.uom_id
+        # The order of the rental may be another salesperson's.
+        qties = rental.sudo()._get_rental_quantities()
+        if uom.is_zero(qties["delivered"]):
+            raise UserError(
+                self.env._(
+                    "Cannot sell the rental %(name)s because it has not been delivered",
+                    name=rental.display_name,
+                )
+            )
+        if uom.is_zero(qties["with_customer"]) and uom.is_zero(qties["to_deliver"]):
+            raise UserError(
+                self.env._(
+                    "Cannot sell the rental %(name)s because none of its items "
+                    "is still out: they have all been returned, sold or "
+                    "scrapped.",
+                    name=rental.display_name,
+                )
+            )
+        self._check_sell_rental_qty()
+        rental.sudo()._get_rental_open_return_moves()._action_cancel()
 
     def _prepare_procurement_values(self):
         """
@@ -350,8 +397,15 @@ class SaleOrderLine(models.Model):
 
     @api.onchange("sell_rental_id")
     def sell_rental_id_change(self):
+        """Propose every item of the rental still with the customer or still
+        to be delivered."""
         if self.sell_rental_id:
-            self.product_uom_qty = self.sell_rental_id.rental_qty
+            rental = self.sell_rental_id
+            qty = rental._get_rental_sellable_qty()
+            uom = self.product_uom_id or rental.rented_product_id.uom_id
+            self.product_uom_qty = rental.rented_product_id.uom_id._compute_quantity(
+                qty, uom
+            )
 
     @api.onchange("rental_qty", "number_of_days", "product_id")
     def rental_qty_number_of_days_change(self):

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo noupdate="1">
+    <!-- R112: the Dominican notice, in our own words, on the provider that
+         payment_binance_merchant installs. Copies of it (one per company) carry
+         it; the post-init hook and `create` give it to the others.
+
+         How the six sources are counted (test 36): one item per legal
+         instrument or issuer that R112 cites, in the order the spec gives them:
+           1. the Constitution, arts. 228-230;
+           2. Ley 183-02, art. 24;
+           3. the Banco Central communiqués (27 June 2017 and 30 September 2021,
+              one item: same issuer, same statement);
+           4. the Reglamento de Sistemas de Pago, art. 11 lit. v (JM 210129-02);
+           5. the Codigo Tributario, arts. 267, 268, 296 and 297;
+           6. the two DGII letters (10 October 2023 and 16 September 2024, one
+              item: same issuer, same position).
+         Each item has the class o_l10n_do_source, which the tests count.
+
+         The spec's terms are on a record of payment_binance_merchant, so
+         `odoo i18n export` does not list them for this module: the POT keeps
+         them under that record's xml id (they load all the same). -->
+    <record
+        id="payment_binance_merchant.payment_provider_binance_merchant"
+        model="payment.provider"
+    >
+        <field name="l10n_do_binance_notice" type="html">
+            <div>
+                <p>
+                    <strong>Dominican Republic: crypto assets, money and taxes</strong>
+                </p>
+                <p
+                >The Dominican peso is the only legal tender in the country. Crypto assets are not legal tender: they are not regulated or supervised, they are not foreign currency under the exchange regime, and nothing guarantees them as a means of payment.</p>
+                <p
+                >Sources, as cited in DGII's letters of 10 October 2023 and 16 September 2024:</p>
+                <ul>
+                    <li
+                        class="o_l10n_do_source"
+                    >Constitution of the Dominican Republic, articles 228 to 230.</li>
+                    <li
+                        class="o_l10n_do_source"
+                    >Law 183-02 (Monetary and Financial Law), article 24.</li>
+                    <li
+                        class="o_l10n_do_source"
+                    >Central Bank communiqués of 27 June 2017 and 30 September 2021.</li>
+                    <li
+                        class="o_l10n_do_source"
+                    >Payment Systems Regulation, article 11, letter v (Monetary Board resolution JM 210129-02 of 29 January 2021).</li>
+                </ul>
+                <p
+                >DGII's position: when crypto assets received in a wallet are converted into money, the gain is taxable income.</p>
+                <p>Sources:</p>
+                <ul>
+                    <li
+                        class="o_l10n_do_source"
+                    >Tax Code (Código Tributario), articles 267, 268, 296 and 297.</li>
+                    <li
+                        class="o_l10n_do_source"
+                    >DGII letters of 10 October 2023 and 16 September 2024.</li>
+                </ul>
+                <p
+                >Your business remains responsible for its own legal and tax treatment of crypto payments. This notice is for information only and blocks nothing; it does not decide how received crypto is booked.</p>
+            </div>
+        </field>
+    </record>
+</odoo>
