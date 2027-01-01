@@ -296,13 +296,10 @@ class HrAppraisal(models.Model):
 
     def _inverse_employee_feedback(self):
         for record in self:
-            stored = record.sudo().employee_feedback_stored
-            # A draft the user cannot read is not theirs to replace, even
-            # with the same text; an empty one is filled with the template's
-            # text when the appraisal is started.
-            if not (
-                record._can_read_employee_feedback() or tools.is_html_empty(stored)
-            ):
+            # A draft the user cannot read is not theirs to write, even with
+            # the same text or when still empty (create() sets the starting
+            # text).
+            if not record._can_read_employee_feedback():
                 raise AccessError(
                     self.env._(
                         "Only %(employee)s and the appraisal HR officers can "
@@ -310,6 +307,7 @@ class HrAppraisal(models.Model):
                         employee=record.sudo().employee_id.name,
                     )
                 )
+            stored = record.sudo().employee_feedback_stored
             if _same_html(record.employee_feedback, stored):
                 continue
             record.sudo().employee_feedback_stored = record.employee_feedback
@@ -476,7 +474,14 @@ class HrAppraisal(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
+        # Whoever starts the appraisal sets the starting text of the
+        # self-assessment (the template's), which they may not read after.
+        vals_list = [dict(vals) for vals in vals_list]
+        texts = [vals.pop("employee_feedback", None) for vals in vals_list]
         records = super().create(vals_list)
+        for record, text in zip(records, texts, strict=True):
+            if text is not None:
+                record.sudo().employee_feedback_stored = text
         if not self.env.su:
             records.filtered(
                 "employee_feedback_published"
