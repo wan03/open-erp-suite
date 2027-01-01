@@ -424,20 +424,23 @@ describe("what loses data in real life", () => {
     test("R99: a waiting new version is activated only with an empty outbox and no field focused", async () => {
         const { ctl, server, clock } = await startDay();
         const posted = [];
-        const waiting = { postMessage: (message) => posted.push(message) };
-        ctl.updates.registration = { waiting };
-        server.failNext(10, "network");
+        ctl.updates.registration = { waiting: { postMessage: (message) => posted.push(message) } };
+        server.failNext(1, "network");
         await ctl.answer(101, LINE.Q1(101), "yes");
         expect(ctl.updates.tryActivate()).toBe(false);
-        server.failures = [];
         await clock.advance(1000);
-        await clock.advance(2000);
         await ctl.idle();
-        expect(ctl.state.pendingCount).toBe(0);
+        // Still unsent after a failed sending: the old version stays.
+        expect(ctl.state.pendingCount).toBe(1);
+        expect(posted).toEqual([]);
         const input = document.createElement("input");
         document.body.appendChild(input);
         input.focus();
-        expect(ctl.updates.tryActivate()).toBe(false);
+        await clock.advance(2000);
+        await ctl.idle();
+        // Everything is sent, but a field has focus.
+        expect(ctl.state.pendingCount).toBe(0);
+        expect(posted).toEqual([]);
         input.blur();
         input.remove();
         expect(ctl.updates.tryActivate()).toBe(true);

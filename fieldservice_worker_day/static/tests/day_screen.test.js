@@ -1,7 +1,8 @@
-import { afterEach, describe, expect, test } from "@odoo/hoot";
+import { after, afterEach, describe, expect, getFixture, test } from "@odoo/hoot";
 import { click, edit, queryAll, queryAllTexts, queryOne } from "@odoo/hoot-dom";
 import { animationFrame } from "@odoo/hoot-mock";
-import { mountWithCleanup, patchWithCleanup } from "@web/../tests/web_test_helpers";
+import { patchWithCleanup } from "@web/../tests/web_test_helpers";
+import { mountComponent } from "@web/env";
 
 import { DayController } from "@fieldservice_worker_day/day_screen/controller";
 import { DayScreen } from "@fieldservice_worker_day/day_screen/components/day_screen";
@@ -31,7 +32,13 @@ async function mountDay({ server, platform, clock, hash = "" } = {}) {
     window.location.hash = hash;
     const ctl = new DayController({ platform, boot: { app_version: "19.0.1.0.0" } });
     controllers.push(ctl);
-    await mountWithCleanup(DayScreen, { props: { controller: ctl } });
+    // A bare environment, as on the page: the screen uses no service, so the
+    // test does not depend on the services other installed modules add.
+    const app = await mountComponent(DayScreen, getFixture(), {
+        env: {},
+        props: { controller: ctl },
+    });
+    after(() => app.destroy());
     await ctl.idle();
     await animationFrame();
     return { ctl, server, platform, clock };
@@ -157,6 +164,8 @@ describe("messages that cannot be missed (R81, R89, R90, R97)", () => {
         server.sessionExpired = true;
         await click(`.o_fsm_day_line[data-line-id="${LINE.Q1(102)}"] button:contains(Sí)`);
         await click(`.o_fsm_day_line[data-line-id="${LINE.Q3(102)}"] label:contains(Sucio)`);
+        // The taps are stored first; sending is due one second later.
+        await refresh(ctl);
         await clock.advance(1000);
         await refresh(ctl);
         expect(".o_fsm_day_session_expired").toHaveText(
@@ -184,7 +193,7 @@ describe("time, completion and signature (R58, R70, R76, R105)", () => {
         });
         const [start] = (await ctl.store.getAll("outbox")).filter((c) => c.kind === "timer_start");
         expect(start.payload.location).toEqual({ latitude: 19.4517, longitude: -70.697, accuracy: 25 });
-        expect(".o_fsm_day_bottom_bar button").toHaveText("Pausar");
+        expect(".o_fsm_day_bottom_bar .o_fsm_day_timer_action").toHaveText("Pausar");
         const asked = [];
         platform.confirm = async (message) => {
             asked.push(message);

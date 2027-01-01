@@ -15,7 +15,7 @@ export const DB = "hoot_db";
 // Line ids of the worksheet WT copied on O1 (101), O2 (102) and O5 (105).
 export function wtLines(orderId) {
     const base = orderId * 10;
-    const opt = (n) => base * 10 + n;
+    const opt = (n) => orderId * 100 + 40 + n; // LINE.LIMPIO, SUCIO, DANADO
     const line = (n, kind, label, extra = {}) => ({
         id: base + n,
         sequence: n * 10,

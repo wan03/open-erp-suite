@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="fieldservice_worker_day.DayScreen">
+        <div class="o_fsm_day" t-att-data-revision="cs.revision">
+            <header class="o_fsm_day_top">
+                <div class="o_fsm_day_status" role="status" aria-live="polite" t-esc="statusText"/>
+                <div class="o_fsm_day_top_actions">
+                    <button type="button" class="btn btn-light o_fsm_day_send_now" t-on-click="() => ctl.sendNow()">Send now</button>
+                    <button type="button" class="btn btn-light o_fsm_day_logout" t-on-click="() => ctl.logout()">Sign out</button>
+                </div>
+            </header>
+
+            <div t-if="cs.storeError" class="alert alert-danger o_fsm_day_store_error" role="alert" t-esc="ctl.storeErrorText()"/>
+            <div t-if="cs.sessionExpired" class="alert alert-warning o_fsm_day_session_expired" role="alert">
+                <span t-esc="ctl.sessionText(cs)"/>
+                <t t-esc="' '"/><!-- keeps the message and the link apart for readers -->
+                <a class="btn btn-primary ms-2" t-att-href="ctl.loginUrl()">Sign in</a>
+            </div>
+            <div t-if="cs.otherUserPending" class="alert alert-info o_fsm_day_other_user" t-esc="ctl.otherUserText(cs)"/>
+            <div t-if="cs.lowSpaceMb !== null" class="alert alert-warning o_fsm_day_low_space" t-esc="ctl.lowSpaceText(cs)"/>
+            <div t-if="cs.offline and cs.snapshotTime and cs.phase === 'ready'" class="alert alert-secondary o_fsm_day_offline" t-esc="ctl.offlineText(cs)"/>
+            <div t-if="cs.locationNotice" class="alert alert-info o_fsm_day_location_notice" role="alert">
+                <span>The company keeps the location of this phone when each order is started and completed. Your location is not recorded at any other moment.</span>
+                <t t-esc="' '"/><!-- keeps the message and the button apart for readers -->
+                <button type="button" class="btn btn-primary ms-2" t-on-click="() => ctl.acknowledgeLocationNotice()">Understood</button>
+            </div>
+
+            <main class="o_fsm_day_main">
+                <t t-if="cs.phase === 'loading'">
+                    <p class="o_fsm_day_loading">Loading…</p>
+                </t>
+                <t t-elif="cs.phase === 'first_offline'">
+                    <p class="o_fsm_day_first_offline" t-esc="ctl.firstOfflineText()"/>
+                </t>
+                <t t-elif="cs.phase === 'gate'">
+                    <p class="o_fsm_day_gate" t-esc="cs.gateMessage"/>
+                </t>
+                <t t-elif="route.name === 'rejected'">
+                    <t t-call="fieldservice_worker_day.DayRejected"/>
+                </t>
+                <t t-elif="route.name === 'order' or route.name === 'signature'">
+                    <t t-if="order">
+                        <OrderPage t-if="route.name === 'order'" controller="ctl" order="order" revision="cs.revision" go.bind="go"/>
+                        <SignaturePage t-else="" controller="ctl" order="order" revision="cs.revision" go.bind="go"/>
+                    </t>
+                    <t t-else="">
+                        <p class="o_fsm_day_not_own">This order is not assigned to you.</p>
+                        <button type="button" class="btn btn-light o_fsm_day_back" t-on-click="() => this.go('#/')">Back to my day</button>
+                    </t>
+                </t>
+                <t t-else="">
+                    <t t-call="fieldservice_worker_day.DayList"/>
+                </t>
+            </main>
+
+            <div t-if="cs.confirm" class="o_fsm_day_confirm" role="dialog" aria-modal="true">
+                <div class="o_fsm_day_confirm_box">
+                    <p t-esc="cs.confirm.message"/>
+                    <div class="o_fsm_day_confirm_buttons">
+                        <button type="button" class="btn btn-light" t-on-click="() => this.answerConfirm(false)">Cancel</button>
+                        <button type="button" class="btn btn-primary" t-on-click="() => this.answerConfirm(true)">Accept</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="fieldservice_worker_day.DayList">
+        <div class="o_fsm_day_list">
+            <button t-if="cs.rejected.length" type="button" class="btn btn-warning w-100 o_fsm_day_rejected_link" t-on-click="() => this.go('#/no-aplicados')">
+                <t t-esc="rejectedLinkText"/>
+            </button>
+            <section class="o_fsm_day_section o_fsm_day_section_today">
+                <h2>Today</h2>
+                <p t-if="!cs.day.today.length" class="o_fsm_day_empty">No orders for today.</p>
+                <t t-foreach="cs.day.today" t-as="o" t-key="o.id">
+                    <DayCard order="o" tz="cs.tz" showCompany="showCompany" revision="cs.revision"/>
+                </t>
+            </section>
+            <section t-if="cs.day.late.length" class="o_fsm_day_section o_fsm_day_section_late">
+                <h2>Overdue</h2>
+                <t t-foreach="cs.day.late" t-as="o" t-key="o.id">
+                    <DayCard order="o" tz="cs.tz" showCompany="showCompany" revision="cs.revision"/>
+                </t>
+            </section>
+            <section t-if="cs.day.done.length" class="o_fsm_day_section o_fsm_day_section_done">
+                <button type="button" class="btn btn-light w-100 text-start o_fsm_day_done_toggle" t-att-aria-expanded="ui.showDone ? 'true' : 'false'" t-on-click="() => ui.showDone = !ui.showDone">
+                    <h2 class="d-inline">Completed today</h2> <span class="badge text-bg-secondary" t-esc="cs.day.done.length"/>
+                </button>
+                <t t-if="ui.showDone">
+                    <t t-foreach="cs.day.done" t-as="o" t-key="o.id">
+                        <DayCard order="o" tz="cs.tz" showCompany="showCompany" revision="cs.revision"/>
+                    </t>
+                </t>
+            </section>
+        </div>
+    </t>
+
+    <t t-name="fieldservice_worker_day.DayRejected">
+        <div class="o_fsm_day_rejected">
+            <button type="button" class="btn btn-light o_fsm_day_back" t-on-click="() => this.go('#/')">Back to my day</button>
+            <h2>Not applied</h2>
+            <p t-if="!cs.rejected.length">Nothing to review.</p>
+            <ul class="list-unstyled">
+                <li t-foreach="cs.rejected" t-as="entry" t-key="entry.id" class="o_fsm_day_rejected_entry">
+                    <strong t-esc="entry.order_name"/>
+                    <p class="o_fsm_day_rejected_message" t-esc="entry.message"/>
+                    <button type="button" class="btn btn-primary" t-on-click="() => ctl.acknowledge(entry.id)">Understood</button>
+                </li>
+            </ul>
+        </div>
+    </t>
+
+    <t t-name="fieldservice_worker_day.DayCard">
+        <article class="o_fsm_day_card" t-att-data-order-id="props.order.id">
+            <a class="o_fsm_day_card_open" t-att-href="'#/orden/' + props.order.id">
+                <h3 class="o_fsm_day_card_title"><t t-esc="time"/> <t t-esc="props.order.name"/></h3>
+                <p t-if="props.order.role === 'support'" class="o_fsm_day_role">Support</p>
+                <p t-if="props.showCompany" class="o_fsm_day_company" t-esc="props.order.company"/>
+                <p class="o_fsm_day_place">
+                    <strong t-esc="props.order.location.name"/><br/>
+                    <t t-esc="address"/>
+                </p>
+                <p class="o_fsm_day_type" t-esc="props.order.type"/>
+                <p class="o_fsm_day_card_meta">
+                    <span class="o_fsm_day_progress" t-esc="progress"/>
+                    <span class="o_fsm_day_card_status" t-esc="status"/>
+                </p>
+            </a>
+            <div class="o_fsm_day_card_actions">
+                <a t-if="props.order.location.directions_url" class="btn btn-light o_fsm_day_directions" t-att-href="props.order.location.directions_url" target="_blank" rel="noopener noreferrer">Directions</a>
+                <a t-if="props.order.location.call_url" class="btn btn-light o_fsm_day_call" t-att-href="props.order.location.call_url">Call</a>
+            </div>
+        </article>
+    </t>
+
+</templates>

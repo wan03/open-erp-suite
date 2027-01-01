@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+
+    <t t-name="fieldservice_worker_day.WorksheetLine">
+        <div t-attf-class="o_fsm_day_line o_fsm_day_line_{{line.kind}}" t-att-data-line-id="line.id">
+            <t t-if="line.kind === 'section'">
+                <h4 class="o_fsm_day_line_section" t-esc="line.label"/>
+            </t>
+            <t t-else="">
+                <div class="o_fsm_day_line_head">
+                    <span class="o_fsm_day_line_label" t-esc="line.label"/>
+                    <span t-if="line.required" class="o_fsm_day_required">Required</span>
+                    <span t-if="saving" class="o_fsm_day_saving">Saving…</span>
+                    <span t-elif="unsent" class="o_fsm_day_unsent">Not sent</span>
+                </div>
+                <p t-if="line.help" class="o_fsm_day_help" t-esc="line.help"/>
+
+                <t t-if="line.kind === 'yes_no'">
+                    <div class="o_fsm_day_yes_no" role="group">
+                        <button type="button" t-attf-class="btn btn-lg {{value === 'yes' ? 'btn-primary active' : 'btn-outline-primary'}}" t-att-aria-pressed="value === 'yes' ? 'true' : 'false'" t-att-disabled="props.readonly" t-on-click="() => this.tap('yes')">Yes</button>
+                        <button type="button" t-attf-class="btn btn-lg {{value === 'no' ? 'btn-primary active' : 'btn-outline-primary'}}" t-att-aria-pressed="value === 'no' ? 'true' : 'false'" t-att-disabled="props.readonly" t-on-click="() => this.tap('no')">No</button>
+                    </div>
+                </t>
+                <t t-elif="line.kind === 'number'">
+                    <div class="o_fsm_day_number">
+                        <input type="text" inputmode="decimal" class="form-control" t-att-value="local.value" t-att-disabled="props.readonly" t-att-aria-label="line.label" t-on-input="onInput" t-on-blur="onBlur"/>
+                        <span t-if="line.unit" class="o_fsm_day_unit" t-esc="line.unit"/>
+                    </div>
+                </t>
+                <t t-elif="line.kind === 'text'">
+                    <textarea class="form-control" rows="3" t-att-value="local.value" t-att-disabled="props.readonly" t-att-aria-label="line.label" t-on-input="onInput" t-on-blur="onBlur"/>
+                    <p class="o_fsm_day_counter" t-esc="counter"/>
+                </t>
+                <t t-elif="line.kind === 'choice'">
+                    <div class="o_fsm_day_options" role="radiogroup">
+                        <label t-foreach="line.options" t-as="option" t-key="option.id" t-attf-class="o_fsm_day_option {{isChosen(option) ? 'o_fsm_day_option_checked' : ''}}">
+                            <input type="radio" t-att-name="'o_fsm_day_opt_' + key" t-att-checked="isChosen(option)" t-att-disabled="props.readonly" t-on-change="() => this.tap(option.id)"/>
+                            <span t-esc="option.label"/>
+                        </label>
+                    </div>
+                </t>
+                <t t-elif="line.kind === 'photo'">
+                    <p class="o_fsm_day_photo_notice" t-esc="photoNotice"/>
+                    <p class="o_fsm_day_photo_count" t-esc="photoCountText"/>
+                    <div class="o_fsm_day_photos">
+                        <figure t-foreach="photos" t-as="photo" t-key="photo.client_id || photo.id" class="o_fsm_day_photo">
+                            <img t-if="photoSrc(photo)" t-att-src="photoSrc(photo)" alt="" loading="lazy"/>
+                            <div t-else="" class="o_fsm_day_photo_placeholder"/>
+                            <figcaption>
+                                <span t-if="photo.unsent" class="o_fsm_day_unsent">Not sent</span>
+                                <button t-if="!props.readonly" type="button" class="btn btn-light o_fsm_day_remove" t-on-click="() => this.removePhoto(photo)">Remove</button>
+                            </figcaption>
+                        </figure>
+                    </div>
+                    <div t-if="!props.readonly" class="o_fsm_day_photo_buttons">
+                        <label class="btn btn-secondary o_fsm_day_take_photo">
+                            Take photo
+                            <input type="file" class="visually-hidden" accept="image/jpeg,image/png,image/webp" capture="environment" t-on-change="onFiles"/>
+                        </label>
+                        <label class="btn btn-light o_fsm_day_choose_photo">
+                            Choose from gallery
+                            <input type="file" class="visually-hidden" accept="image/jpeg,image/png,image/webp" multiple="multiple" t-on-change="onFiles"/>
+                        </label>
+                    </div>
+                </t>
+
+                <p t-if="error" class="o_fsm_day_error" role="alert" t-esc="error"/>
+                <button t-if="!props.readonly and line.kind !== 'photo' and (value !== null or local.value)" type="button" class="btn btn-link o_fsm_day_clear" t-on-click="clear">Clear answer</button>
+            </t>
+        </div>
+    </t>
+
+</templates>

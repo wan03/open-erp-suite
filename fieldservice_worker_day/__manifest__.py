@@ -45,6 +45,7 @@
             "web_tour/static/src/tour_utils.js",
         ],
         "web.assets_unit_tests": [
+            "web/static/lib/signature_pad/signature_pad.umd.js",
             "fieldservice_worker_day/static/src/day_screen/**/*",
             ("remove", "fieldservice_worker_day/static/src/day_screen/main.js"),
             ("remove", "fieldservice_worker_day/static/src/day_screen/**/*.scss"),
