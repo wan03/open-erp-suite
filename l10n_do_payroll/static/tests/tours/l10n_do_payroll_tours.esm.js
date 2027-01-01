@@ -774,7 +774,8 @@ registry.category("web_tour.tours").add("l10n_do_payroll_offcycle_tour", {
         ),
         {
             content: "El mes de retención es el de la fecha de pago",
-            trigger: ".o_form_view .o_field_widget[name=l10n_do_month]:contains(mar de 2026)",
+            trigger:
+                ".o_form_view .o_field_widget[name=l10n_do_month]:contains(mar de 2026)",
         },
         ...stepUtils.saveForm(),
         {

@@ -372,12 +372,16 @@ class HrPayslip(models.Model):
                 if date_from <= day <= date_to:
                     rows[month_start(day)]["amount"] += share
 
-        histories = self.env["l10n_do.payroll.salary.history"].sudo().search(
-            [
-                ("employee_id", "=", employee.id),
-                ("month", ">=", month_start(date_from)),
-                ("month", "<=", date_to),
-            ]
+        histories = (
+            self.env["l10n_do.payroll.salary.history"]
+            .sudo()
+            .search(
+                [
+                    ("employee_id", "=", employee.id),
+                    ("month", ">=", month_start(date_from)),
+                    ("month", "<=", date_to),
+                ]
+            )
         )
         for entry in histories:
             if entry.month in rows:
@@ -441,8 +445,7 @@ class PayrollSalaryHistory(models.Model):
     )
     month = fields.Date(
         required=True,
-        help="The month of the salary; any day of it can be given, the first is "
-        "kept.",
+        help="The month of the salary; any day of it can be given, the first is kept.",
     )
     amount = fields.Float(
         string="Ordinary salary",
@@ -513,5 +516,3 @@ class PayrollSalaryHistory(models.Model):
         for entry in self:
             month = format_month(entry.month) if entry.month else ""
             entry.display_name = f"{entry.employee_id.name or ''} {month}".strip()
-
-

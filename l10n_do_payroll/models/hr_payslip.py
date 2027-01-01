@@ -354,8 +354,7 @@ class HrPayslip(models.Model):
                     # R8: an off-cycle payslip paid after the contract ended
                     # (a leaver's Christmas salary) uses its last version.
                     found = (
-                        payslip.employee_id.l10n_do_version_on(payslip.date_to)
-                        or found
+                        payslip.employee_id.l10n_do_version_on(payslip.date_to) or found
                     )
             if found and payslip._l10n_do_applies():
                 found = (payslip.contract_id & found) or found.sorted("date_version")[

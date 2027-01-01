@@ -7,13 +7,13 @@
   and O: R82-R87, R89-R97, R105, R106), as assigned by issue #293; each with its
   acceptance tests. The spec's open questions take their defaults.
 - Spec: specs/l10n_do_payroll_statutory_pay.md @
-  a5a1b42a595832365973cd5f7e7daeb654b94f4e: steps P1 (R1-R7, R10 with decision D22,
-  R13; tests A1-A5) and P2 (R8, R9; test A6), as assigned by issue #334, with their
+  a5a1b42a595832365973cd5f7e7daeb654b94f4e: steps P1 (R1-R7, R10 with decision D22, R13;
+  tests A1-A5) and P2 (R8, R9; test A6), as assigned by issue #334, with their
   acceptance tests. The spec's open questions take their defaults.
 - Spec sources: specs/\_sources/l10n_do_payroll.md @
   267fe3a8ad6d2d0473c9fc95c5363f1432b5ea28 (not read by the implementation sessions, as
-  `standards/role-impl.md` requires); specs/\_sources/l10n_do_payroll_statutory_pay.md
-  @ 5e8e67c0d7ecfae6cec96c8dd25a3bfdad91292e (not read by the implementation session)
+  `standards/role-impl.md` requires); specs/\_sources/l10n_do_payroll_statutory_pay.md @
+  5e8e67c0d7ecfae6cec96c8dd25a3bfdad91292e (not read by the implementation session)
 - Spec session: 576bf6c0-7a7e-4f6d-983b-ea32d323cb31, 2026-12-31 (issue #240)
 - Spec session of the statutory pay spec: 644a9bb7-26d8-47af-ac9b-d9db23cf2bd2,
   2027-01-01 (issue #312)

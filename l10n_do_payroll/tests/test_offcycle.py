@@ -104,9 +104,7 @@ class DoOffCycleCase(DoStatutoryCase):
                 )
         for field, amount in (values or {}).items():
             with self.subTest(field=field):
-                self.assertAlmostEqual(
-                    sum(slips.mapped(field)), amount, places=2
-                )
+                self.assertAlmostEqual(sum(slips.mapped(field)), amount, places=2)
 
 
 @tagged("post_install", "-at_install")
@@ -174,9 +172,7 @@ class TestOffCycle(DoOffCycleCase):
         self.assertAmounts(regular, {"DO_ISR": 3486.65})
         regular.action_payslip_done()
         off = self.offcycle(self.ana, D(2026, 3, 20), {"DO_COM": 10000.0})
-        self.assertAmounts(
-            off, {"DO_SFS": 304.00, "DO_AFP": 287.00, "DO_ISR": 1881.80}
-        )
+        self.assertAmounts(off, {"DO_SFS": 304.00, "DO_AFP": 287.00, "DO_ISR": 1881.80})
         self.assertSameMonth(off | regular, lines, values)
 
     def test_r8_month_of_the_pay_date(self):
@@ -349,9 +345,7 @@ class TestOffCycle(DoOffCycleCase):
         self.assertEqual(label("l10n_do_pay_date"), "Fecha de pago")
         self.assertEqual(label("l10n_do_month"), "Mes de retención")
         self.assertEqual(label("l10n_do_payslip_kind"), "Tipo de nómina")
-        self.assertEqual(
-            label("l10n_do_advance_date_from"), "Salario adelantado desde"
-        )
+        self.assertEqual(label("l10n_do_advance_date_from"), "Salario adelantado desde")
         self.assertEqual(label("l10n_do_advance_date_to"), "Salario adelantado hasta")
         kinds = dict(fields["l10n_do_payslip_kind"]._description_selection(es))
         self.assertEqual(

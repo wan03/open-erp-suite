@@ -153,9 +153,7 @@ class TestOrdinarySalary(DoStatutoryCase):
         self.assertAlmostEqual(total, 60967.74, places=2)
         august.with_context(l10n_do_reversal_reason="Prueba").sudo().refund_sheet()
         self.assertTrue(august.l10n_do_reversed)
-        total = Payslip.l10n_do_ordinary_salary(
-            self.ana, D(2026, 8, 1), D(2026, 8, 31)
-        )
+        total = Payslip.l10n_do_ordinary_salary(self.ana, D(2026, 8, 1), D(2026, 8, 31))
         self.assertAlmostEqual(total, 0.0, places=2)
 
     def test_r1_payslip_being_computed(self):
@@ -354,9 +352,7 @@ class TestAverageDailyWage(DoStatutoryCase):
         self.history(self.rosa, (2025, 10), (2026, 6), 60000.0)
         self.history(self.rosa, (2026, 7), (2026, 8), 66000.0)
         september = self.payslip(self.rosa, 2026, 9)
-        result = self.rosa.l10n_do_average_daily_wage(
-            D(2026, 9, 30), payslip=september
-        )
+        result = self.rosa.l10n_do_average_daily_wage(D(2026, 9, 30), payslip=september)
         self.assertMoney(result.ordinary_salary, 738000.00)
         self.assertEqual(self.rate(result.value), "2,580.780529")
         self.assertMoney(self.amount(8, result.value), 20646.24)
@@ -371,9 +367,7 @@ class TestAverageDailyWage(DoStatutoryCase):
         self.leaves_on(self.irene, D(2026, 8, 14))
         august = self.payslip(self.irene, 2026, 8)
         self.assertAmounts(august, {"DO_SAL": 18723.40})
-        result = self.irene.l10n_do_average_daily_wage(
-            D(2026, 8, 14), payslip=august
-        )
+        result = self.irene.l10n_do_average_daily_wage(D(2026, 8, 14), payslip=august)
         self.assertEqual(result.window_start, D(2025, 8, 15))
         self.assertEqual(result.months, 12)
         self.assertMoney(result.ordinary_salary, 480658.88)
@@ -387,9 +381,7 @@ class TestAverageDailyWage(DoStatutoryCase):
         self.history(self.luis, (2026, 8), (2026, 8), 45000.0)
         self.leaves_on(self.luis, D(2026, 9, 30))
         september = self.payslip(self.luis, 2026, 9)
-        result = self.luis.l10n_do_average_daily_wage(
-            D(2026, 9, 30), payslip=september
-        )
+        result = self.luis.l10n_do_average_daily_wage(D(2026, 9, 30), payslip=september)
         self.assertEqual(result.window_start, D(2026, 7, 16))
         self.assertEqual(result.months, Fraction(16, 31) + 2)
         self.assertMoney(result.ordinary_salary, 112500.00)
@@ -705,9 +697,7 @@ class TestProportionalParts(DoStatutoryCase):
         ramon = self.ramon.l10n_do_service(D(2026, 5, 31))
         self.assertEqual((ramon.years, ramon.months, ramon.days), (4, 4, 0))
         self.assertEqual(rules.assistance_fraction_days(marta, decide(analogy)), 10)
-        self.assertEqual(
-            rules.assistance_fraction_days(marta, decide(only_years)), 0
-        )
+        self.assertEqual(rules.assistance_fraction_days(marta, decide(only_years)), 0)
         self.assertEqual(rules.assistance_fraction_days(ramon, decide(analogy)), 5)
         self.assertEqual(asked, ["D23"] * 3)
         # Not needed up to 3 months beyond the years; D21 at exactly 6.

@@ -163,8 +163,7 @@ class HrPayslip(models.Model):
         off-cycle payslip would pay in advance (R56)."""
         self.ensure_one()
         return bool(
-            self.sudo()
-            .search(
+            self.sudo().search(
                 [
                     ("id", "not in", self.ids),
                     ("employee_id", "=", self.employee_id.id),
