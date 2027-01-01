@@ -74,8 +74,8 @@ creation date; `hr_holidays` alone loads its demo data on every date tried:
   the demo data's dates on ten creation dates; seen failing before the fix.
 - `i18n/es.po`: the 12 untranslated strings are translated; `tests/test_translations.py`
   (new) checks that every term of the module's `.pot` has a Spanish translation.
-- `__manifest__.py`: version 19.0.1.4.4 (19.0.1.4.5 since #339, 19.0.1.4.6 since
-  #341), `development_status` Beta, "open-erp-suite contributors" added to the authors,
+- `__manifest__.py`: version 19.0.1.4.4 (19.0.1.4.5 since #339, 19.0.1.4.6 since #341),
+  `development_status` Beta, "open-erp-suite contributors" added to the authors,
   `website` points to this repository.
 - `readme/USAGE.md`: a paragraph on the first and last planning lines;
   `readme/CONTRIBUTORS.md`; `pyproject.toml`, `CLEANROOM.md` and `VENDORED.md` (new).
@@ -157,19 +157,19 @@ the calendar with `sudo()`; changing and removing one did it as the user.
 Reproduced in this container with Odoo Community 19.0, the module and its dependencies
 only, on an employee planned on two calendars that have public holidays:
 
-| User                                 | Change a line | Remove a line | Replace a line | Without public holidays |
-| ------------------------------------ | ------------- | ------------- | -------------- | ----------------------- |
-| HR manager (`hr.group_hr_manager`)   | AccessError   | AccessError   | AccessError    | works                   |
-| HR officer (`hr.group_hr_user`)      | AccessError   | AccessError   | AccessError    | works                   |
-| Employee (`base.group_user`), own    | AccessError   | AccessError   | AccessError    | AccessError             |
-| HR manager of another company        | AccessError   | works (1)     |                |                         |
+| User                               | Change a line | Remove a line | Replace a line | Without public holidays |
+| ---------------------------------- | ------------- | ------------- | -------------- | ----------------------- |
+| HR manager (`hr.group_hr_manager`) | AccessError   | AccessError   | AccessError    | works                   |
+| HR officer (`hr.group_hr_user`)    | AccessError   | AccessError   | AccessError    | works                   |
+| Employee (`base.group_user`), own  | AccessError   | AccessError   | AccessError    | AccessError             |
+| HR manager of another company      | AccessError   | works (1)     |                |                         |
 
 The `AccessError` of the managers and officers is on `resource.calendar.leaves`; the
 employee's is on `hr.employee.calendar` (change, remove) or `hr.employee` (replace, made
 through the employee), as their access rights say. Removing a line only fails when it
-changes the public holidays. (1) An HR manager could remove the only planning line of
-an employee of a company they have no access to: planning lines have no company rule,
-and with no line left the calendar is not regenerated.
+changes the public holidays. (1) An HR manager could remove the only planning line of an
+employee of a company they have no access to: planning lines have no company rule, and
+with no line left the calendar is not regenerated.
 
 Changes:
 
