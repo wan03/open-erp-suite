@@ -475,3 +475,26 @@ class TestAccess(PayrollPaymentCommon):
             .with_user(self.treasurer)
             .search([("total_company_currency", "=", 0), ("id", "=", supplier.id)]),
         )
+
+    def test_17_chatter_as_roles(self):
+        """R37, R43: the chatter of a payroll order, read as each role that
+        reaches the order, holds no amount; the accountant reads none of it."""
+        self._process_approved()
+        self.order.message_post(body="Nota interna de prueba")
+        for user in (self.treasurer, self.approver, self.officer, self.manager):
+            bodies = self.order.with_user(user).message_ids.mapped("body")
+            self.assertTrue(bodies, user.name)
+            for body in bodies:
+                for amount in AMOUNTS:
+                    self.assertNotIn(amount, body or "", user.name)
+        Message = self.env["mail.message"].with_user(self.accountant)
+        self.assertFalse(
+            Message.search(
+                [
+                    ("model", "=", "account.payment.order"),
+                    ("res_id", "=", self.order.id),
+                ]
+            )
+        )
+        message = self.order.message_ids[:1]
+        self._forbidden(lambda: Message.browse(message.id).read(["body"]))

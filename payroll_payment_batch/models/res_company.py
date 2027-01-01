@@ -23,6 +23,7 @@ class ResCompany(models.Model):
         "see the total of a payroll order: it would reveal their pay.",
     )
 
+    # TODO(question 5 on the issue): P-W1 names the Dominican labour code.
     def _payroll_date_warning(self, day):
         """R17, P-W1: a Sunday, or a global time-off day of the company's working
         calendar."""

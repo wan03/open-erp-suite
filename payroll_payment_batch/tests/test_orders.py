@@ -274,6 +274,51 @@ class TestOrders(PayrollPaymentCommon):
         with self.assertRaisesRegex(UserError, "no es una nómina confirmada"):
             self._pay_by_bank(self.manager, slips=draft, date=D(2026, 4, 30))
 
+    def test_03_other_currency_and_unlinked(self):
+        """R11, R8: P-S11 with a bank journal in another currency than the
+        payslips' company; P-S9 when no net-pay item is linked to the payslip."""
+        usd = self.env.ref("base.USD")
+        usd.active = True
+        journal = self.env["account.journal"].create(
+            {
+                "name": "Banco Dólares",
+                "code": "BUSD",
+                "type": "bank",
+                "currency_id": usd.id,
+                "company_id": self.company.id,
+            }
+        )
+        method_line = self.env["account.payment.method.line"].create(
+            {
+                "name": "Transferencia en dólares",
+                "payment_account_id": self.account_transit.id,
+                "journal_id": journal.id,
+                "payment_method_id": self.manual_method.id,
+                "payment_order_ok": True,
+                "selectable": True,
+            }
+        )
+        with self.assertRaises(UserError) as error:
+            self._pay_by_bank(
+                self.manager,
+                slips=self.slip_101,
+                date=D(2026, 3, 31),
+                payment_method_line_id=method_line.id,
+            )
+        self.assertIn(
+            "SLIP/101 (Ana Ficticia Pérez): es de otra empresa o de otra moneda que "
+            "el diario.",
+            str(error.exception),
+        )
+        self.env.cr.execute(
+            "UPDATE account_move_line SET payroll_payslip_id = NULL "
+            "WHERE payroll_payslip_id = %s",
+            (self.slip_102.id,),
+        )
+        self.env.invalidate_all()
+        _order, result = self._march_order()
+        self.assertEqual(self.skipped(result), {"SLIP/102": "P-S9"})
+
     # Test 4
 
     def test_04_already_in_order(self):
