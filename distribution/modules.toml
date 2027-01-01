@@ -1143,7 +1143,7 @@ covers = "TSS files of Dominican payroll: the monthly and retroactive self-decla
 [module.l10n_do_payroll_profit_sharing]
 source = "suite"
 licence = "AGPL-3"
-covers = "Yearly Dominican profit sharing: pool, caps and split, payment through the payroll, INFOTEP withholding and bonus file (skeleton for now)"
+covers = "Yearly Dominican profit sharing: pool, caps and split, payment through the payroll, INFOTEP withholding and bonus file (BO)"
 
 [module.l10n_do_payroll_reports]
 source = "suite"
