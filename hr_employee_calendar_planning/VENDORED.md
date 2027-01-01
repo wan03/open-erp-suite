@@ -16,8 +16,8 @@
   such pull request: the session that made the fix has no access to GitHub. Offer the
   fix to OCA/hr; once OCA releases a version that has it, drop this copy, give the
   catalogue entry `source = "oca"` and re-run `scripts/lock`.
-- Version: 19.0.1.4.5, above OCA's release, so that a database that has OCA's
-  19.0.1.4.3 is updated to this copy. The fixes change no data and need no migration.
+- Version: 19.0.1.4.5, above OCA's release, so that a database that has OCA's 19.0.1.4.3
+  is updated to this copy. The fixes change no data and need no migration.
 
 ## The failure
 
