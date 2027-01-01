@@ -290,16 +290,15 @@ class TestDgt3(Dgt3Case):
     def test_r2_dominican_companies_only(self):
         """R2: a list for a company outside the Dominican Republic is refused
         (D-E1)."""
-        other = self.env["res.company"].create(
-            {
-                "name": "Other Test Co",
-                "country_id": self.env.ref("base.us").id,
-                "currency_id": self.env.ref("base.USD").id,
-            }
+        other = self._other_company(
+            "Otra Empresa de Prueba",
+            country_id=self.env.ref("base.us").id,
+            currency_id=self.env.ref("base.USD").id,
         )
-        filing = self.Filing.create(
-            {"kind": "DGT3", "company_id": other.id, "period_year": 2026}
-        )
+        self.env.user.company_ids |= other
+        filing = self.Filing.with_context(
+            allowed_company_ids=[self.company.id, other.id]
+        ).create({"kind": "DGT3", "company_id": other.id, "period_year": 2026})
         with self.assertRaises(UserError):
             filing.action_compute()
 
