@@ -39,6 +39,11 @@ class TestTour(BTCPayRefundCommon):
         """Issue #288 (question 3): a billing administrator closes by hand a
         review whose claim link nobody used: writes a note, clicks «Cerrar a
         mano», reads the warning that the link may still pay, and confirms."""
+        # BTCPay's webhooks come in as the public user, who created the
+        # review's activity and messages; in a database of one company it
+        # belongs to that company, as staff do. (The tests' C1 is a company of
+        # its own.)
+        self.env.ref("base.public_user").sudo().company_ids += self.c1
         _tx, review = self.underpaid()
         review.with_user(self.acc).action_btcpay_refund()
         self.assertEqual(review.state, "refunding")

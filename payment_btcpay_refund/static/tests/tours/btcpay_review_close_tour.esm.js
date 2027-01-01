@@ -24,11 +24,11 @@ registry.category("web_tour.tours").add("payment_btcpay_refund_close_by_hand", {
         {
             content: "The warning says the claim link may still pay",
             trigger:
-                ".modal-body:contains('El enlace de reclamo del cliente sigue vigente en BTCPay y todavía puede pagar este reembolso.')",
+                ".modal:not(.o_inactive_modal) .modal-body:contains('El enlace de reclamo del cliente sigue vigente en BTCPay y todavía puede pagar este reembolso.')",
         },
         {
             content: "Confirm",
-            trigger: ".modal-footer button.btn-primary",
+            trigger: ".modal:not(.o_inactive_modal) .modal-footer button.btn-primary",
             run: "click",
         },
         {
