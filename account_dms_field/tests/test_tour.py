@@ -37,11 +37,17 @@ class TestInvoiceFolderTour(HttpCase, InvoiceFolderCase):
 
     def test_post_renames_folder_tab(self):
         """#328: Ana confirms a draft invoice on screen; its documents tab
-        then shows the folder under the invoice's number, with its files."""
+        still shows its files, and the document app's folders list shows its
+        folder under the invoice's number."""
         self.assertEqual(self.folder.name, "Draft Invoice")
         self.start_tour(
             f"/odoo/account.move/{self.factura.id}",
             "account_dms_field_post_tour",
+            login="ana_facturas",
+        )
+        self.start_tour(
+            "/odoo/action-dms.action_dms_directory?view_type=list",
+            "account_dms_field_posted_folder_list_tour",
             login="ana_facturas",
         )
         self.assertEqual(self.factura.state, "posted")

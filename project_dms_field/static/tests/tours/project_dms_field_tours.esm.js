@@ -170,17 +170,33 @@ registry.category("web_tour.tours").add("project_dms_field_rename_tour", {
         },
         ...openDocumentsTab,
         {
-            content: "Select the project's folder",
-            trigger: ".dms_tree > ul > li:first-child > .jstree-anchor",
-            run: "click",
-        },
-        {
-            content: "The project's folder carries the new name",
-            trigger: ".o_preview_directory h3:contains(Obra Ficticia Norte)",
-        },
-        {
-            content: "and still holds the project's file",
+            content: "The project's folder still holds its file",
             trigger: ".dms_tree .jstree-anchor:contains(contrato.pdf)",
+        },
+    ],
+});
+
+// Issue #328: the renamed project's folder, in the folders list, carries the new name.
+registry.category("web_tour.tours").add("project_dms_field_renamed_folder_list_tour", {
+    steps: () => [
+        {
+            content: "The folders list is shown",
+            trigger: ".o_list_view .o_data_row td[name='name']",
+        },
+        {
+            content: "The project's folder is listed under the project's new name",
+            trigger: ".o_list_view .o_data_row td[name='name']",
+            run() {
+                const names = [
+                    ...document.querySelectorAll(".o_data_row td[name='name']"),
+                ].map((cell) => cell.textContent.trim());
+                if (!names.some((name) => name === "Obra Ficticia Norte")) {
+                    throw new Error(`Folders listed: ${names.join(", ")}`);
+                }
+                if (names.includes("Obra Ficticia")) {
+                    throw new Error(`Old name listed: ${names.join(", ")}`);
+                }
+            },
         },
     ],
 });

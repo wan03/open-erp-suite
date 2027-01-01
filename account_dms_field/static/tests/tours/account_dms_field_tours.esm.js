@@ -200,20 +200,28 @@ registry.category("web_tour.tours").add("account_dms_field_post_tour", {
         },
         ...openDocumentsTab,
         ...invoiceFiles,
+    ],
+});
+
+// Issue #328: the posted invoice's folder, in the folders list, carries its number.
+registry.category("web_tour.tours").add("account_dms_field_posted_folder_list_tour", {
+    steps: () => [
         {
-            content: "Select the invoice's folder",
-            trigger: ".dms_tree > ul > li:first-child > .jstree-anchor",
-            run: "click",
+            content: "The folders list is shown",
+            trigger: ".o_list_view .o_data_row td[name='name']",
         },
         {
-            content: "The invoice's folder carries the invoice's number",
-            trigger: ".o_preview_directory h3:contains(INV-)",
+            content: "The invoice's folder is listed under the invoice's number",
+            trigger: ".o_list_view .o_data_row td[name='name']",
             run() {
-                const name = document
-                    .querySelector(".o_preview_directory h3")
-                    .textContent.trim();
-                if (!/^INV-\d{4}-\d+$/.test(name)) {
-                    throw new Error(`The invoice's folder is named ${name}`);
+                const names = [
+                    ...document.querySelectorAll(".o_data_row td[name='name']"),
+                ].map((cell) => cell.textContent.trim());
+                if (!names.some((name) => /^INV-\d{4}-\d+$/.test(name))) {
+                    throw new Error(`Folders listed: ${names.join(", ")}`);
+                }
+                if (names.includes("Draft Invoice")) {
+                    throw new Error(`Old name listed: ${names.join(", ")}`);
                 }
             },
         },

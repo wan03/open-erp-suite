@@ -36,11 +36,17 @@ class TestProjectFolderTour(HttpCase, ProjectFolderCase):
 
     def test_rename_on_screen(self):
         """#328: Ana, made project manager, renames the project on its form;
-        the documents tab then shows its folder under the new name."""
+        its documents tab still shows its files, and the document app's
+        folders list shows its folder under the new name."""
         self.ana.group_ids += self.env.ref("project.group_project_manager")
         self.start_tour(
             f"/odoo/project.project/{self.obra.id}",
             "project_dms_field_rename_tour",
+            login="ana_obras",
+        )
+        self.start_tour(
+            "/odoo/action-dms.action_dms_directory?view_type=list",
+            "project_dms_field_renamed_folder_list_tour",
             login="ana_obras",
         )
         self.assertEqual(self.obra.name, "Obra Ficticia Norte")

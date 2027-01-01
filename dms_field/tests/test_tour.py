@@ -32,11 +32,17 @@ class TestRecordFolderTour(HttpCase, RecordFolderCase):
 
     def test_rename_on_screen(self):
         """#328: Ana, who may edit contacts, renames a contact on its form;
-        the documents tab then shows its folder under the new name."""
+        its documents tab still shows its files, and the document app's
+        folders list shows its folder under the new name."""
         self.ana.group_ids += self.env.ref("base.group_partner_manager")
         self.start_tour(
             f"/odoo/res.partner/{self.cliente.id}",
             "dms_field_rename_tour",
+            login="ana_ventas",
+        )
+        self.start_tour(
+            "/odoo/action-dms.action_dms_directory?view_type=list",
+            "dms_field_renamed_folder_list_tour",
             login="ana_ventas",
         )
         self.assertEqual(self.cliente.name, "Cliente Renombrado SRL")
