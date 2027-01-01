@@ -5,6 +5,7 @@ from odoo.tools.misc import file_path
 from odoo.tools.translate import TranslationModuleReader
 
 from .common import BillReadingCommon
+from .test_bill import BillCommon
 
 MODULE = "l10n_do_bill_pdf_text"
 
@@ -55,3 +56,36 @@ class TestSpanish(BillReadingCommon):
         self.assertEqual(reading_states["confirmed"], "Confirmada")
         self.assertEqual(value_states["confirmed"], "Confirmado")
         self.assertEqual(value_states["suggested"], "Sugerido")
+
+
+@tagged("post_install_l10n", "post_install", "-at_install")
+class TestSpanishScreens(BillCommon):
+    """Test 34 (texts): with Luis's language es_DO, the tab, the banner and the
+    checks of tests 4 and 8 are in Spanish. Test 21's check is in
+    l10n_do_bill_qr's tests."""
+
+    def test_34_spanish(self):
+        reading, bill = self.upload("B01-ITBIS")
+        arch = self.as_user(bill).get_view(view_type="form")["arch"]
+        self.assertIn('string="Lectura del documento"', arch)
+        self.assertIn(
+            "Leída de un documento: verifique los valores antes de contabilizar",
+            self.as_user(bill).l10n_do_bill_banner,
+        )
+        checks = self.open_checks(reading)
+        self.assertEqual(
+            checks["itbis_mismatch"].message,
+            "ITBIS al 18 %: el documento dice 460.00; el 18 % de 2,500.00 es 450.00.",
+        )
+        self.assertTrue(
+            checks["bill_differs"].message.startswith(
+                "La factura no coincide con el documento:"
+            )
+        )
+        bill.unlink()
+        reading, _bill = self.upload("B01-EXPIRED")
+        self.assertEqual(
+            self.open_checks(reading)["ncf_expired"].message,
+            "El NCF se emitió el 15/01/2027, después del vencimiento de su secuencia "
+            "el 31/12/2026.",
+        )

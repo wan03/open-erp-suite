@@ -19,5 +19,10 @@
         "views/l10n_do_bill_reading_views.xml",
         "views/l10n_do_bill_settings_views.xml",
     ],
+    "assets": {
+        "web.assets_tests": [
+            "l10n_do_bill_qr/static/tests/tours/*.js",
+        ],
+    },
     "installable": True,
 }
