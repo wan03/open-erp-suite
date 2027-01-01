@@ -131,9 +131,7 @@ class DoPaymentData(DoPayrollData):
                 "l10n_do_channel": "ach",
             }
         )
-        cls.ana_account = cls._salary_account(
-            cls.ana, "001234500011", cls.bank_banesco
-        )
+        cls.ana_account = cls._salary_account(cls.ana, "001234500011", cls.bank_banesco)
         cls.dario_account = cls._salary_account(
             cls.dario, "0712300044", cls.bank_popular
         )

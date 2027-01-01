@@ -7,7 +7,7 @@ examples (R75), and issue #333's employee whose cédula fails the check digit.""
 from odoo import Command
 from odoo.tests import tagged
 
-from .common import D, DoPaymentCase
+from .common import DoPaymentCase
 
 
 @tagged("post_install", "-at_install")

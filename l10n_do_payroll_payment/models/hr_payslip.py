@@ -94,10 +94,7 @@ class HrPayslip(models.Model):
                     )
                 )
                 currency = slip.company_id.currency_id
-                if (
-                    len(items) == 1
-                    and not currency.compare_amounts(
-                        items.credit - items.debit, rule_lines.total
-                    )
+                if len(items) == 1 and not currency.compare_amounts(
+                    items.credit - items.debit, rule_lines.total
                 ):
                     items.payroll_payslip_id = slip
