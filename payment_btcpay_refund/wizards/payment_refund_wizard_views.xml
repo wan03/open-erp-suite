@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <!-- R79: the refund route of a crypto payment. -->
+    <record id="payment_refund_wizard_form" model="ir.ui.view">
+        <field name="name">payment.refund.wizard.form.btcpay</field>
+        <field name="model">payment.refund.wizard</field>
+        <field
+            name="inherit_id"
+            ref="account_payment.payment_refund_wizard_view_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='amount_to_refund']" position="after">
+                <field name="btcpay_refund_route" invisible="not btcpay_refund_route" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

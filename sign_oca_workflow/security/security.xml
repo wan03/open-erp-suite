@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R48: the digest of a one-time code is readable by no group, only by the
+         server itself. Nobody is meant to be added to this group. -->
+    <record id="group_sign_workflow_nobody" model="res.groups">
+        <field name="name">Signing codes: nobody</field>
+        <field
+            name="comment"
+        >Keep this group empty: it hides the digests of one-time signing codes from every user.</field>
+    </record>
+    <!-- R144: our records follow the company of the request or their own. -->
+    <record id="rule_evidence_event_company" model="ir.rule">
+        <field name="name">Evidence events: own companies</field>
+        <field name="model_id" ref="model_sign_oca_evidence_event" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_evidence_event_user" model="ir.rule">
+        <field name="name">Evidence events: requests the user can read</field>
+        <field name="model_id" ref="model_sign_oca_evidence_event" />
+        <field name="domain_force">[
+            '|', '|',
+            ('request_id.user_id', '=', user.id),
+            ('request_id.create_uid', '=', user.id),
+            ('request_id.message_partner_ids', 'child_of', [user.partner_id.commercial_partner_id.id]),
+        ]</field>
+        <field name="groups" eval="[(4, ref('sign_oca.sign_oca_group_user'))]" />
+    </record>
+    <record id="rule_evidence_event_manager" model="ir.rule">
+        <field name="name">Evidence events: all requests</field>
+        <field name="model_id" ref="model_sign_oca_evidence_event" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('sign_oca.sign_oca_group_manager'))]" />
+    </record>
+    <record id="rule_consent_text_company" model="ir.rule">
+        <field name="name">Consent texts: own companies</field>
+        <field name="model_id" ref="model_sign_oca_consent_text" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_statement_company" model="ir.rule">
+        <field name="name">Certificate statements: own companies</field>
+        <field name="model_id" ref="model_sign_oca_certificate_statement" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_decision_company" model="ir.rule">
+        <field name="name">Legal decisions: own companies</field>
+        <field name="model_id" ref="model_sign_oca_workflow_legal_decision" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_consent_acceptance_company" model="ir.rule">
+        <field name="name">Consent acceptances: own companies</field>
+        <field name="model_id" ref="model_sign_oca_consent_acceptance" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_otp_company" model="ir.rule">
+        <field name="name">Signing codes: own companies</field>
+        <field name="model_id" ref="model_sign_oca_otp" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -15,9 +15,14 @@ documents, then click _Integrate webhook_. In Meta's app, enter the gateway's we
 URL and your verify token, and subscribe the webhook fields `messages`,
 `user_preferences` and `message_template_status_update`.
 
-The _WhatsApp_ page of the gateway holds the consent policy (every template needs an
-opt-in, or only marketing ones), the opt-out and opt-in keywords, the text sent back after
-an opt-out, and how many days replies are copied to the document that last wrote.
+At the top of the _WhatsApp_ page, _New messages without a document_ says what a message
+that reaches no document creates. This module only offers _Only in the conversation_;
+the CRM and helpdesk modules add leads and tickets. A number serves sales or support,
+never both: use two numbers for both.
+
+The _WhatsApp_ page of the gateway also holds the consent policy (every template needs
+an opt-in, or only marketing ones), the opt-out and opt-in keywords, the text sent back
+after an opt-out, and how many days replies are copied to the document that last wrote.
 
 A warning shows on the gateway when its Graph API version is about to stop working.
 

@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rental_charge_list" model="ir.ui.view">
+        <field name="name">rental.charge.list</field>
+        <field name="model">rental.charge</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="order_id" />
+                <field name="partner_id" />
+                <field name="kind" />
+                <field name="description" />
+                <field name="quantity" optional="show" />
+                <field name="amount_computed" optional="hide" />
+                <field name="amount" sum="Total" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="invoice_id" optional="show" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="hide"
+                />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-info="state == 'draft'"
+                    decoration-success="state == 'invoiced'"
+                    decoration-muted="state == 'waived'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="rental_charge_form" model="ir.ui.view">
+        <field name="name">rental.charge.form</field>
+        <field name="model">rental.charge</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Confirm"
+                        class="btn-primary"
+                        invisible="state != 'draft' or not id"
+                        groups="rental_return.group_rental_charge_manager"
+                    />
+                    <button
+                        name="action_invoice"
+                        type="object"
+                        string="Invoice charges"
+                        class="btn-primary"
+                        invisible="state != 'confirmed' or invoice_line_id"
+                        groups="rental_return.group_rental_charge_manager"
+                    />
+                    <button
+                        name="action_waive"
+                        type="object"
+                        string="Waive"
+                        invisible="state not in ('draft', 'confirmed') or not id"
+                        groups="rental_return.group_rental_charge_manager"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="draft,confirmed,invoiced"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field
+                                name="description"
+                                placeholder="Description"
+                                readonly="state != 'draft'"
+                            />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field
+                                name="rental_id"
+                                readonly="id"
+                                options="{'no_create': True}"
+                            />
+                            <field name="order_id" />
+                            <field name="partner_id" />
+                            <field name="kind" readonly="id" />
+                            <field name="quantity" readonly="state != 'draft'" />
+                        </group>
+                        <group>
+                            <field name="amount_computed" />
+                            <field name="amount" readonly="state != 'draft'" />
+                            <field
+                                name="amount_original"
+                                invisible="not amount_original"
+                            />
+                            <field name="currency_id" invisible="1" />
+                            <field name="product_id" />
+                            <field name="tax_treatment" />
+                            <field name="tax_ids" widget="many2many_tags" />
+                            <field name="invoice_id" />
+                            <field name="invoice_line_id" invisible="1" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="details" string="Details">
+                            <group>
+                                <field name="picking_id" />
+                                <field name="loss_id" />
+                            </group>
+                            <field name="details" />
+                        </page>
+                        <page
+                            name="waiver"
+                            string="Waiver"
+                            invisible="not waive_category"
+                        >
+                            <group>
+                                <field name="waive_category" />
+                                <field name="waive_reason" />
+                                <field name="waived_by_id" />
+                                <field name="waived_at" />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="rental_charge_search" model="ir.ui.view">
+        <field name="name">rental.charge.search</field>
+        <field name="model">rental.charge</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="order_id" />
+                <field name="partner_id" />
+                <field name="description" />
+                <filter
+                    name="to_review"
+                    string="To review"
+                    domain="[('state', '=', 'draft')]"
+                />
+                <filter
+                    name="to_invoice"
+                    string="To invoice"
+                    domain="[('state', '=', 'confirmed'), ('invoice_line_id', '=', False)]"
+                />
+                <filter
+                    name="invoiced"
+                    string="Invoiced"
+                    domain="[('state', '=', 'invoiced')]"
+                />
+                <group>
+                    <filter
+                        name="group_kind"
+                        string="Kind"
+                        context="{'group_by': 'kind'}"
+                    />
+                    <filter
+                        name="group_partner"
+                        string="Customer"
+                        context="{'group_by': 'partner_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="rental_charge_action" model="ir.actions.act_window">
+        <field name="name">Rental charges</field>
+        <field name="path">rental_charges</field>
+        <field name="res_model">rental.charge</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="rental_charge_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No rental charge</p>
+            <p>
+                Late-return, damage, loss and other charges of rentals show here,
+                to be reviewed, confirmed and invoiced.
+            </p>
+        </field>
+    </record>
+
+    <!-- R25: "Invoice charges" from a list of selected charges -->
+    <record id="rental_charge_invoice_server_action" model="ir.actions.server">
+        <field name="name">Invoice charges</field>
+        <field name="model_id" ref="model_rental_charge" />
+        <field name="binding_model_id" ref="model_rental_charge" />
+        <field name="binding_view_types">list,form</field>
+        <field
+            name="group_ids"
+            eval="[Command.link(ref('rental_return.group_rental_charge_manager'))]"
+        />
+        <field name="state">code</field>
+        <field name="code">action = records.action_invoice()</field>
+    </record>
+</odoo>

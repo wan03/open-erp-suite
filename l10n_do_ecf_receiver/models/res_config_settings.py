@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import api, fields, models
 
 from ..const import (
     FAILURE_LIMIT_DEFAULT,
@@ -77,3 +77,18 @@ class ResConfigSettings(models.TransientModel):
         default=FAILURE_LIMIT_DEFAULT,
         groups="account.group_account_manager",
     )
+
+    # Issue #256: the R23 limits are for accounting administrators. Saving the
+    # settings reads every system-parameter field, so a system administrator
+    # without accounting rights would get an access error; for that user the
+    # limits are left out, neither read nor written.
+    @api.model
+    def _get_classified_fields(self, fnames=None):
+        classified = super()._get_classified_fields(fnames)
+        classified["config"] = [
+            (name, param)
+            for name, param in classified["config"]
+            if not name.startswith("l10n_do_ecf_rcv_limit_")
+            or self._has_field_access(self._fields[name], "read")
+        ]
+        return classified

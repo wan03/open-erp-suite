@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="sign_oca_request_form_view" model="ir.ui.view">
+        <field name="name">sign.oca.request.form (in sign_oca_workflow_whatsapp)</field>
+        <field name="model">sign.oca.request</field>
+        <field name="inherit_id" ref="sign_oca_workflow.sign_oca_request_form_view" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//field[@name='signer_ids']/list/field[@name='otp_destination_masked']"
+                position="after"
+            >
+                <field name="otp_delivery_status" optional="show" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

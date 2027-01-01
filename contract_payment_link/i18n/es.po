@@ -1,0 +1,517 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* contract_payment_link
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 16:56+0000\n"
+"PO-Revision-Date: 2026-12-31 16:56+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/res_company.py:0
+msgid ""
+"%(setting)s must be between %(low)s and %(high)s (%(value)s was given)."
+msgstr ""
+"%(setting)s debe estar entre %(low)s y %(high)s (se indicó %(value)s)."
+
+#. module: contract_payment_link
+#: model:ir.model.fields,help:contract_payment_link.field_res_company__contract_link_reminder_days_1
+#: model:ir.model.fields,help:contract_payment_link.field_res_config_settings__contract_link_reminder_days_1
+msgid "0 sends no first reminder."
+msgstr "0 no envía el primer recordatorio."
+
+#. module: contract_payment_link
+#: model:ir.model.fields,help:contract_payment_link.field_res_company__contract_link_reminder_days_2
+#: model:ir.model.fields,help:contract_payment_link.field_res_config_settings__contract_link_reminder_days_2
+msgid "0 sends no second reminder."
+msgstr "0 no envía el segundo recordatorio."
+
+#. module: contract_payment_link
+#: model:mail.template,body_html:contract_payment_link.mail_template_link_sent
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <t t-set=\"contract\" t-value=\"object.contract_charge_contract_id\"/>\n"
+"                <p>\n"
+"        Hello <t t-out=\"object.partner_id.name or ''\"/>,\n"
+"    </p>\n"
+"                <p>\n"
+"        Invoice <strong t-out=\"object.name\"/> of your contract <strong t-out=\"contract.name or ''\"/> is attached. The amount due is <strong t-out=\"format_amount(object.amount_residual, object.currency_id)\"/>.\n"
+"    </p>\n"
+"                <p>\n"
+"        You can pay it online with the button below, with any of the payment methods we accept.\n"
+"    </p>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.contract_link_url\" style=\"background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;\">Pay the invoice</a>\n"
+"                </p>\n"
+"                <p style=\"font-size: 12px;\">\n"
+"        If the button does not work, copy this address into your browser: <t t-out=\"object.contract_link_url\"/>\n"
+"    </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <t t-set=\"contract\" t-value=\"object.contract_charge_contract_id\"/>\n"
+"                <p>\n"
+"        Hola <t t-out=\"object.partner_id.name or ''\"/>,\n"
+"    </p>\n"
+"                <p>\n"
+"        Le adjuntamos la factura <strong t-out=\"object.name\"/> de su contrato <strong t-out=\"contract.name or ''\"/>. El saldo pendiente es <strong t-out=\"format_amount(object.amount_residual, object.currency_id)\"/>.\n"
+"    </p>\n"
+"                <p>\n"
+"        Puede pagarla en línea con el botón de abajo, con cualquiera de los métodos de pago que aceptamos.\n"
+"    </p>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.contract_link_url\" style=\"background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;\">Pagar la factura</a>\n"
+"                </p>\n"
+"                <p style=\"font-size: 12px;\">\n"
+"        Si el botón no funciona, copie esta dirección en su navegador: <t t-out=\"object.contract_link_url\"/>\n"
+"    </p>\n"
+"            </div>\n"
+"        "
+
+#. module: contract_payment_link
+#: model:mail.template,body_html:contract_payment_link.mail_template_link_reminder
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <t t-set=\"contract\" t-value=\"object.contract_charge_contract_id\"/>\n"
+"                <p>\n"
+"        Hello <t t-out=\"object.partner_id.name or ''\"/>,\n"
+"    </p>\n"
+"                <p>\n"
+"        We have not yet received the payment of invoice <strong t-out=\"object.name\"/> of your contract <strong t-out=\"contract.name or ''\"/>. The amount due is <strong t-out=\"format_amount(object.amount_residual, object.currency_id)\"/>.\n"
+"    </p>\n"
+"                <p>\n"
+"        If you have already paid, please ignore this message.\n"
+"    </p>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.contract_link_url\" style=\"background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;\">Pay the invoice</a>\n"
+"                </p>\n"
+"                <p style=\"font-size: 12px;\">\n"
+"        If the button does not work, copy this address into your browser: <t t-out=\"object.contract_link_url\"/>\n"
+"    </p>\n"
+"            </div>\n"
+"        "
+msgstr ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"                <t t-set=\"contract\" t-value=\"object.contract_charge_contract_id\"/>\n"
+"                <p>\n"
+"        Hola <t t-out=\"object.partner_id.name or ''\"/>,\n"
+"    </p>\n"
+"                <p>\n"
+"        Aún no hemos recibido el pago de la factura <strong t-out=\"object.name\"/> de su contrato <strong t-out=\"contract.name or ''\"/>. El saldo pendiente es <strong t-out=\"format_amount(object.amount_residual, object.currency_id)\"/>.\n"
+"    </p>\n"
+"                <p>\n"
+"        Si ya pagó, puede ignorar este mensaje.\n"
+"    </p>\n"
+"                <p>\n"
+"                    <a t-att-href=\"object.contract_link_url\" style=\"background-color: #875A7B; padding: 8px 16px; color: #fff; border-radius: 5px;\">Pagar la factura</a>\n"
+"                </p>\n"
+"                <p style=\"font-size: 12px;\">\n"
+"        Si el botón no funciona, copie esta dirección en su navegador: <t t-out=\"object.contract_link_url\"/>\n"
+"    </p>\n"
+"            </div>\n"
+"        "
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.res_config_settings_view_form
+msgid "<span> days</span>"
+msgstr "<span> días</span>"
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.res_config_settings_view_form
+msgid "<span>and</span>"
+msgstr "<span>y</span>"
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.res_config_settings_view_form
+msgid "<span>days</span>"
+msgstr "<span>días</span>"
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.view_move_form
+msgid ""
+"A payment link for this invoice is queued and will be emailed to the "
+"customer."
+msgstr ""
+"Hay un enlace de pago en cola para esta factura; se enviará al cliente por "
+"correo."
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/contract_template.py:0
+msgid ""
+"Choose either charging the saved payment method or sending a payment link, "
+"not both."
+msgstr ""
+"Elija cobrar con el método de pago guardado o enviar un enlace de pago, no "
+"ambos."
+
+#. module: contract_payment_link
+#: model:ir.model,name:contract_payment_link.model_res_company
+msgid "Companies"
+msgstr "Compañías"
+
+#. module: contract_payment_link
+#: model:ir.model,name:contract_payment_link.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_res_company__contract_link_unpaid_days
+#: model:ir.model.fields,field_description:contract_payment_link.field_res_config_settings__contract_link_unpaid_days
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.res_config_settings_view_form
+msgid "Consider the invoice unpaid after (days)"
+msgstr "Considerar impaga la factura después de (días)"
+
+#. module: contract_payment_link
+#: model:ir.model,name:contract_payment_link.model_contract_contract
+msgid "Contract"
+msgstr "Contrato"
+
+#. module: contract_payment_link
+#: model:ir.model,name:contract_payment_link.model_contract_template
+msgid "Contract Template"
+msgstr "Plantilla de contrato"
+
+#. module: contract_payment_link
+#: model:ir.model,name:contract_payment_link.model_contract_charge_attempt
+msgid "Contract charge attempt"
+msgstr "Intento de cobro del contrato"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_account_bank_statement_line__contract_link_url
+#: model:ir.model.fields,field_description:contract_payment_link.field_account_move__contract_link_url
+msgid "Contract payment link"
+msgstr "Enlace de pago del contrato"
+
+#. module: contract_payment_link
+#: model:mail.template,name:contract_payment_link.mail_template_link_sent
+msgid "Contract: invoice ready to pay by link"
+msgstr "Contrato: factura lista para pagar con enlace"
+
+#. module: contract_payment_link
+#: model:mail.template,name:contract_payment_link.mail_template_link_reminder
+msgid "Contract: payment link reminder"
+msgstr "Contrato: recordatorio del enlace de pago"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,help:contract_payment_link.field_res_company__contract_link_unpaid_days
+#: model:ir.model.fields,help:contract_payment_link.field_res_config_settings__contract_link_unpaid_days
+msgid ""
+"Days after the payment link was sent after which an invoice that is still "
+"open counts as unpaid, as a declined last charge does."
+msgstr ""
+"Días desde el envío del enlace de pago tras los cuales una factura aún "
+"abierta cuenta como impaga, igual que un último cobro rechazado."
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_account_move__display_name
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_charge_attempt__display_name
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_contract__display_name
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_template__display_name
+#: model:ir.model.fields,field_description:contract_payment_link.field_payment_transaction__display_name
+#: model:ir.model.fields,field_description:contract_payment_link.field_res_company__display_name
+#: model:ir.model.fields,field_description:contract_payment_link.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,help:contract_payment_link.field_contract_contract__charge_by_link
+#: model:ir.model.fields,help:contract_payment_link.field_contract_template__charge_by_link
+msgid ""
+"Email the customer a link to pay each invoice online, instead of charging a "
+"saved payment method. For payment methods that cannot be saved."
+msgstr ""
+"Enviar al cliente por correo un enlace para pagar cada factura en línea, en "
+"lugar de cobrar un método de pago guardado. Para métodos de pago que no se "
+"pueden guardar."
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_res_company__contract_link_reminder_days_1
+#: model:ir.model.fields,field_description:contract_payment_link.field_res_config_settings__contract_link_reminder_days_1
+msgid "First payment link reminder (days after sending)"
+msgstr "Primer recordatorio del enlace de pago (días después del envío)"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_charge_attempt__link_reminder_1_sent
+msgid "First reminder sent"
+msgstr "Primer recordatorio enviado"
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.res_config_settings_view_form
+msgid ""
+"For contracts paid by link: an invoice still open this many days after its "
+"link was sent counts as unpaid, and the rule that stops unpaid contracts "
+"applies."
+msgstr ""
+"Para contratos pagados con enlace: una factura que sigue abierta tantos días"
+" después del envío de su enlace cuenta como impaga, y se aplica la regla que"
+" detiene los contratos impagos."
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.res_config_settings_view_form
+msgid ""
+"For contracts paid by link: email the customer again this many days after "
+"the link was sent, while the invoice is unpaid and no payment is under way "
+"(0 = no reminder)."
+msgstr ""
+"Para contratos pagados con enlace: volver a escribir al cliente tantos días "
+"después del envío del enlace, mientras la factura siga sin pagar y no haya "
+"un pago en curso (0 = sin recordatorio)."
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_account_move__id
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_charge_attempt__id
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_contract__id
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_template__id
+#: model:ir.model.fields,field_description:contract_payment_link.field_payment_transaction__id
+#: model:ir.model.fields,field_description:contract_payment_link.field_res_company__id
+#: model:ir.model.fields,field_description:contract_payment_link.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/contract_charge_attempt.py:0
+msgid "Invoice %(invoice)s of contract %(contract)s: %(error)s"
+msgstr "Factura %(invoice)s del contrato %(contract)s: %(error)s"
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/contract_charge_attempt.py:0
+msgid "Invoice %(invoice)s of contract %(contract)s: %(problem)s"
+msgstr "Factura %(invoice)s del contrato %(contract)s: %(problem)s"
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/contract_charge_attempt.py:0
+msgid "Invoice could not be posted for its payment link"
+msgstr "No se pudo publicar la factura para enviar su enlace de pago"
+
+#. module: contract_payment_link
+#: model:ir.model,name:contract_payment_link.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: contract_payment_link
+#: model:ir.model.fields.selection,name:contract_payment_link.selection__contract_charge_attempt__outcome__link_sent
+msgid "Link sent"
+msgstr "Enlace enviado"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_charge_attempt__charge_mode
+msgid "Mode"
+msgstr "Modo"
+
+#. module: contract_payment_link
+#: model:ir.model.fields.selection,name:contract_payment_link.selection__contract_charge_attempt__reason_code__link_resent
+msgid "Newer link sent"
+msgstr "Se envió un enlace más reciente"
+
+#. module: contract_payment_link
+#: model:ir.model.fields.selection,name:contract_payment_link.selection__contract_charge_attempt__reason_code__no_email
+msgid "No email address"
+msgstr "Sin correo electrónico"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_charge_attempt__outcome
+msgid "Outcome"
+msgstr "Resultado"
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.portal_contract_page
+msgid "Pay"
+msgstr "Pagar"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_charge_attempt__payment_link
+msgid "Payment Link"
+msgstr "Enlace de pago"
+
+#. module: contract_payment_link
+#: model:ir.model,name:contract_payment_link.model_payment_transaction
+msgid "Payment Transaction"
+msgstr "Transacción de pago"
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.portal_contract_page
+msgid "Payment in progress"
+msgstr "Pago en curso"
+
+#. module: contract_payment_link
+#: model:ir.model.fields.selection,name:contract_payment_link.selection__contract_charge_attempt__charge_mode__link
+msgid "Payment link"
+msgstr "Enlace de pago"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_account_bank_statement_line__contract_link_attempt_id
+#: model:ir.model.fields,field_description:contract_payment_link.field_account_move__contract_link_attempt_id
+msgid "Payment link attempt"
+msgstr "Intento con enlace de pago"
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/contract_charge_attempt.py:0
+msgid "Payment link not sent"
+msgstr "Enlace de pago no enviado"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_account_bank_statement_line__contract_link_queued
+#: model:ir.model.fields,field_description:contract_payment_link.field_account_move__contract_link_queued
+msgid "Payment link queued"
+msgstr "Enlace de pago en cola"
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.res_config_settings_view_form
+msgid "Payment link reminders (days after sending)"
+msgstr "Recordatorios del enlace de pago (días después del envío)"
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/res_company.py:0
+msgid "Payment link reminders must come before the invoice counts as unpaid."
+msgstr ""
+"Los recordatorios del enlace de pago deben enviarse antes de que la factura "
+"cuente como impaga."
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.contract_charge_attempt_search_view
+msgid "Payment link sent"
+msgstr "Enlace de pago enviado"
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/contract_contract.py:0
+msgid "Payment links queued: %(count)s"
+msgstr "Enlaces de pago en cola: %(count)s"
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.portal_contract_page
+msgid "Payment method: link with each invoice"
+msgstr "Forma de pago: enlace con cada factura"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_charge_attempt__reason_code
+msgid "Reason Code"
+msgstr "Código del motivo"
+
+#. module: contract_payment_link
+#: model:mail.template,subject:contract_payment_link.mail_template_link_reminder
+msgid "Reminder: your invoice {{ object.name }} is still unpaid"
+msgstr "Recordatorio: su factura {{ object.name }} sigue pendiente de pago"
+
+#. module: contract_payment_link
+#: model:ir.model.fields.selection,name:contract_payment_link.selection__contract_charge_attempt__charge_mode__token
+msgid "Saved payment method"
+msgstr "Método de pago guardado"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_res_company__contract_link_reminder_days_2
+#: model:ir.model.fields,field_description:contract_payment_link.field_res_config_settings__contract_link_reminder_days_2
+msgid "Second payment link reminder (days after sending)"
+msgstr "Segundo recordatorio del enlace de pago (días después del envío)"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_charge_attempt__link_reminder_2_sent
+msgid "Second reminder sent"
+msgstr "Segundo recordatorio enviado"
+
+#. module: contract_payment_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_contract__charge_by_link
+#: model:ir.model.fields,field_description:contract_payment_link.field_contract_template__charge_by_link
+msgid "Send a payment link with each invoice"
+msgstr "Enviar enlace de pago con cada factura"
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.contract_contract_form_view
+msgid "Send payment link"
+msgstr "Enviar enlace de pago"
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/contract_charge_attempt.py:0
+msgid "The customer %(partner)s has no email address."
+msgstr "El cliente %(partner)s no tiene correo electrónico."
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/res_company.py:0
+msgid "The second payment link reminder must come after the first."
+msgstr ""
+"El segundo recordatorio del enlace de pago debe ir después del primero."
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/contract_contract.py:0
+msgid ""
+"This contract has no posted invoice with an amount due and no payment under "
+"way."
+msgstr ""
+"Este contrato no tiene facturas publicadas con saldo pendiente y sin un pago"
+" en curso."
+
+#. module: contract_payment_link
+#: model:ir.model.fields.selection,name:contract_payment_link.selection__contract_charge_attempt__outcome__unpaid
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.contract_charge_attempt_search_view
+msgid "Unpaid"
+msgstr "Sin pagar"
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.portal_contract_page
+msgid "We email you a link to pay each invoice online."
+msgstr "Le enviamos por correo un enlace para pagar cada factura en línea."
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.portal_contract_page
+msgid "You have no open invoices."
+msgstr "No tiene facturas pendientes."
+
+#. module: contract_payment_link
+#: model:mail.template,subject:contract_payment_link.mail_template_link_sent
+msgid "Your invoice {{ object.name }} is ready to pay"
+msgstr "Su factura {{ object.name }} está lista para pagar"
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/contract_charge_attempt.py:0
+msgid "a newer payment link was sent"
+msgstr "se envió un enlace de pago más reciente"
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/contract_charge_attempt.py:0
+msgid "invoice cancelled"
+msgstr "factura cancelada"
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/contract_charge_attempt.py:0
+msgid "nothing to pay"
+msgstr "nada por pagar"
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/contract_charge_attempt.py:0
+msgid "payment links on hold"
+msgstr "enlaces de pago en pausa"
+
+#. module: contract_payment_link
+#. odoo-python
+#: code:addons/contract_payment_link/models/contract_charge_attempt.py:0
+msgid "the payment %(reference)s was not completed"
+msgstr "el pago %(reference)s no se completó"
+
+#. module: contract_payment_link
+#: model_terms:ir.ui.view,arch_db:contract_payment_link.portal_contract_page
+msgid "· due"
+msgstr "· vence el"

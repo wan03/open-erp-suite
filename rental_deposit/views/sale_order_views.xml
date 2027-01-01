@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.rental_deposit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_confirm']" position="before">
+                <field name="rental_deposit_applies" invisible="1" />
+                <field name="rental_deposit_state" invisible="1" />
+                <field name="rental_deposit_override_date" invisible="1" />
+                <!-- R89 -->
+                <button
+                    name="action_rental_deposit_request"
+                    type="object"
+                    string="Request deposit"
+                    invisible="not rental_deposit_applies or rental_deposit_id or state not in ('draft', 'sent') or rental_deposit_due != 'before_confirmation' or rental_deposit_mode == 'none' or rental_deposit_required &lt;= 0"
+                />
+                <!-- R91 -->
+                <button
+                    name="action_rental_deposit_register"
+                    type="object"
+                    string="Register deposit"
+                    invisible="not rental_deposit_id or rental_deposit_state not in ('requested', 'partial')"
+                    groups="account.group_account_invoice"
+                />
+                <!-- R88 -->
+                <button
+                    name="action_rental_deposit_override"
+                    type="object"
+                    string="Authorise without deposit"
+                    invisible="not rental_deposit_applies or rental_deposit_override_date or rental_deposit_due == 'no_block' or rental_deposit_mode == 'none' or rental_deposit_required &lt;= 0 or rental_deposit_state in ('paid', 'settled', 'cancel') or state == 'cancel'"
+                    groups="rental_return.group_rental_charge_manager"
+                />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_view_rental_deposit"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-shield"
+                    invisible="not rental_deposit_id"
+                >
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field
+                                name="rental_deposit_held"
+                                widget="monetary"
+                                options="{'currency_field': 'currency_id'}"
+                            />
+                        </span>
+                        <span class="o_stat_text">Deposit held</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="rental_deposit_warning" invisible="1" />
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    name="rental_deposit_banner"
+                    invisible="not rental_deposit_warning"
+                >
+                    <field name="rental_deposit_warning" readonly="1" />
+                </div>
+            </xpath>
+            <!-- R87: next to the totals, not inside them -->
+            <xpath expr="//group[@name='note_group']" position="after">
+                <group
+                    name="rental_deposit"
+                    string="Security deposit"
+                    invisible="not rental_deposit_applies"
+                >
+                    <group>
+                        <field name="rental_deposit_mode" />
+                        <field
+                            name="rental_deposit_mode_reason"
+                            invisible="rental_deposit_mode != 'none'"
+                            required="rental_deposit_applies and rental_deposit_mode == 'none'"
+                        />
+                        <field
+                            name="rental_deposit_fixed"
+                            invisible="rental_deposit_mode != 'fixed'"
+                        />
+                        <field
+                            name="rental_deposit_percent"
+                            invisible="rental_deposit_mode != 'percent'"
+                        />
+                        <field name="rental_deposit_due" />
+                    </group>
+                    <group>
+                        <field
+                            name="rental_deposit_required"
+                            string="Security deposit"
+                        />
+                        <field
+                            name="rental_deposit_id"
+                            invisible="not rental_deposit_id"
+                        />
+                        <field
+                            name="rental_deposit_received"
+                            invisible="not rental_deposit_id"
+                        />
+                        <field
+                            name="rental_deposit_held"
+                            invisible="not rental_deposit_id"
+                        />
+                        <field
+                            name="rental_deposit_override_reason"
+                            invisible="not rental_deposit_override_date"
+                        />
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- R110 -->
+    <record id="sale_order_tree" model="ir.ui.view">
+        <field name="name">sale.order.list.rental_deposit</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.sale_order_tree" />
+        <field name="arch" type="xml">
+            <field name="amount_total" position="after">
+                <field
+                    name="rental_deposit_required"
+                    optional="hide"
+                    string="Deposit required"
+                />
+                <field name="rental_deposit_received" optional="hide" />
+                <field name="rental_deposit_held" optional="hide" />
+            </field>
+        </field>
+    </record>
+</odoo>

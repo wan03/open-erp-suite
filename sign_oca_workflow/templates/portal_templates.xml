@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- One page for messages to signers (R94, R95, R19, R103) and for the check
+         page. Its texts come from the controller, in Spanish (R146). -->
+    <template id="portal_message" name="Signing workflow: message page">
+        <t t-call="web.layout">
+            <t
+                t-set="html_data"
+                t-value="{'lang': (lang or 'es_DO').replace('_', '-')}"
+            />
+            <t t-set="head">
+                <meta name="viewport" content="width=device-width, initial-scale=1" />
+                <meta name="robots" content="noindex, nofollow" />
+                <t t-call-assets="web.assets_frontend" t-js="false" />
+            </t>
+            <div
+                class="container py-4 o_sign_workflow_message"
+                style="max-width: 720px;"
+            >
+                <div class="mb-4" t-if="company">
+                    <img
+                        t-attf-src="/web/binary/company_logo?company={{ company.id }}"
+                        alt=""
+                        style="max-height: 48px;"
+                    />
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h1 class="h4 m-0" t-out="title" />
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-0 o_sign_workflow_text" t-out="message" />
+                        <t t-out="0" />
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- R92: the signer link after completion, with the two downloads. -->
+    <template id="portal_completed" name="Signing workflow: signed document">
+        <t t-call="sign_oca_workflow.portal_message">
+            <div class="d-flex flex-wrap gap-2 mt-3 o_sign_workflow_downloads">
+                <a
+                    t-foreach="downloads"
+                    t-as="download"
+                    class="btn btn-primary"
+                    t-att-href="download[1]"
+                    t-out="download[0]"
+                />
+            </div>
+        </t>
+    </template>
+
+    <!-- R82: the public check page. The file chosen never leaves the browser:
+         only its SHA-256 is sent, computed with the Web Crypto API, which works
+         only in a secure context (HTTPS or localhost). -->
+    <template id="check_page" name="Signing workflow: check a signed document">
+        <t t-call="sign_oca_workflow.portal_message">
+            <form class="o_sign_workflow_check mt-3" autocomplete="off">
+                <div class="mb-3">
+                    <label
+                        class="form-label"
+                        for="o_sign_workflow_check_code"
+                    >Verification code</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="o_sign_workflow_check_code"
+                        maxlength="20"
+                        placeholder="XXXX-XXXX-XXXX"
+                    />
+                </div>
+                <div class="mb-3 d-none o_sign_workflow_check_file">
+                    <label
+                        class="form-label"
+                        for="o_sign_workflow_check_pdf"
+                    >Or choose the PDF file</label>
+                    <input
+                        type="file"
+                        class="form-control"
+                        id="o_sign_workflow_check_pdf"
+                        accept="application/pdf,.pdf"
+                    />
+                </div>
+                <div class="mb-3">
+                    <label
+                        class="form-label"
+                        for="o_sign_workflow_check_sha256"
+                    >SHA-256 fingerprint</label>
+                    <input
+                        type="text"
+                        class="form-control"
+                        id="o_sign_workflow_check_sha256"
+                        maxlength="64"
+                    />
+                </div>
+                <button
+                    type="submit"
+                    class="btn btn-primary o_sign_workflow_check_submit"
+                >Check the document</button>
+            </form>
+            <div class="alert d-none mt-3 o_sign_workflow_check_result" role="status" />
+            <t t-call-assets="sign_oca_workflow.assets_check" t-css="false" />
+        </t>
+    </template>
+</odoo>

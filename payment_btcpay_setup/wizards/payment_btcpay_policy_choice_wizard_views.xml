@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <!-- R78: no option selected at first; options in a fixed order with their
+         sources. -->
+    <record id="payment_btcpay_policy_choice_wizard_form" model="ir.ui.view">
+        <field name="name">payment.btcpay.policy.choice.wizard.form</field>
+        <field name="model">payment.btcpay.policy.choice.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field
+                        name="company_id"
+                        groups="base.group_multi_company"
+                        options="{'no_create': True}"
+                    />
+                    <field name="currency_id" invisible="1" />
+                    <field name="policy" widget="radio" />
+                    <field name="current_option" invisible="not current_option" />
+                </group>
+                <div invisible="not policy">
+                    <field name="sources_html" readonly="1" nolabel="1" />
+                </div>
+                <group invisible="not policy">
+                    <field
+                        name="option_identification"
+                        widget="radio"
+                        invisible="policy != 'crypto_identification'"
+                        required="policy == 'crypto_identification'"
+                    />
+                    <field
+                        name="threshold_amount"
+                        invisible="policy != 'crypto_identification' or option_identification != 'threshold'"
+                        required="policy == 'crypto_identification' and option_identification == 'threshold'"
+                    />
+                    <field
+                        name="option_notice"
+                        widget="radio"
+                        invisible="policy != 'crypto_notice'"
+                        required="policy == 'crypto_notice'"
+                    />
+                    <field
+                        name="option_refund"
+                        widget="radio"
+                        invisible="policy != 'refund_basis'"
+                        required="policy == 'refund_basis'"
+                    />
+                    <field
+                        name="option_fee"
+                        widget="radio"
+                        invisible="policy != 'network_fee'"
+                        required="policy == 'network_fee'"
+                    />
+                    <field name="note" />
+                </group>
+                <div class="text-muted">
+                    <strong>Rules that always apply</strong>
+                    <field name="rules_html" readonly="1" nolabel="1" />
+                </div>
+                <footer>
+                    <button
+                        name="action_confirm"
+                        type="object"
+                        string="Save the choice"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record
+        id="action_payment_btcpay_policy_choice_wizard"
+        model="ir.actions.act_window"
+    >
+        <field name="name">Make a legal or tax choice</field>
+        <field name="res_model">payment.btcpay.policy.choice.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

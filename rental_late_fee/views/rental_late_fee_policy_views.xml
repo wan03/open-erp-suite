@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rental_late_fee_policy_list" model="ir.ui.view">
+        <field name="name">rental.late.fee.policy.list</field>
+        <field name="model">rental.late.fee.policy</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="period" />
+                <field name="rate" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="grace_hours" />
+                <field name="grace_mode" optional="show" />
+                <field name="rounding" optional="show" />
+                <field name="cap_type" optional="show" />
+                <field name="cap_value" optional="show" />
+                <field
+                    name="company_id"
+                    groups="base.group_multi_company"
+                    optional="show"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="rental_late_fee_policy_form" model="ir.ui.view">
+        <field name="name">rental.late.fee.policy.form</field>
+        <field name="model">rental.late.fee.policy</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <div class="oe_title">
+                        <label for="name" />
+                        <h1>
+                            <field name="name" placeholder="e.g. Generators per day" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="rate">
+                            <field name="period" />
+                            <field name="rate" />
+                            <field name="currency_id" invisible="1" />
+                            <field name="rounding" />
+                        </group>
+                        <group name="grace">
+                            <field name="grace_hours" widget="float_time" />
+                            <field name="grace_mode" />
+                        </group>
+                        <group name="cap">
+                            <field name="cap_type" />
+                            <field
+                                name="cap_value"
+                                invisible="cap_type == 'none'"
+                                required="cap_type != 'none'"
+                            />
+                        </group>
+                        <group name="other">
+                            <field name="product_id" />
+                            <field name="active" invisible="1" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="rental_late_fee_policy_search" model="ir.ui.view">
+        <field name="name">rental.late.fee.policy.search</field>
+        <field name="model">rental.late.fee.policy</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <filter
+                    name="inactive"
+                    string="Archived"
+                    domain="[('active', '=', False)]"
+                />
+                <group>
+                    <filter
+                        name="group_period"
+                        string="Period"
+                        context="{'group_by': 'period'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="rental_late_fee_policy_action" model="ir.actions.act_window">
+        <field name="name">Late-fee policies</field>
+        <field name="path">rental_late_fee_policies</field>
+        <field name="res_model">rental.late.fee.policy</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="rental_late_fee_policy_search" />
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No late-fee policy yet</p>
+            <p>
+                A policy turns the lateness of a return into a charge. Set it on
+                rented products, on their categories or as the company's default.
+            </p>
+        </field>
+    </record>
+</odoo>

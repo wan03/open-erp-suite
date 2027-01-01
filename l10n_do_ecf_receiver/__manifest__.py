@@ -2,7 +2,7 @@
     "name": "Dominican Republic - Receive e-CF from suppliers",
     "summary": "Receive suppliers' e-CF, answer with ARECF, build draft bills, "
     "approve or reject commercially (ACECF)",
-    "version": "19.0.1.1.1",
+    "version": "19.0.1.1.2",
     "category": "Accounting/Localizations/EDI",
     "website": "https://github.com/wan03/open-erp-suite",
     "author": "open-erp-suite contributors",
@@ -29,6 +29,7 @@
     "assets": {
         "web.assets_tests": [
             "l10n_do_ecf_receiver/static/src/js/tours/l10n_do_ecf_receiver_tour.esm.js",
+            "l10n_do_ecf_receiver/static/src/js/tours/l10n_do_ecf_receiver_settings_tour.esm.js",
         ],
     },
     "installable": True,

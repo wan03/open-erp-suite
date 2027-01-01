@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R53 -->
+    <record id="view_res_partner_filter" model="ir.ui.view">
+        <field
+            name="name"
+        >res.partner.search (in mail_gateway_whatsapp_helpdesk)</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter" />
+        <field name="arch" type="xml">
+            <filter name="inactive" position="before">
+                <filter
+                    string="Created by WhatsApp"
+                    name="whatsapp_auto_created"
+                    domain="[('whatsapp_auto_created', '=', True)]"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>

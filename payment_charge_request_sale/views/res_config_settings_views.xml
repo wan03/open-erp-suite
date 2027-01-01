@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R61: Community's automatic invoicing wins for orders. -->
+    <record id="res_config_settings_view_form_charge_sale" model="ir.ui.view">
+        <field name="name">res.config.settings.form.charge.sale</field>
+        <field name="model">res.config.settings</field>
+        <field
+            name="inherit_id"
+            ref="payment_charge_request.res_config_settings_view_form_charge"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_charge_policy_advice')]" position="after">
+                <field name="charge_auto_invoice_warning" invisible="1" />
+                <div
+                    class="alert alert-info mt-2 mb-0 o_charge_auto_invoice_warning"
+                    role="status"
+                    invisible="not charge_auto_invoice_warning"
+                >
+                    Automatic invoicing of Sales is on: order payments are invoiced and posted when received, whatever this option says.
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

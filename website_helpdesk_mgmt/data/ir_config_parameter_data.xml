@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <record id="max_tickets_per_hour" model="ir.config_parameter">
+        <field name="key">website_helpdesk_mgmt.max_tickets_per_hour</field>
+        <field name="value">5</field>
+    </record>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<templates id="template" xml:space="preserve">
+    <t
+        t-name="pos_online_payment_btcpay.OnlinePaymentPopup"
+        t-inherit="pos_online_payment.OnlinePaymentPopup"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//div[hasclass('amount')]" position="before">
+            <div
+                t-if="btcpayNotice"
+                class="o_btcpay_pos_notice alert alert-info w-100 text-center"
+                role="status"
+                t-esc="btcpayNotice"
+            />
+        </xpath>
+    </t>
+</templates>
