@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 00:28+0000\n"
-"PO-Revision-Date: 2027-01-01 00:28+0000\n"
+"POT-Creation-Date: 2027-01-01 01:00+0000\n"
+"PO-Revision-Date: 2027-01-01 01:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -100,9 +100,28 @@ msgstr ""
 " una vez que tiene un valor."
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.constraint,message:l10n_do_bill_pdf_text.constraint_l10n_do_bill_reading_value_key_unique
+msgid "A reading has one value per field."
+msgstr "Una lectura tiene un valor por campo."
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,help:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__expression
+msgid ""
+"A regular expression with exactly one group in parentheses: the text of the "
+"group is the value."
+msgstr ""
+"Una expresión regular con exactamente un grupo entre paréntesis: el texto "
+"del grupo es el valor."
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__message_needaction
 msgid "Action Needed"
 msgstr "Acción requerida"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__active
+msgid "Active"
+msgstr "Activa"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__activity_ids
@@ -125,10 +144,21 @@ msgid "Activity Type Icon"
 msgstr "Icono del tipo de actividad"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__alternatives
+msgid "Alternatives"
+msgstr "Alternativas"
+
+#. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_itbis_rate.py:0
 msgid "An ITBIS rate is between 1 and 99."
 msgstr "Una tasa de ITBIS está entre 1 y 99."
+
+#. module: l10n_do_bill_pdf_text
+#: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_layout_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_layout_search
+msgid "Archived"
+msgstr "Archivada"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading__state__attached
@@ -167,17 +197,24 @@ msgid "Buyer RNC"
 msgstr "RNC del comprador"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__source__computed
+msgid "Calculated"
+msgstr "Calculado"
+
+#. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "Calculated: %(formula)s"
 msgstr "Calculado: %(formula)s"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__changed_at
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_setting_log__changed_at
 msgid "Changed at"
 msgstr "Cambiado el"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__changed_by_id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_setting_log__user_id
 msgid "Changed by"
 msgstr "Cambiado por"
@@ -199,10 +236,21 @@ msgid "Check of a read document"
 msgstr "Verificación de un documento leído"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__check_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_reading_form
+msgid "Checks"
+msgstr "Verificaciones"
+
+#. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "Choose the setting \"%(setting)s\" before posting."
 msgstr "Elija la configuración «%(setting)s» antes de contabilizar."
+
+#. module: l10n_do_bill_pdf_text
+#: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_layout_test_form
+msgid "Close"
+msgstr "Cerrar"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_check__closed_at
@@ -226,17 +274,30 @@ msgstr "Empresas"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_itbis_rate__company_id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__company_id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__company_id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__company_id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_check__company_id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__company_id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_setting_log__company_id
 msgid "Company"
 msgstr "Empresa"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__source__default
+msgid "Company default"
+msgstr "Valor predeterminado de la empresa"
 
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "Company setting"
 msgstr "Configuración de la empresa"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__confidence
+msgid "Confidence"
+msgstr "Confianza"
 
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
@@ -246,6 +307,7 @@ msgstr "Confirme los valores leídos del documento antes de contabilizar."
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading__state__confirmed
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__state__confirmed
 msgid "Confirmed"
 msgstr "Confirmada"
 
@@ -273,16 +335,24 @@ msgstr "Contenido eliminado"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_itbis_rate__create_uid
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__create_uid
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__create_uid
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_test__create_uid
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__create_uid
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_check__create_uid
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__create_uid
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_setting_log__create_uid
 msgid "Created by"
 msgstr "Creado por"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_itbis_rate__create_date
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__create_date
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__create_date
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_test__create_date
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__create_date
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_check__create_date
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__create_date
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_setting_log__create_date
 msgid "Created on"
 msgstr "Creado el"
@@ -292,6 +362,11 @@ msgstr "Creado el"
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "Currency"
 msgstr "Moneda"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__display_value
+msgid "Current value"
+msgstr "Valor actual"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_res_company__l10n_do_bill_p3_check_record_at
@@ -304,15 +379,50 @@ msgid "DGII check setting chosen by"
 msgstr "Configuración de verificación DGII elegida por"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__source__registry
+msgid "DGII taxpayer list"
+msgstr "Registro de contribuyentes de la DGII"
+
+#. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "DGII taxpayer list of %(date)s"
 msgstr "Registro de contribuyentes de la DGII del %(date)s"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__date_format
+msgid "Date Format"
+msgstr "Formato de fecha"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__decimal_separator
+msgid "Decimal Separator"
+msgstr "Separador decimal"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__purchase_kind
+msgid "Default kind of purchase"
+msgstr "Tipo de compra predeterminado"
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_res_company__l10n_do_bill_purchase_kind
 msgid "Default kind of purchase for read bills"
 msgstr "Tipo de compra predeterminado para facturas leídas"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__detail_code
+msgid "Detail Code"
+msgstr "Código del detalle"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__detail_params
+msgid "Detail Params"
+msgstr "Datos del detalle"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__detection_text
+msgid "Detection Text"
+msgstr "Texto de detección"
 
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
@@ -329,8 +439,12 @@ msgstr "Descartada"
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_account_journal__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_account_move__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_itbis_rate__display_name
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__display_name
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__display_name
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_test__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_check__display_name
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_setting_log__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_res_company__display_name
 msgid "Display Name"
@@ -363,9 +477,19 @@ msgid "E-mail draft"
 msgstr "Borrador del correo"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__state__edited
+msgid "Edited"
+msgstr "Editado"
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__email_partner_id
 msgid "Email Partner"
 msgstr "Contacto del correo"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__source__user
+msgid "Entered by a person"
+msgstr "Ingresado por una persona"
 
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
@@ -396,6 +520,11 @@ msgid "Exempt – %(number)s"
 msgstr "Exento – %(number)s"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__source__partner
+msgid "Existing contact"
+msgstr "Contacto existente"
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_res_company__l10n_do_bill_p2_expired_at
 msgid "Expired NCF setting chosen at"
 msgstr "Configuración de NCF vencido elegida el"
@@ -406,9 +535,19 @@ msgid "Expired NCF setting chosen by"
 msgstr "Configuración de NCF vencido elegida por"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__expression
+msgid "Expression"
+msgstr "Expresión"
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading__state__failed
 msgid "Failed"
 msgstr "Falló"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__label
+msgid "Field"
+msgstr "Campo"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__name
@@ -458,6 +597,12 @@ msgstr "Icono de Font Awesome, por ejemplo fa-tasks"
 
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/wizards/l10n_do_bill_layout_test.py:0
+msgid "Found"
+msgstr "Encontrado"
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_reading.py:0
 msgid "From the same e-mail as %(bill)s."
 msgstr "Del mismo correo que %(bill)s."
@@ -475,6 +620,7 @@ msgstr ""
 "ITBIS de la DGII."
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_layout__purchase_kind__goods
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__res_company__l10n_do_bill_purchase_kind__goods
 msgid "Goods"
 msgstr "Bienes"
@@ -491,6 +637,11 @@ msgid "Has Message"
 msgstr "Tiene mensajes"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__confidence__high
+msgid "High"
+msgstr "Alta"
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model,name:l10n_do_bill_pdf_text.model_l10n_do_bill_setting_log
 msgid "History of the bill reading settings"
 msgstr "Historial de la configuración de lectura de facturas"
@@ -499,8 +650,12 @@ msgstr "Historial de la configuración de lectura de facturas"
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_account_journal__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_account_move__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_itbis_rate__id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_test__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_check__id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_setting_log__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_res_company__id
 msgid "ID"
@@ -587,6 +742,11 @@ msgid "Journal Entry"
 msgstr "Asiento contable"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__key
+msgid "Key"
+msgstr "Clave"
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__kind
 msgid "Kind"
 msgstr "Tipo"
@@ -598,19 +758,33 @@ msgstr "Configuraciones avisadas hoy"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_itbis_rate__write_uid
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__write_uid
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__write_uid
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_test__write_uid
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__write_uid
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_check__write_uid
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__write_uid
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_setting_log__write_uid
 msgid "Last Updated by"
 msgstr "Última actualización por"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_itbis_rate__write_date
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__write_date
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__write_date
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_test__write_date
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__write_date
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_check__write_date
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__write_date
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_setting_log__write_date
 msgid "Last Updated on"
 msgstr "Última actualización el"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__layout_id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_test__layout_id
+msgid "Layout"
+msgstr "Plantilla"
 
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
@@ -619,10 +793,32 @@ msgid "Layout «%(layout)s», rule for %(field)s"
 msgstr "Plantilla «%(layout)s», regla de %(field)s"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,help:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__company_id
+#: model:ir.model.fields,help:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__company_id
+msgid "Leave empty to use the layout in every company."
+msgstr "Déjelo vacío para usar la plantilla en todas las empresas."
+
+#. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "Legal tip"
 msgstr "Propina legal"
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/wizards/l10n_do_bill_layout_test.py:0
+msgid "Line"
+msgstr "Línea"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__confidence__low
+msgid "Low"
+msgstr "Baja"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__confidence__medium
+msgid "Medium"
+msgstr "Media"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_check__message
@@ -673,6 +869,11 @@ msgstr "NCF emitido después del vencimiento de su secuencia"
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "NCF or e-NCF"
 msgstr "NCF o e-NCF"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__name
+msgid "Name"
+msgstr "Nombre"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_setting_log__new_value
@@ -734,6 +935,12 @@ msgstr "No válido"
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading__state__nothing_read
 msgid "Nothing could be read"
 msgstr "No se pudo leer nada"
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/wizards/l10n_do_bill_layout_test.py:0
+msgid "Nothing found"
+msgstr "No se encontró nada"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__notify_pending
@@ -807,9 +1014,19 @@ msgid "Other taxes and charges"
 msgstr "Otros impuestos y cargos"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__alternatives_text
+msgid "Other values found"
+msgstr "Otros valores encontrados"
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading__kind__pdf
 msgid "PDF"
 msgstr "PDF"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__source__text
+msgid "PDF text"
+msgstr "Texto del PDF"
 
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
@@ -853,6 +1070,11 @@ msgstr "Configuración de representaciones impresas elegida el"
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_res_company__l10n_do_bill_p1_printout_by_id
 msgid "Printouts setting chosen by"
 msgstr "Configuración de representaciones impresas elegida por"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__source__qr
+msgid "QR code"
+msgstr "Código QR"
 
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
@@ -906,6 +1128,7 @@ msgstr "Factura leída"
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_account_bank_statement_line__l10n_do_bill_reading_id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_account_move__l10n_do_bill_reading_id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_test__reading_id
 msgid "Read document"
 msgstr "Documento leído"
 
@@ -958,6 +1181,7 @@ msgstr "Leer facturas de proveedores desde archivos PDF"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_check__reading_id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__reading_id
 msgid "Reading"
 msgstr "Lectura"
 
@@ -1045,6 +1269,11 @@ msgid "Refused or failed"
 msgstr "Rechazadas o fallidas"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__state__replaced_by_xml
+msgid "Replaced by the XML"
+msgstr "Sustituido por el XML"
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading__state__superseded
 msgid "Replaced by the e-CF XML"
 msgstr "Sustituida por el XML del e-CF"
@@ -1059,6 +1288,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__activity_user_id
 msgid "Responsible User"
 msgstr "Usuario responsable"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_test__result_html
+msgid "Result"
+msgstr "Resultado"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model,name:l10n_do_bill_pdf_text.model_l10n_do_bill_layout_rule
+msgid "Rule of a supplier layout"
+msgstr "Regla de una plantilla de proveedor"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__rule_ids
+msgid "Rules"
+msgstr "Reglas"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__sha256
@@ -1087,12 +1331,19 @@ msgid "Sender address"
 msgstr "Dirección del remitente"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__sequence
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "Sequence expiry date"
 msgstr "Vencimiento de la secuencia"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_layout__purchase_kind__services
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__res_company__l10n_do_bill_purchase_kind__services
 msgid "Services"
 msgstr "Servicios"
@@ -1130,11 +1381,18 @@ msgstr "Tamaño"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_itbis_rate__source
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__source
 msgid "Source"
 msgstr "Origen"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__detail
+msgid "Source detail"
+msgstr "Detalle del origen"
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__state
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__state
 #: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_reading_search
 msgid "State"
 msgstr "Estado"
@@ -1163,10 +1421,36 @@ msgid "Subject"
 msgstr "Asunto"
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__state__suggested
+msgid "Suggested"
+msgstr "Sugerido"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__partner_id
+msgid "Supplier"
+msgstr "Proveedor"
+
+#. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "Supplier RNC"
 msgstr "RNC del proveedor"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__source__layout
+msgid "Supplier layout"
+msgstr "Plantilla del proveedor"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model,name:l10n_do_bill_pdf_text.model_l10n_do_bill_layout
+msgid "Supplier layout for reading bills"
+msgstr "Plantilla de proveedor para leer facturas"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.actions.act_window,name:l10n_do_bill_pdf_text.action_l10n_do_bill_layout
+#: model:ir.ui.menu,name:l10n_do_bill_pdf_text.menu_l10n_do_bill_layout
+msgid "Supplier layouts"
+msgstr "Plantillas de proveedores"
 
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
@@ -1191,6 +1475,22 @@ msgstr "Gravado al %(rate)s %% – %(number)s"
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "Taxes"
 msgstr "Impuestos"
+
+#. module: l10n_do_bill_pdf_text
+#: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_layout_form
+msgid "Test"
+msgstr "Probar"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model,name:l10n_do_bill_pdf_text.model_l10n_do_bill_layout_test
+msgid "Test of a supplier layout"
+msgstr "Prueba de una plantilla de proveedor"
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_layout.py:0
+msgid "Test the layout"
+msgstr "Probar la plantilla"
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__text
@@ -1416,10 +1716,35 @@ msgid "The last DGII check recorded \"%(result)s\"."
 msgstr "La última verificación en la DGII registró «%(result)s»."
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,help:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__detection_text
+msgid ""
+"The layout also applies to documents whose text contains these words, when "
+"the supplier's RNC is not found."
+msgstr ""
+"La plantilla también se aplica a los documentos cuyo texto contiene estas "
+"palabras, cuando no se encuentra el RNC del proveedor."
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_layout.py:0
+msgid ""
+"The rule for %(field)s must be a valid regular expression with exactly one "
+"group (at most 500 characters)."
+msgstr ""
+"La regla de %(field)s debe ser una expresión regular válida con exactamente "
+"un grupo (máximo 500 caracteres)."
+
+#. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "The rule for %(field)s of layout «%(layout)s» failed: %(error)s"
 msgstr "Falló la regla de %(field)s de la plantilla «%(layout)s»: %(error)s"
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_layout.py:0
+msgid "The supplier of a layout must have an RNC."
+msgstr "El proveedor de una plantilla debe tener RNC."
 
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
@@ -1499,6 +1824,25 @@ msgid "Valid"
 msgstr "Válido"
 
 #. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/wizards/l10n_do_bill_layout_test.py:0
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__key
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__value
+msgid "Value"
+msgstr "Valor"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model,name:l10n_do_bill_pdf_text.model_l10n_do_bill_reading_value
+msgid "Value read from a document"
+msgstr "Valor leído de un documento"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__value_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_reading_form
+msgid "Values"
+msgstr "Valores"
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.actions.server,name:l10n_do_bill_pdf_text.ir_cron_read_ir_actions_server
 msgid "Vendor bill reading: queued documents and purge"
 msgstr "Lectura de facturas de proveedores: documentos en cola y depuración"
@@ -1541,6 +1885,31 @@ msgid "You have no access to this company."
 msgstr "No tiene acceso a esta empresa."
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_layout_rule__date_format__d_de_mes_de_yyyy
+msgid "d de <mes> de yyyy"
+msgstr "d de <mes> de aaaa"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_layout_rule__date_format__dd-mm-yyyy
+msgid "dd-mm-yyyy"
+msgstr "dd-mm-aaaa"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_layout_rule__date_format__dd_mm_yyyy
+msgid "dd.mm.yyyy"
+msgstr "dd.mm.aaaa"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_layout_rule__date_format__dd/mm/yyyy
+msgid "dd/mm/yyyy"
+msgstr "dd/mm/aaaa"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading_value__source__xml
+msgid "e-CF XML"
+msgstr "XML del e-CF"
+
+#. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_res_company__l10n_do_bill_p1_printout
@@ -1553,3 +1922,14 @@ msgstr "Representaciones impresas de e-CF sin XML recibido"
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "sum of the amounts"
 msgstr "suma de los montos"
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_layout_rule__date_format__yyyy-mm-dd
+msgid "yyyy-mm-dd"
+msgstr "aaaa-mm-dd"
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+msgid "«%(text)s» is not a valid value for this field."
+msgstr "«%(text)s» no es un valor válido para este campo."

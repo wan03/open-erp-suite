@@ -18,6 +18,9 @@ from odoo.addons.account.models.account_document_import_mixin import (
 from ..const import (
     ATTENTION_STATES,
     CHANNELS,
+    FIXED_KEYS_AFTER,
+    FIXED_KEYS_BEFORE,
+    KEY_TYPES,
     KINDS,
     MAX_NAME,
     MIB,
@@ -29,9 +32,10 @@ from ..const import (
     PURGE_DAYS,
     PURGED_STATES,
     REASONS,
+    SOURCES,
     STATES,
 )
-from ..tools import isolate, normalise, texts
+from ..tools import isolate, layouts, normalise, textrules, texts, values
 
 _logger = logging.getLogger(__name__)
 
@@ -80,6 +84,12 @@ class L10nDoBillReading(models.Model):
     pages_read = fields.Integer(readonly=True)
     # What the rules found beyond the values (R21.2, R27.2, info codes).
     read_notes = fields.Json(readonly=True)
+    value_ids = fields.One2many(
+        "l10n_do_bill.reading.value", "reading_id", string="Values", readonly=True
+    )
+    check_ids = fields.One2many(
+        "l10n_do_bill.reading.check", "reading_id", string="Checks", readonly=True
+    )
     bill_id = fields.Many2one(
         "account.move",
         readonly=True,
@@ -371,7 +381,207 @@ class L10nDoBillReading(models.Model):
     def _l10n_do_bill_after_text(self, pages):
         """What follows the text layer: the values and the draft bill."""
         self.ensure_one()
+        self._l10n_do_bill_store_values(pages)
         self._l10n_do_bill_build_read_bill()
+
+    # ------------------------------------------------------------------
+    # Values (R17-R29)
+    # ------------------------------------------------------------------
+
+    def _l10n_do_bill_pages(self):
+        """The normalised pages kept on the reading (R16)."""
+        self.ensure_one()
+        if not self.text:
+            return []
+        return [page.split("\n") for page in self.text.split("\n\n")]
+
+    def _l10n_do_bill_keys(self):
+        """R18: the closed list, with a taxable and an ITBIS key per rate of
+        R43.1."""
+        self.ensure_one()
+        keys = list(FIXED_KEYS_BEFORE)
+        for rate in sorted(self.company_id._l10n_do_bill_rates(), reverse=True):
+            keys += [f"taxable_{rate}", f"itbis_{rate}"]
+        return keys + list(FIXED_KEYS_AFTER)
+
+    def _l10n_do_bill_layout_values(self, layout, pages):
+        """R29: the layout's values, and its rules that failed."""
+        self.ensure_one()
+        rules = layout._l10n_do_bill_rules()
+        kinds = {rule["key"]: values.key_type(rule["key"], KEY_TYPES) for rule in rules}
+        found, errors = layouts.apply_rules(rules, pages, kinds)
+
+        def layout_value(key, value, confidence):
+            return {
+                "key": key,
+                "value": value,
+                "source": "layout",
+                "confidence": confidence,
+                "detail_code": "layout",
+                "detail_params": {"layout": layout.name, "key": key},
+            }
+
+        result = {
+            key: layout_value(key, value, confidence)
+            for key, (value, confidence, _line) in found.items()
+        }
+        rnc = layout._l10n_do_bill_rnc()
+        if rnc:
+            result["supplier_rnc"] = layout_value("supplier_rnc", rnc, "high")
+        if layout.purchase_kind and "purchase_kind" not in result:
+            result["purchase_kind"] = layout_value(
+                "purchase_kind", layout.purchase_kind, "high"
+            )
+        failures = [
+            {"key": key, "layout": layout.name, "captured": captured, "error": error}
+            for key, captured, error in errors
+        ]
+        return result, failures
+
+    def _l10n_do_bill_default_values(self):
+        """R24, R41: DOP and the company's default kind of purchase."""
+        self.ensure_one()
+
+        def default(key, value):
+            return {
+                "key": key,
+                "value": value,
+                "source": "default",
+                "confidence": "low",
+                "detail_code": "default",
+                "detail_params": {},
+            }
+
+        return {
+            "currency": default("currency", "DOP"),
+            "purchase_kind": default(
+                "purchase_kind",
+                self.company_id.l10n_do_bill_purchase_kind or "services",
+            ),
+        }
+
+    def _l10n_do_bill_candidates(self, pages):
+        """R17: the candidates of each source, by key, and the notes of the
+        rules."""
+        self.ensure_one()
+        company = self.company_id
+        rates = company._l10n_do_bill_rates()
+        result = textrules.read_text(pages, company._l10n_do_bill_rnc(), list(rates))
+        by_source = {"text": {item["key"]: item for item in result["values"]}}
+        notes = {
+            "labelled_rncs": result["labelled_rncs"],
+            "several_fiscal_numbers": result["several_fiscal_numbers"],
+        }
+        supplier_rnc = by_source["text"].get("supplier_rnc", {}).get("value")
+        layout = self.env["l10n_do_bill.layout"]._l10n_do_bill_find(
+            company, supplier_rnc, pages
+        )
+        if layout:
+            by_source["layout"], notes["layout_failed"] = (
+                self._l10n_do_bill_layout_values(layout, pages)
+            )
+            notes["layout_id"] = layout.id
+        by_source["default"] = self._l10n_do_bill_default_values()
+        return by_source, notes
+
+    @api.model
+    def _l10n_do_bill_merge(self, by_source, rates):
+        """R17, R27: the current value of each key is the first source's; the
+        others are alternatives. Computed amounts only fill gaps."""
+        order = [code for code, _label in SOURCES]
+        current = {}
+        alternatives = {}
+        for source in order:
+            for key, item in (by_source.get(source) or {}).items():
+                if key in current:
+                    if not key.endswith("_any"):
+                        alternatives.setdefault(key, []).append(item)
+                else:
+                    current[key] = item
+        computed, notes = textrules.compute_amounts(current, rates)
+        for key, item in current.items():
+            if not key.endswith("_any"):
+                computed[key] = item
+        computed = {
+            key: item for key, item in computed.items() if not key.endswith("_any")
+        }
+        return computed, alternatives, notes
+
+    def _l10n_do_bill_store_values(self, pages):
+        """R17-R29: the values and the checks the rules give."""
+        self.ensure_one()
+        by_source, notes = self._l10n_do_bill_candidates(pages)
+        rates = list(self.company_id._l10n_do_bill_rates())
+        current, alternatives, computed_notes = self._l10n_do_bill_merge(
+            by_source, rates
+        )
+        rows = []
+        for sequence, key in enumerate(self._l10n_do_bill_keys(), start=1):
+            item = current.get(key) or {}
+            rows.append(
+                {
+                    "reading_id": self.id,
+                    "sequence": sequence,
+                    "key": key,
+                    "value": item.get("value") or False,
+                    "source": item.get("source") or False,
+                    "confidence": item.get("confidence") or False,
+                    "detail_code": item.get("detail_code") or False,
+                    "detail_params": item.get("detail_params") or False,
+                    "alternatives": [
+                        {
+                            "value": other["value"],
+                            "source": other["source"],
+                            "confidence": other["confidence"],
+                            "detail_code": other.get("detail_code"),
+                            "detail_params": other.get("detail_params"),
+                        }
+                        for other in alternatives.get(key, [])
+                    ]
+                    or False,
+                }
+            )
+        Value = self.env["l10n_do_bill.reading.value"].sudo()
+        Value.create(rows)
+        checks = []
+        fiscal = current.get("fiscal_number") or {}
+        if fiscal.get("source") == "text" and notes.get("several_fiscal_numbers"):
+            checks.append(
+                (
+                    "several_fiscal_numbers",
+                    "warning",
+                    {"numbers": notes["several_fiscal_numbers"]},
+                )
+            )
+        if "itbis_rate_unknown" in computed_notes:
+            checks.append(
+                ("itbis_rate_unknown", "error", computed_notes["itbis_rate_unknown"])
+            )
+        for failure in notes.get("layout_failed") or []:
+            checks.append(("layout_rule_failed", "warning", failure))
+        self.env["l10n_do_bill.reading.check"].sudo().create(
+            [
+                {
+                    "reading_id": self.id,
+                    "code": code,
+                    "check_key": params.get("key")
+                    if code == "layout_rule_failed"
+                    else False,
+                    "severity": severity,
+                    "params": params,
+                }
+                for code, severity, params in checks
+            ]
+        )
+        self.sudo().write(
+            {
+                "read_notes": dict(
+                    self.read_notes or {},
+                    labelled_rncs=notes.get("labelled_rncs") or [],
+                    layout_id=notes.get("layout_id") or False,
+                )
+            }
+        )
 
     def _l10n_do_bill_after_process(self):
         """R9: the uploader's notification when the upload's last queued
@@ -590,8 +800,10 @@ class L10nDoBillReading(models.Model):
         return True
 
     def _l10n_do_bill_reset(self):
-        """What a new reading of the same file replaces."""
-        return
+        """What a new reading of the same file replaces: its values and the
+        checks found on it."""
+        self.sudo().value_ids.unlink()
+        self.sudo().check_ids.unlink()
 
     def action_open_bill(self):
         self.ensure_one()

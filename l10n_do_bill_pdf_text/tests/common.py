@@ -113,6 +113,13 @@ class BillReadingCommon(ImportCommon):
         readings = self.Reading.sudo().search([("id", ">", last)], order="id")
         return action, readings
 
+    def upload_lines(self, lines, name="factura.pdf", **options):
+        """Upload a one-page PDF made of these text lines; (reading, bill)."""
+        files = [(name, make_fixtures.text_pdf(list(lines)))]
+        _action, readings = self.upload_files(files, **options)
+        self.assertEqual(len(readings), 1)
+        return readings, readings.bill_id
+
     def upload(self, key, **options):
         """Upload one fixture; returns (reading, bill)."""
         _action, readings = self.upload_files([self.file(key)], **options)
@@ -172,6 +179,30 @@ class BillReadingCommon(ImportCommon):
             for message in record.message_ids.sorted("id")
             if message.message_type in ("notification", "comment")
         ]
+
+    def as_user(self, records, user=None):
+        """`records` as the web client gives them to `user` (Luis): with the
+        user's language in the context."""
+        user = user or self.luis
+        return records.with_user(user).with_context(lang=user.lang)
+
+    def values(self, reading, user=None):
+        """{key: value record} of a reading, read as `user` (Luis)."""
+        records = self.as_user(reading, user).value_ids
+        return {record.key: record for record in records}
+
+    def current(self, reading):
+        """{key: (value, source, confidence)} of the keys that have a value."""
+        return {
+            key: (record.value, record.source, record.confidence)
+            for key, record in self.values(reading).items()
+            if record.value
+        }
+
+    def open_checks(self, reading, user=None):
+        """{code: check} of the open checks, read as `user` (Luis)."""
+        checks = self.as_user(reading, user).check_ids
+        return {check.code: check for check in checks if check.is_open}
 
     def info_codes(self, reading):
         return [code for code, _params in (reading.read_notes or {}).get("info", [])]

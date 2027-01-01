@@ -12,6 +12,22 @@
         <field name="model_id" ref="model_l10n_do_bill_reading_check" />
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_l10n_do_bill_reading_value_company" model="ir.rule">
+        <field name="name">Values of read documents: own companies</field>
+        <field name="model_id" ref="model_l10n_do_bill_reading_value" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <!-- R28: a layout of one company, or of all companies. -->
+    <record id="rule_l10n_do_bill_layout_company" model="ir.rule">
+        <field name="name">Supplier layouts: own companies or all</field>
+        <field name="model_id" ref="model_l10n_do_bill_layout" />
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_l10n_do_bill_layout_rule_company" model="ir.rule">
+        <field name="name">Rules of supplier layouts: own companies or all</field>
+        <field name="model_id" ref="model_l10n_do_bill_layout_rule" />
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
     <record id="rule_l10n_do_bill_itbis_rate_company" model="ir.rule">
         <field name="name">ITBIS rates: own companies</field>
         <field name="model_id" ref="model_l10n_do_bill_itbis_rate" />

@@ -8,4 +8,12 @@
         sequence="120"
         groups="account.group_account_invoice"
     />
+    <menuitem
+        id="menu_l10n_do_bill_layout"
+        name="Supplier layouts"
+        parent="account.menu_finance_configuration"
+        action="action_l10n_do_bill_layout"
+        sequence="120"
+        groups="account.group_account_invoice"
+    />
 </odoo>

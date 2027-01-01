@@ -17,6 +17,7 @@
         "data/ir_config_parameter_data.xml",
         "data/ir_cron_data.xml",
         "views/l10n_do_bill_reading_views.xml",
+        "views/l10n_do_bill_layout_views.xml",
         "views/menus.xml",
     ],
     "post_init_hook": "_post_init_hook",

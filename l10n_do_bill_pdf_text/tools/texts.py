@@ -168,6 +168,14 @@ def figures(env, rows):
     )
 
 
+def layout_error(env, captured, error):
+    """layout_rule_failed's %(error)s: the text a rule captured and could not
+    read, or the error of the expression."""
+    if captured is not None:
+        return env._("«%(text)s» is not a valid value for this field.", text=captured)
+    return error or ""
+
+
 def check_text(env, code, params=None):
     """Texts table "Checks and reasons": the message of a check or a reason."""
     params = dict(params or {})
@@ -316,7 +324,7 @@ def check_text(env, code, params=None):
             "The rule for %(field)s of layout «%(layout)s» failed: %(error)s",
             field=value_label(env, get("key", "")),
             layout=get("layout", ""),
-            error=get("error", ""),
+            error=layout_error(env, get("captured"), get("error")),
         ),
     }
     return texts[code]() if code in texts else code

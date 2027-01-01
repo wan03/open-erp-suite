@@ -3,5 +3,7 @@ from . import l10n_do_bill_itbis_rate
 from . import l10n_do_bill_setting_log
 from . import l10n_do_bill_reading
 from . import l10n_do_bill_reading_check
+from . import l10n_do_bill_reading_value
+from . import l10n_do_bill_layout
 from . import account_move
 from . import account_journal
