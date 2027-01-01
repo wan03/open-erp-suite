@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+     R46: demo update templates, written by us, in draft (not offered until
+     exported to Meta and approved). A template needs a gateway, so they belong
+     to a demo number that keeps conversations only. -->
+<odoo>
+    <record id="mail_gateway_demo_whatsapp_support" model="mail.gateway">
+        <field name="name">WhatsApp soporte (demo)</field>
+        <field name="gateway_type">whatsapp</field>
+        <field name="token">demo-whatsapp-support-token-change-me</field>
+        <field name="webhook_key">demo-whatsapp-support</field>
+        <field name="company_id" eval="False" />
+    </record>
+
+    <record id="template_demo_ticket_assigned" model="mail.whatsapp.template">
+        <field name="name">Ticket asignado</field>
+        <field name="category">utility</field>
+        <field name="language">es</field>
+        <field name="gateway_id" ref="mail_gateway_demo_whatsapp_support" />
+        <field name="model_id" ref="helpdesk_mgmt.model_helpdesk_ticket" />
+        <field name="body">Hola {{1}}, su caso {{2}} está a cargo de {{3}}.</field>
+        <field
+            name="variable_ids"
+            eval="[
+                Command.create({'name': '{{1}}', 'line_type': 'body', 'field_name': 'partner_id.name', 'sample_value': 'Ana'}),
+                Command.create({'name': '{{2}}', 'line_type': 'body', 'field_name': 'number', 'sample_value': 'HT00001'}),
+                Command.create({'name': '{{3}}', 'line_type': 'body', 'field_name': 'user_id.name', 'sample_value': 'Marta'}),
+            ]"
+        />
+    </record>
+
+    <record id="template_demo_ticket_solved" model="mail.whatsapp.template">
+        <field name="name">Ticket resuelto</field>
+        <field name="category">utility</field>
+        <field name="language">es</field>
+        <field name="gateway_id" ref="mail_gateway_demo_whatsapp_support" />
+        <field name="model_id" ref="helpdesk_mgmt.model_helpdesk_ticket" />
+        <field
+            name="body"
+        >Hola {{1}}, dimos por resuelto su caso {{2}}. Si necesita algo más, responda a este mensaje.</field>
+        <field
+            name="variable_ids"
+            eval="[
+                Command.create({'name': '{{1}}', 'line_type': 'body', 'field_name': 'partner_id.name', 'sample_value': 'Ana'}),
+                Command.create({'name': '{{2}}', 'line_type': 'body', 'field_name': 'number', 'sample_value': 'HT00001'}),
+            ]"
+        />
+    </record>
+
+    <record id="template_demo_ticket_reopened" model="mail.whatsapp.template">
+        <field name="name">Ticket reabierto</field>
+        <field name="category">utility</field>
+        <field name="language">es</field>
+        <field name="gateway_id" ref="mail_gateway_demo_whatsapp_support" />
+        <field name="model_id" ref="helpdesk_mgmt.model_helpdesk_ticket" />
+        <field name="body">Hola {{1}}, su caso {{2}} está abierto de nuevo.</field>
+        <field
+            name="variable_ids"
+            eval="[
+                Command.create({'name': '{{1}}', 'line_type': 'body', 'field_name': 'partner_id.name', 'sample_value': 'Ana'}),
+                Command.create({'name': '{{2}}', 'line_type': 'body', 'field_name': 'number', 'sample_value': 'HT00001'}),
+            ]"
+        />
+    </record>
+
+    <record id="template_demo_ticket_rating" model="mail.whatsapp.template">
+        <field name="name">Valore nuestra atención</field>
+        <field name="category">utility</field>
+        <field name="language">es</field>
+        <field name="gateway_id" ref="mail_gateway_demo_whatsapp_support" />
+        <field name="model_id" ref="helpdesk_mgmt.model_helpdesk_ticket" />
+        <field
+            name="body"
+        >Hola {{1}}, ¿cómo le atendimos en el caso {{2}}? Valórenos aquí: {{3}}</field>
+        <field
+            name="variable_ids"
+            eval="[
+                Command.create({'name': '{{1}}', 'line_type': 'body', 'field_name': 'partner_id.name', 'sample_value': 'Ana'}),
+                Command.create({'name': '{{2}}', 'line_type': 'body', 'field_name': 'number', 'sample_value': 'HT00001'}),
+                Command.create({'name': '{{3}}', 'line_type': 'body', 'value_kind': 'rating_link', 'sample_value': 'https://example.com/rate/token/3'}),
+            ]"
+        />
+    </record>
+</odoo>

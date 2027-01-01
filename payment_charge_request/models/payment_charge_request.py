@@ -114,9 +114,7 @@ class PaymentChargeRequest(models.Model):
         string="Source record", model_field="source_model", readonly=True, index=True
     )
     source_display = fields.Char(string="Source", compute="_compute_source_display")
-    invoice_id = fields.Many2one(
-        "account.move", string="Invoice", readonly=True, index="btree_not_null"
-    )
+    invoice_id = fields.Many2one("account.move", readonly=True, index="btree_not_null")
 
     # Link.
     access_key = fields.Char(readonly=True, copy=False, index=True)
@@ -654,12 +652,12 @@ class PaymentChargeRequest(models.Model):
             self.message_subscribe(partner_ids=self.user_id.partner_id.ids)
         return res
 
-    def unlink(self):
+    @api.ondelete(at_uninstall=False)
+    def _unlink_except_superuser(self):
         if not self.env.su:
             raise UserError(
                 self.env._("Charges cannot be deleted; cancel them instead.")
             )
-        return super().unlink()
 
     def _check_expiry_change(self, value):
         """R26, R7.5."""
@@ -1709,7 +1707,7 @@ class PaymentChargeRequest(models.Model):
             or self.no_reminders
             or self.state not in ("sent", "opened", "partial")
             or self.is_expired
-            or not self.partner_id.email
+            or not self._charge_reminder_reachable()
         ):
             self._mark_reminders_used(due)
             return False
@@ -1723,6 +1721,12 @@ class PaymentChargeRequest(models.Model):
         self._send_due_reminder()
         self._mark_reminders_used(due)
         return True
+
+    def _charge_reminder_reachable(self):
+        """R72 item 4: the customer can receive a reminder (an email here;
+        step 4 adds WhatsApp, R99a)."""
+        self.ensure_one()
+        return bool(self.partner_id.email)
 
     def _send_due_reminder(self):
         """R72: one email. Step 4 sends it by WhatsApp too (R99a)."""

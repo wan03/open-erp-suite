@@ -130,3 +130,18 @@ class TestTracking(ChargeCommon):
         charge.with_user(self.rosa).action_link_copied()
         self.pay(charge)
         self.assertNotIn(self.juan, charge.message_partner_ids)
+
+    def test_unsaved_records_have_no_charges(self):
+        """Invoices and contacts that are not saved yet have no charges, and
+        opening their form does not search with an unsaved record."""
+        charge = self.create_charge()
+        with self.assertNoLogs("odoo.domains", "WARNING"):
+            self.assertEqual(self.env["account.move"].new().charge_request_count, 0)
+            self.assertEqual(self.env["res.partner"].new().charge_request_count, 0)
+            # A saved contact open in a form keeps its count
+            partner = charge.partner_id
+            self.assertGreaterEqual(partner.charge_request_count, 1)
+            self.assertEqual(
+                self.env["res.partner"].new(origin=partner).charge_request_count,
+                partner.charge_request_count,
+            )

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="contract_charge_attempt_list_view" model="ir.ui.view">
+        <field name="name">contract.charge.attempt list (contract_payment_link)</field>
+        <field name="model">contract.charge.attempt</field>
+        <field
+            name="inherit_id"
+            ref="contract_payment_token.contract_charge_attempt_list_view"
+        />
+        <field name="arch" type="xml">
+            <field name="origin" position="after">
+                <field name="charge_mode" optional="show" />
+            </field>
+            <field name="outcome" position="attributes">
+                <attribute name="decoration-info">outcome == 'link_sent'</attribute>
+                <attribute
+                    name="decoration-danger"
+                >outcome in ('declined', 'unknown', 'unpaid')</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="contract_charge_attempt_form_view" model="ir.ui.view">
+        <field name="name">contract.charge.attempt form (contract_payment_link)</field>
+        <field name="model">contract.charge.attempt</field>
+        <field
+            name="inherit_id"
+            ref="contract_payment_token.contract_charge_attempt_form_view"
+        />
+        <field name="arch" type="xml">
+            <field name="origin" position="after">
+                <field name="charge_mode" />
+            </field>
+            <field name="token_id" position="attributes">
+                <attribute name="invisible">charge_mode == 'link'</attribute>
+            </field>
+            <field name="next_retry_date" position="after">
+                <field
+                    name="payment_link"
+                    widget="url"
+                    invisible="charge_mode != 'link'"
+                />
+                <field name="link_reminder_1_sent" invisible="charge_mode != 'link'" />
+                <field name="link_reminder_2_sent" invisible="charge_mode != 'link'" />
+            </field>
+        </field>
+    </record>
+
+    <record id="contract_charge_attempt_search_view" model="ir.ui.view">
+        <field
+            name="name"
+        >contract.charge.attempt search (contract_payment_link)</field>
+        <field name="model">contract.charge.attempt</field>
+        <field
+            name="inherit_id"
+            ref="contract_payment_token.contract_charge_attempt_search_view"
+        />
+        <field name="arch" type="xml">
+            <filter name="pending" position="after">
+                <filter
+                    name="link_waiting"
+                    string="Payment link sent"
+                    domain="[('outcome', '=', 'link_sent')]"
+                />
+                <filter
+                    name="unpaid"
+                    string="Unpaid"
+                    domain="[('outcome', '=', 'unpaid')]"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>

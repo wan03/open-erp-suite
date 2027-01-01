@@ -21,12 +21,18 @@ class AccountMove(models.Model):
     def _compute_charge_request_count(self):
         charge_model = self.env["payment.charge.request"]
         for move in self:
-            move.charge_request_count = charge_model.search_count(
-                [
-                    "|",
-                    ("invoice_id", "=", move.id),
-                    ("charge_invoice_ids", "in", move.ids),
-                ]
+            # An invoice that is not saved yet has no charges
+            invoice = move._origin
+            move.charge_request_count = (
+                charge_model.search_count(
+                    [
+                        "|",
+                        ("invoice_id", "=", invoice.id),
+                        ("charge_invoice_ids", "in", invoice.ids),
+                    ]
+                )
+                if invoice
+                else 0
             )
 
     @api.depends("move_type", "state", "payment_state", "amount_residual")

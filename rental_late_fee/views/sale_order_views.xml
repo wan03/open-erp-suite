@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R79: confirmed late-fee charges computed with an older due moment -->
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.rental_late_fee</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="rental_return.view_order_form" />
+        <field name="arch" type="xml">
+            <div name="rental_extension_past_banner" position="after">
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    name="rental_late_fee_warning"
+                    invisible="not rental_late_fee_warning"
+                >
+                    <field name="rental_late_fee_warning" />
+                </div>
+            </div>
+        </field>
+    </record>
+</odoo>

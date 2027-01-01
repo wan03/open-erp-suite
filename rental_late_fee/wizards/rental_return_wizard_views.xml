@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="rental_return_wizard_form" model="ir.ui.view">
+        <field name="name">rental.return.wizard.form.rental_late_fee</field>
+        <field name="model">rental.return.wizard</field>
+        <field name="inherit_id" ref="rental_return.rental_return_wizard_form" />
+        <field name="arch" type="xml">
+            <!-- R67: which policy applies -->
+            <field name="late_fee_estimate" position="before">
+                <field
+                    name="late_fee_policy"
+                    column_invisible="not parent.show_late_fee"
+                    optional="show"
+                />
+            </field>
+            <!-- R77: managers only -->
+            <field name="line_ids" position="after">
+                <group
+                    name="rental_late_fee_waive"
+                    groups="rental_return.group_rental_charge_manager"
+                >
+                    <field name="late_fee_waive" />
+                    <field
+                        name="late_fee_waive_reason"
+                        invisible="not late_fee_waive"
+                        required="late_fee_waive"
+                    />
+                </group>
+            </field>
+        </field>
+    </record>
+</odoo>

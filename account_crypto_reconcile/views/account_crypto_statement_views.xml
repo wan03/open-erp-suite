@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="account_crypto_statement_view_list" model="ir.ui.view">
+        <field name="model">account.crypto.statement</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="place_id" />
+                <field name="source" />
+                <field name="date_from" />
+                <field name="date_to" />
+                <field name="line_count" string="Lines" />
+                <field name="open_count" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-success="state == 'done'"
+                    decoration-info="state == 'draft'"
+                />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+    <record id="account_crypto_statement_line_view_list" model="ir.ui.view">
+        <field name="model">account.crypto.statement.line</field>
+        <field name="arch" type="xml">
+            <list create="0" delete="0" default_order="time, id">
+                <field name="statement_state" column_invisible="1" />
+                <field name="time" />
+                <field name="reference" />
+                <field name="kind" />
+                <field name="quantity_display" />
+                <field name="fee_text" optional="hide" />
+                <field name="order_ref" optional="hide" />
+                <field
+                    name="match_state"
+                    widget="badge"
+                    decoration-success="match_state == 'matched'"
+                    decoration-info="match_state in ('suggested', 'explained')"
+                    decoration-warning="match_state == 'quantity_differs'"
+                    decoration-danger="match_state == 'missing_in_books'"
+                />
+                <field name="movement_id" />
+                <field name="movement_quantity_display" optional="show" />
+                <field name="note" optional="show" />
+                <button
+                    name="action_confirm"
+                    type="object"
+                    string="Confirm"
+                    class="btn-primary btn-sm"
+                    invisible="match_state != 'suggested' or statement_state != 'draft'"
+                    groups="account_crypto_ledger.group_crypto_manager"
+                />
+                <button
+                    name="action_reject"
+                    type="object"
+                    string="Reject"
+                    class="btn-secondary btn-sm"
+                    invisible="match_state != 'suggested' or statement_state != 'draft'"
+                    groups="account_crypto_ledger.group_crypto_manager"
+                />
+                <button
+                    name="action_create_movement"
+                    type="object"
+                    string="Create movement"
+                    class="btn-secondary btn-sm"
+                    invisible="match_state != 'missing_in_books' or statement_state != 'draft'"
+                    groups="account_crypto_ledger.group_crypto_manager"
+                />
+                <button
+                    name="action_create_purchase"
+                    type="object"
+                    string="Record purchase"
+                    class="btn-secondary btn-sm"
+                    invisible="match_state != 'missing_in_books' or statement_state != 'draft' or quantity &lt;= 0 or kind not in ('deposit', 'transfer', 'trade', 'other')"
+                    groups="account_crypto_ledger.group_crypto_manager"
+                />
+                <button
+                    name="action_correct"
+                    type="object"
+                    string="Correct"
+                    class="btn-secondary btn-sm"
+                    invisible="match_state != 'quantity_differs' or statement_state != 'draft'"
+                    groups="account_crypto_ledger.group_crypto_manager"
+                />
+                <button
+                    name="action_explain"
+                    type="object"
+                    string="Explain"
+                    class="btn-secondary btn-sm"
+                    invisible="match_state not in ('missing_in_books', 'quantity_differs') or statement_state != 'draft'"
+                    groups="account_crypto_ledger.group_crypto_manager"
+                />
+                <field name="quantity" column_invisible="1" />
+            </list>
+        </field>
+    </record>
+    <record id="account_crypto_statement_line_view_form" model="ir.ui.view">
+        <field name="model">account.crypto.statement.line</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="statement_id" readonly="1" />
+                            <field name="place_id" />
+                            <field name="statement_state" invisible="1" />
+                            <field name="reference" />
+                            <field name="time" />
+                            <field name="kind" />
+                            <field name="asset_display" />
+                            <field name="quantity_display" />
+                            <field name="quantity_atomic" />
+                            <field name="fee_text" />
+                            <field name="order_ref" />
+                        </group>
+                        <group>
+                            <field name="match_state" />
+                            <field name="match_by" />
+                            <field
+                                name="movement_id"
+                                readonly="match_state != 'suggested' or statement_state != 'draft'"
+                                options="{'no_create': True}"
+                            />
+                            <field name="movement_quantity_display" />
+                            <field
+                                name="candidate_movement_ids"
+                                widget="many2many_tags"
+                                invisible="not candidate_movement_ids"
+                            />
+                            <field
+                                name="rejected_movement_ids"
+                                widget="many2many_tags"
+                                invisible="not rejected_movement_ids"
+                            />
+                            <field name="note" />
+                            <field name="company_id" invisible="1" />
+                        </group>
+                    </group>
+                    <group string="Row as received">
+                        <field name="raw" nolabel="1" colspan="2" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_statement_view_form" model="ir.ui.view">
+        <field name="model">account.crypto.statement</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_open_import"
+                        type="object"
+                        string="Import file"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                        groups="account_crypto_ledger.group_crypto_manager"
+                    />
+                    <button
+                        name="action_fetch"
+                        type="object"
+                        string="Get from the source"
+                        invisible="state != 'draft'"
+                        groups="account_crypto_ledger.group_crypto_manager"
+                    />
+                    <button
+                        name="action_match"
+                        type="object"
+                        string="Match again"
+                        invisible="state != 'draft'"
+                        groups="account_crypto_ledger.group_crypto_manager"
+                    />
+                    <button
+                        name="action_done"
+                        type="object"
+                        string="Mark as reconciled"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                        groups="account_crypto_ledger.group_crypto_manager"
+                    />
+                    <button
+                        name="action_draft"
+                        type="object"
+                        string="Back to draft"
+                        invisible="state != 'done'"
+                        groups="account_crypto_ledger.group_crypto_manager"
+                        confirm="Set this statement back to draft? Its movements stop showing as reconciled with the source."
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field
+                                name="place_id"
+                                readonly="state != 'draft' or line_count"
+                                options="{'no_create': True}"
+                            />
+                            <field name="coin_id" />
+                            <field name="source" readonly="state != 'draft'" />
+                            <field name="date_from" readonly="state != 'draft'" />
+                            <field name="date_to" readonly="state != 'draft'" />
+                            <field name="template_id" />
+                            <field name="line_count" invisible="1" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                        </group>
+                        <group string="Balance">
+                            <field
+                                name="reported_balance_text"
+                                readonly="state != 'draft'"
+                                placeholder="0.00000000"
+                            />
+                            <field name="books_balance_display" />
+                            <field
+                                name="balance_difference_display"
+                                invisible="not reported_balance_text"
+                                decoration-danger="balance_differs"
+                            />
+                            <field name="balance_differs" invisible="1" />
+                            <field
+                                name="balance_note"
+                                invisible="not balance_differs"
+                                readonly="state != 'draft'"
+                            />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines" name="lines">
+                            <field
+                                name="coin_line_ids"
+                                context="{'list_view_ref': 'account_crypto_reconcile.account_crypto_statement_line_view_list', 'form_view_ref': 'account_crypto_reconcile.account_crypto_statement_line_view_form'}"
+                            />
+                        </page>
+                        <page string="Missing in the source" name="gaps">
+                            <field name="gap_ids" readonly="state != 'draft'">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="time" readonly="1" />
+                                    <field name="movement_id" readonly="1" />
+                                    <field name="kind" />
+                                    <field name="quantity_display" />
+                                    <field name="external_refs_text" optional="show" />
+                                    <field name="note" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Money" name="money">
+                            <field name="money_ids" readonly="state != 'draft'">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="currency_id" />
+                                    <field name="company_id" column_invisible="1" />
+                                    <field name="journal_id" />
+                                    <field name="lines_total" />
+                                    <field name="reported_text" />
+                                    <field name="books_balance" />
+                                    <field
+                                        name="difference"
+                                        decoration-danger="difference != 0"
+                                    />
+                                    <field name="note" />
+                                </list>
+                            </field>
+                            <field
+                                name="money_line_ids"
+                                context="{'list_view_ref': 'account_crypto_reconcile.account_crypto_statement_line_view_list', 'form_view_ref': 'account_crypto_reconcile.account_crypto_statement_line_view_form'}"
+                            />
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_statement_view_search" model="ir.ui.view">
+        <field name="model">account.crypto.statement</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="place_id" />
+                <filter
+                    name="draft"
+                    string="Draft"
+                    domain="[('state', '=', 'draft')]"
+                />
+                <filter
+                    name="done"
+                    string="Reconciled"
+                    domain="[('state', '=', 'done')]"
+                />
+                <separator />
+                <filter
+                    name="group_place"
+                    string="Place"
+                    context="{'group_by': 'place_id'}"
+                />
+            </search>
+        </field>
+    </record>
+    <record id="account_crypto_statement_action" model="ir.actions.act_window">
+        <field name="name">Source reconciliation</field>
+        <field name="res_model">account.crypto.statement</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="account_crypto_statement_template_view_list" model="ir.ui.view">
+        <field name="model">account.crypto.statement.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="delimiter" />
+                <field name="decimal_mark" />
+                <field name="date_format" />
+                <field name="tz" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+    <record id="account_crypto_statement_template_view_form" model="ir.ui.view">
+        <field name="model">account.crypto.statement.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="File">
+                            <field name="delimiter" />
+                            <field name="decimal_mark" />
+                            <field name="date_format" />
+                            <field name="tz" />
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                            />
+                            <field name="active" invisible="1" />
+                        </group>
+                        <group string="Columns">
+                            <field name="col_reference" />
+                            <field name="col_time" />
+                            <field name="col_asset" />
+                            <field name="col_amount" />
+                            <field name="col_fee" />
+                            <field name="col_kind" />
+                            <field name="col_order_ref" />
+                        </group>
+                    </group>
+                    <field name="kind_map_ids">
+                        <list editable="bottom">
+                            <field name="value" />
+                            <field name="kind" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="account_crypto_statement_template_action" model="ir.actions.act_window">
+        <field name="name">Column templates</field>
+        <field name="res_model">account.crypto.statement.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

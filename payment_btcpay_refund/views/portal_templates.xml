@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <!-- R82: where the customer gives the address of a refund sent by hand. -->
+    <template id="portal_refund_address" name="Crypto refund address">
+        <t t-call="portal.frontend_layout">
+            <div class="wrap o_btcpay_refund_page">
+                <div class="container my-4" style="max-width: 40rem;">
+                    <h1 class="h3">Your refund <t t-out="task.name" /></h1>
+                    <dl class="row">
+                        <dt class="col-5">Coin</dt>
+                        <dd class="col-7" t-out="task.payment_method_id.name" />
+                        <dt class="col-5">Network</dt>
+                        <dd class="col-7" t-out="task.network or ''" />
+                        <dt class="col-5">Amount</dt>
+                        <dd class="col-7" t-out="amount" />
+                        <t t-if="approx">
+                            <dt class="col-5">In crypto</dt>
+                            <dd class="col-7">approx. <t t-out="approx" /></dd>
+                        </t>
+                    </dl>
+                    <div
+                        t-if="thanks"
+                        class="alert alert-success o_btcpay_refund_thanks"
+                        role="status"
+                    >
+                        Thank you. We will let you know when we send your refund.
+                    </div>
+                    <t t-if="task.state == 'waiting_address'">
+                        <div
+                            class="alert alert-warning o_btcpay_refund_warning"
+                            role="alert"
+                            t-out="warning"
+                        />
+                        <div
+                            t-if="error"
+                            class="alert alert-danger o_btcpay_refund_error"
+                            role="alert"
+                            t-out="error"
+                        />
+                        <form method="post" t-att-action="task.access_url">
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                t-att-value="request.csrf_token()"
+                            />
+                            <input
+                                type="hidden"
+                                name="access_token"
+                                t-att-value="access_token"
+                            />
+                            <div class="mb-3">
+                                <label
+                                    class="form-label"
+                                    for="o_btcpay_address"
+                                >Address of your wallet</label>
+                                <input
+                                    id="o_btcpay_address"
+                                    type="text"
+                                    name="address"
+                                    class="form-control"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                    required="required"
+                                    t-att-value="address"
+                                />
+                            </div>
+                            <div class="mb-3">
+                                <label
+                                    class="form-label"
+                                    for="o_btcpay_address_confirm"
+                                >Enter it again</label>
+                                <input
+                                    id="o_btcpay_address_confirm"
+                                    type="text"
+                                    name="address_confirm"
+                                    class="form-control"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                    required="required"
+                                />
+                            </div>
+                            <div class="form-check mb-3">
+                                <input
+                                    id="o_btcpay_confirmed"
+                                    type="checkbox"
+                                    name="confirmed"
+                                    class="form-check-input"
+                                />
+                                <label
+                                    class="form-check-label"
+                                    for="o_btcpay_confirmed"
+                                    t-out="confirm_label"
+                                />
+                            </div>
+                            <button
+                                type="submit"
+                                class="btn btn-primary o_btcpay_refund_submit"
+                            >Send the address</button>
+                        </form>
+                    </t>
+                    <dl t-else="" class="row o_btcpay_refund_status">
+                        <dt class="col-5">Address</dt>
+                        <dd
+                            class="col-7 text-break"
+                            t-out="task.masked_address or ''"
+                        />
+                        <dt class="col-5">Status</dt>
+                        <dd class="col-7" t-out="state_label" />
+                    </dl>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
