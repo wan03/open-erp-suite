@@ -45,13 +45,16 @@ class PayrollPortal(CustomerPortal):
 
     def _payroll_portal_row(self, slip):
         """What a page shows of a payslip: never an amount (R55)."""
-        _ = request.env._
+        if slip.credit_note:
+            kind = request.env._("Refund")
+        else:
+            kind = request.env._("Payslip")
         return {
             "id": slip.id,
             "number": slip.number or slip.name or "",
             "period": self._payroll_portal_period(slip),
             "company": slip.company_id.name or "",
-            "kind": _("Refund") if slip.credit_note else _("Payslip"),
+            "kind": kind,
             "paid": slip.paid,
             "url": f"/my/payslips/{slip.id}",
         }

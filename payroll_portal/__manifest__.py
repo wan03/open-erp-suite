@@ -16,8 +16,11 @@
     ],
     "data": [
         "security/ir.model.access.csv",
+        "security/security.xml",
         "data/mail_template.xml",
+        "data/former_options.xml",
         "views/hr_payslip_views.xml",
+        "views/former_policy_views.xml",
         "views/portal_settings_views.xml",
         "views/portal_templates.xml",
     ],

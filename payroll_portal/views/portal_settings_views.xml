@@ -6,7 +6,11 @@
         <field name="name">payroll.portal.settings.form</field>
         <field name="model">payroll.portal.settings</field>
         <field name="arch" type="xml">
-            <form string="Payslips in the portal" class="o_payroll_portal_settings">
+            <form
+                string="Payslips in the portal"
+                class="o_payroll_portal_settings"
+                create="0"
+            >
                 <header>
                     <button
                         name="action_save"
@@ -28,6 +32,30 @@
                         />
                         <field name="notify" />
                     </group>
+                    <separator string="Former employees" />
+                    <div
+                        class="alert alert-warning"
+                        role="alert"
+                        invisible="not policy_warning"
+                    >
+                        <field name="policy_warning" />
+                    </div>
+                    <group name="former">
+                        <field name="policy_in_force" />
+                        <field name="former_count" />
+                    </group>
+                    <button
+                        name="action_choose_policy"
+                        type="object"
+                        string="Record a choice"
+                        class="btn-secondary"
+                    />
+                    <separator string="History" />
+                    <field
+                        name="policy_ids"
+                        readonly="1"
+                        context="{'list_view_ref': 'payroll_portal.former_policy_view_list', 'form_view_ref': 'payroll_portal.former_policy_view_form'}"
+                    />
                 </sheet>
             </form>
         </field>

@@ -52,3 +52,29 @@ class TestSettingsTour(PortalTourCase):
         )
         self.assertEqual(self.company.payroll_portal_publish, "paid")
         self.assertTrue(self.company.payroll_portal_notify)
+
+
+@tagged("post_install", "-at_install")
+class TestFormerTour(PortalTourCase):
+    def test_36_choice_journey(self):
+        """Test 36 (b) (R65, R68, R70): the payroll manager reads that nothing
+        is decided, with one former employee with a portal login, and
+        chooses 90 days after leaving from 2026-07-01, with the adviser."""
+        self.start_tour(
+            "/odoo/action-payroll.hr_payslip_action",
+            "payroll_portal_former_tour",
+            login=MANAGER,
+        )
+        choice = self.env["payroll.portal.former.policy"].search(
+            [("company_id", "=", self.company.id)]
+        )
+        self.assertEqual(
+            (
+                choice.option_id.code,
+                choice.days,
+                str(choice.date_from),
+                choice.adviser,
+                choice.user_id,
+            ),
+            ("plazo", 90, "2026-07-01", "Abogada laboral (ficticia)", self.manager),
+        )

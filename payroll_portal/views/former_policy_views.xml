@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R70: a new choice; once saved it is never edited. -->
+    <record id="former_policy_view_form" model="ir.ui.view">
+        <field name="name">payroll.portal.former.policy.form</field>
+        <field name="model">payroll.portal.former.policy</field>
+        <field name="arch" type="xml">
+            <form
+                string="Choice for former employees"
+                class="o_payroll_portal_former_policy"
+            >
+                <sheet>
+                    <group>
+                        <field name="company_id" invisible="1" />
+                        <field name="needs_days" invisible="1" />
+                        <field
+                            name="option_id"
+                            widget="radio"
+                            readonly="id"
+                            options="{'no_open': True}"
+                        />
+                        <field name="basis" invisible="not option_id" />
+                        <field
+                            name="days"
+                            invisible="not needs_days"
+                            required="needs_days"
+                            readonly="id"
+                        />
+                        <field name="date_from" readonly="id" />
+                        <field name="adviser" readonly="id" />
+                        <field name="note" readonly="id" />
+                        <field
+                            name="attachment"
+                            filename="attachment_name"
+                            readonly="id"
+                        />
+                        <field name="attachment_name" invisible="1" />
+                        <field name="user_id" invisible="not id" />
+                        <field name="decided_at" invisible="not id" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="former_policy_view_list" model="ir.ui.view">
+        <field name="name">payroll.portal.former.policy.list</field>
+        <field name="model">payroll.portal.former.policy</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="date_from" />
+                <field name="option_id" />
+                <field name="days" />
+                <field name="adviser" />
+                <field name="user_id" />
+                <field name="decided_at" />
+            </list>
+        </field>
+    </record>
+</odoo>

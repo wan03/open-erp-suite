@@ -19,7 +19,9 @@ class PayrollPortalPayslipView(models.Model):
         "hr.payslip", required=True, index=True, ondelete="cascade", readonly=True
     )
     viewed_at = fields.Datetime(
-        string="Seen by the employee on", required=True, default=fields.Datetime.now
+        string="Seen by the employee on",
+        required=True,
+        default=lambda self: fields.Datetime.now(),
     )
 
     _payslip_unique = models.Constraint(

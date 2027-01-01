@@ -65,3 +65,18 @@ class TestSpanish(PayrollPortalData, TransactionCase):
         self.assertEqual(menu.name, "Volantes en el portal")
         template = self.es.ref("payroll_portal.mail_template_payslip_published")
         self.assertEqual(template.subject, "Nuevo volante de pago disponible")
+
+    def test_appendix_a_former_labels(self):
+        """Appendix A, "Settings (portal)": the former-employee policy."""
+        policy = "payroll.portal.former.policy"
+        self.assertEqual(self._label(policy, "option_id"), "Acceso de ex empleados")
+        self.assertEqual(self._label(policy, "days"), "Días después de la salida")
+        self.assertEqual(self._label(policy, "date_from"), "Desde")
+        self.assertEqual(self._label(policy, "adviser"), "Asesor (nombre y cargo)")
+        self.assertEqual(self._label(policy, "note"), "Nota")
+        self.assertEqual(self._label(policy, "attachment"), "Adjunto")
+        settings = "payroll.portal.settings"
+        self.assertEqual(
+            self._label(settings, "policy_in_force"), "Acceso de ex empleados"
+        )
+        self.assertEqual(self._label(settings, "policy_ids"), "Historial")

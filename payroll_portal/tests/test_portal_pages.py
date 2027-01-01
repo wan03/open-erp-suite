@@ -7,6 +7,7 @@ import json
 from datetime import datetime
 
 from odoo.tests import HttpCase, tagged
+from odoo.tools import mute_logger
 
 from .common import ANA, BRUNO, MANAGER, PayrollPortalData, PortalPageMixin
 
@@ -89,6 +90,8 @@ class TestPortalPages(PayrollPortalData, PortalPageMixin, HttpCase):
             self.assertIn("/web/login", response.url)
             self.assertNotIn("SLIP/101", response.text)
 
+    # The refusals are expected; Community logs each as a warning.
+    @mute_logger("odoo.http")
     def test_30_other_addresses(self):
         """R59-R61: the addresses one might guess for a payslip's document
         (Community's report route, a stored attachment, a record's field) do
@@ -167,6 +170,8 @@ class TestPortalPages(PayrollPortalData, PortalPageMixin, HttpCase):
         button = self._links(page, f"/my/payslips/{self.s101.id}/pdf?download=1")
         self.assertEqual(" ".join(button[0].text_content().split()), "Descargar")
 
+    # The refusals are expected; Community logs each as a warning.
+    @mute_logger("odoo.http")
     def test_32_rpc(self):
         """Test 32 (R61): through JSON-RPC, Ana's portal user and Bruno's
         internal user get an access error on payslips and their lines."""
