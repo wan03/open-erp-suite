@@ -81,6 +81,10 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `payroll_rule_time_parameter`                  | Dated figures for OCA payroll's salary rules, valid on the payslip's start date (OCA, ported from 18.0, LGPL-3, survey H2).        |
 | `payroll_worked_days_fix`                      | Fixes OCA payroll's worked days (public holidays, employment dates) and payslip email until OCA releases them (LGPL-3, survey H1). |
 | `l10n_do_payroll`                              | Dominican payroll on OCA payroll: figures, decisions, TSS, ISR, entries, pay stub; monthly or fortnightly (AGPL-3, survey H3).     |
+| `l10n_do_payroll_tss`                          | TSS files AM, AR and RT from confirmed Dominican payslips, checked and kept as filed documents (AGPL-3, H4).                       |
+| `l10n_do_payroll_profit_sharing`               | Yearly Dominican profit sharing: pool, caps, split, payment and INFOTEP bonus file (AGPL-3, survey H10).                           |
+| `l10n_do_payroll_reports`                      | Dominican payroll register, year to date, employer cost, headcount, IR-3 and IR-13 checks (AGPL-3, H12).                           |
+| `l10n_do_payroll_labour_forms`                 | Ministry of Labour staff lists DGT-3, DGT-4 and DGT-5, printable and as spreadsheets (AGPL-3, H14).                                |
 | `language_model_provider`                      | Language models the business chooses: providers, legal choices, consent, masking, a request log without content, limits.           |
 | `crm_lead_suggestion`                          | A next step, a summary and a draft reply on opportunities, from a language model; a person sends.                                  |
 | `language_model_provider_ollama`               | Provider kind for language models on the business's own server, through Ollama's HTTP API.                                         |

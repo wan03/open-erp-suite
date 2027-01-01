@@ -1,0 +1,18 @@
+# Copyright 2027 open-erp-suite contributors
+# License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+{
+    "name": "Dominican payroll: profit sharing",
+    "summary": "Yearly profit sharing of Dominican employers: pool, caps, split, "
+    "payment and INFOTEP withholding",
+    "version": "19.0.1.0.0",
+    "category": "Payroll/Localization",
+    "website": "https://github.com/wan03/open-erp-suite",
+    "author": "open-erp-suite contributors",
+    "license": "AGPL-3",
+    "development_status": "Alpha",
+    "depends": [
+        "l10n_do_payroll_tss",
+    ],
+    "data": [],
+    "installable": True,
+}
