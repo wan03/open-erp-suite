@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- Payroll › Filings: the files and lists of the four filing modules
+         (R13: payroll officers and managers only). -->
+    <menuitem
+        id="menu_filings"
+        name="Filings"
+        parent="payroll.payroll_menu_root"
+        sequence="80"
+        groups="payroll.group_payroll_user"
+    />
+</odoo>

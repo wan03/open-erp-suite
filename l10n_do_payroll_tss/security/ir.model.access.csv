@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tss_payroll_user,tss payroll user,model_l10n_do_payroll_tss_payroll,payroll.group_payroll_user,1,0,0,0
+access_tss_payroll_manager,tss payroll manager,model_l10n_do_payroll_tss_payroll,payroll.group_payroll_manager,1,1,1,1
+access_filing_user,filing user,model_l10n_do_payroll_filing,payroll.group_payroll_user,1,1,1,1
+access_filing_check_user,filing check user,model_l10n_do_payroll_filing_check,payroll.group_payroll_user,1,1,1,1
+access_filing_decision_user,filing decision user,model_l10n_do_payroll_filing_decision,payroll.group_payroll_user,1,1,1,1
+access_filing_output_user,filing output user,model_l10n_do_payroll_filing_output,payroll.group_payroll_user,1,1,1,1
+access_tss_line_user,tss line user,model_l10n_do_payroll_tss_line,payroll.group_payroll_user,1,1,1,1
+access_tss_setting_log_manager,tss setting log manager,model_l10n_do_payroll_tss_setting_log,payroll.group_payroll_manager,1,0,0,0
+access_filing_present_manager,filing present manager,model_l10n_do_payroll_filing_present,payroll.group_payroll_manager,1,1,1,1
+access_filing_discard_manager,filing discard manager,model_l10n_do_payroll_filing_discard,payroll.group_payroll_manager,1,1,1,1

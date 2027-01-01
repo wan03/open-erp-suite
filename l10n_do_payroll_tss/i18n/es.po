@@ -1,0 +1,1737 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_payroll_tss
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 03:54+0000\n"
+"PO-Revision-Date: 2027-01-01 03:54+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"%(document)s already exists for this period; when this file is uploaded, the"
+" TSS will replace it entirely."
+msgstr ""
+"Ya existe %(document)s para este período; al cargar este archivo, la TSS lo "
+"reemplazará por completo."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid "%(employee)s appears more than once in the document (%(detail)s)."
+msgstr "%(employee)s aparece más de una vez en el documento (%(detail)s)."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"%(employee)s has a contract in force in the period but no confirmed payslip:"
+" they will not be in the file, and the TSS may take it as an exit."
+msgstr ""
+"%(employee)s tiene contrato vigente en el período pero ninguna nómina "
+"confirmada: no irá en el archivo, y la TSS puede tomarlo como una salida."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid ""
+"%(employee)s has exempt income with the code %(code)s, which the file does "
+"not accept."
+msgstr ""
+"%(employee)s tiene ingresos exentos con el código %(code)s, que el archivo "
+"no admite."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "%(employee)s has no cédula, NSS or passport."
+msgstr "%(employee)s no tiene cédula, NSS ni pasaporte."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "%(employee)s is registered with a passport and lacks: %(fields)s."
+msgstr "%(employee)s está registrado con pasaporte y le falta: %(fields)s."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"%(employee)s received in this period an education credit (IR-18) of "
+"%(amount)s. The file has no field for it, and DGII's IR-4 will show more "
+"ISR."
+msgstr ""
+"%(employee)s recibió en este período un crédito educativo (IR-18) de "
+"%(amount)s. El archivo no tiene campo para él, y el IR-4 de la DGII mostrará"
+" más ISR."
+
+#. module: l10n_do_payroll_tss
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.hr_employee_view_form
+msgid "0001 Normal"
+msgstr "0001 Normal"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__hr_version__l10n_do_tss_income_type__0001
+msgid "0001 Normal (both lists)"
+msgstr "0001 Normal (ambas listas)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__hr_version__l10n_do_tss_income_type__0002
+msgid "0002 Trabajador ocasional (no fijo) (TSS instructions v6.0)"
+msgstr "0002 Trabajador ocasional (no fijo) (instructivo de la TSS v6.0)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__hr_version__l10n_do_tss_income_type__0003
+msgid ""
+"0003 Asalariado por hora o labora tiempo parcial (TSS instructions v6.0)"
+msgstr ""
+"0003 Asalariado por hora o labora tiempo parcial (instructivo de la TSS "
+"v6.0)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__hr_version__l10n_do_tss_income_type__0004
+msgid "0004 No laboró mes completo por razones varias (TSS instructions v6.0)"
+msgstr ""
+"0004 No laboró mes completo por razones varias (instructivo de la TSS v6.0)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__hr_version__l10n_do_tss_income_type__0005
+msgid "0005 Salario prorrateado semanal/bisemanal (TSS instructions v6.0)"
+msgstr ""
+"0005 Salario prorrateado semanal/bisemanal (instructivo de la TSS v6.0)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__hr_version__l10n_do_tss_income_type__0006
+msgid "0006 Pensionado antes de la Ley 87-01 (both lists)"
+msgstr "0006 Pensionado antes de la Ley 87-01 (ambas listas)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__hr_version__l10n_do_tss_income_type__0007
+msgid "0007 Exento por Ley de pago al SDSS (TSS instructions v6.0)"
+msgstr "0007 Exento por Ley de pago al SDSS (instructivo de la TSS v6.0)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__hr_version__l10n_do_tss_income_type__0008
+msgid "0008 Trabajador con salario sectorizado (TSS instructions v6.0)"
+msgstr "0008 Trabajador con salario sectorizado (instructivo de la TSS v6.0)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__hr_version__l10n_do_tss_income_type__0009
+msgid "0009 Entrada de trabajador (TSS Excel templates)"
+msgstr "0009 Entrada de trabajador (plantillas Excel de la TSS)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__hr_version__l10n_do_tss_income_type__0010
+msgid "0010 Salida de trabajador (TSS Excel templates)"
+msgstr "0010 Salida de trabajador (plantillas Excel de la TSS)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__hr_version__l10n_do_tss_income_type__0011
+msgid "0011 Trabajador con jornada reducida (TSS Excel templates)"
+msgstr "0011 Trabajador con jornada reducida (plantillas Excel de la TSS)"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_tss.decision_dt4
+msgid "A line is for an employee who does not contribute to Social Security."
+msgstr "Una línea es de un empleado que no cotiza a la Seguridad Social."
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_tss.decision_dt2
+msgid ""
+"A line of an AM, AR or NV has an ISR salary above zero equal to its Social "
+"Security salary."
+msgstr ""
+"Una línea de AM, AR o NV tiene un salario ISR mayor que cero igual a su "
+"salario de la Seguridad Social."
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_tss.decision_dt1
+msgid ""
+"A line's income type is neither 0001 nor 0006, the two codes to which both "
+"lists give the same meaning."
+msgstr ""
+"El tipo de ingreso de una línea no es 0001 ni 0006, los dos códigos a los "
+"que ambas listas dan el mismo significado."
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_tss.decision_dt5
+msgid ""
+"A payslip in force in the period belongs to an employee with no version in "
+"force in it."
+msgstr ""
+"Una nómina vigente del período es de un empleado sin contrato vigente en él."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"A presented document cannot be discarded, deleted or returned to draft."
+msgstr ""
+"Un documento presentado no se puede descartar, eliminar ni volver a "
+"borrador."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__kind__am
+msgid "AM: monthly self-declaration"
+msgstr "AM: autodeterminación mensual"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__kind__ar
+msgid "AR: retroactive self-declaration"
+msgstr "AR: autodeterminación retroactiva"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_setup__tss_encoding__ascii
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__res_company__l10n_do_tss_encoding__ascii
+msgid "ASCII, accented letters without their accent"
+msgstr "ASCII, letras acentuadas sin su acento"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__adviser
+msgid "Advised by"
+msgstr "Asesorado por"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__new_label
+msgid "After"
+msgstr "Después"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_filing__rt_payment_confirmed
+msgid "An RT is sent once the TSS payment notice of its period is paid."
+msgstr ""
+"La rectificativa se envía una vez pagada la notificación de pago de la TSS "
+"de su período."
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_tss.decision_dt3
+msgid ""
+"An employee of the document has an IR-13 balance in favour, or used one in "
+"the period."
+msgstr ""
+"Un empleado del documento tiene un saldo a favor del IR-13, o lo usó en el "
+"período."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__answer_id
+msgid "Answer"
+msgstr "Respuesta"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__date_from
+msgid "Applies from"
+msgstr "Aplica desde"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__period_month__4
+msgid "April"
+msgstr "Abril"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_tss.decision_dt5
+msgid ""
+"Are payments to people who no longer work for the company included in the "
+"self-declaration?"
+msgstr ""
+"¿Se incluyen en la autodeterminación los pagos a personas que ya no trabajan"
+" en la empresa?"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__period_month__8
+msgid "August"
+msgstr "Agosto"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__balance_applied
+msgid "Balance in favour applied"
+msgstr "Saldo a favor aplicado"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__balance_available
+msgid "Balance in favour available"
+msgstr "Saldo a favor disponible"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "Balance in favour of the period"
+msgstr "Saldo a favor del período"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__old_label
+msgid "Before"
+msgstr "Antes"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_line__id_type__c
+msgid "C: cédula"
+msgstr "C: cédula"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_setup__tss_line_end__crlf
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__res_company__l10n_do_tss_line_end__crlf
+msgid "CRLF (Windows)"
+msgstr "CRLF (Windows)"
+
+#. module: l10n_do_payroll_tss
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_discard_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_present_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_tss_setting_log
+msgid "Change to the settings of the TSS files"
+msgstr "Cambio en los ajustes de los archivos TSS"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__user_id
+msgid "Changed by"
+msgstr "Cambiado por"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__date
+msgid "Changed on"
+msgstr "Cambiado el"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_setup__tss_log_ids
+msgid "Changes to the TSS file settings"
+msgstr "Cambios en los ajustes de archivos TSS"
+
+#. module: l10n_do_payroll_tss
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "Check"
+msgstr "Comprobar"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_filing_check
+msgid "Check of a filed document"
+msgstr "Comprobación de un documento de presentación"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__check_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "Checks"
+msgstr "Comprobaciones"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_check__code
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__code
+msgid "Code"
+msgstr "Código"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_tss.decision_dt1_plantilla
+msgid "Codes written by TSS's Excel templates AM v5.5 and NV v5.3."
+msgstr ""
+"Códigos que escriben las plantillas Excel de la TSS AM v5.5 y NV v5.3."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_check__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: l10n_do_payroll_tss
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.hr_employee_view_form
+msgid "Company default"
+msgstr "La de la empresa"
+
+#. module: l10n_do_payroll_tss
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "Compute"
+msgstr "Calcular"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"Confirm that the TSS payment notice of this period is paid before generating"
+" the correction."
+msgstr ""
+"Confirme que la notificación de pago de la TSS de este período está pagada "
+"antes de generar la rectificativa."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__contributes
+msgid "Contributes to Social Security"
+msgstr "Cotiza a la Seguridad Social"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__correction_ids
+msgid "Corrections"
+msgstr "Correcciones"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__corrects_id
+msgid "Corrects"
+msgstr "Corrige a"
+
+#. module: l10n_do_payroll_tss
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "Create correction"
+msgstr "Crear corrección"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_check__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_discard__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_present__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_check__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_discard__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_present__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__birthday
+msgid "Date of birth"
+msgstr "Fecha de nacimiento"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__presented_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_present__date
+msgid "Date presented"
+msgstr "Fecha de presentación"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__period_month__12
+msgid "December"
+msgstr "Diciembre"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_filing_decision
+msgid "Decision used by a filed document"
+msgstr "Decisión usada por un documento de presentación"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__decision_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "Decisions used"
+msgstr "Decisiones usadas"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_res_company__l10n_do_tss_payroll_id
+msgid "Default TSS payroll"
+msgstr "Nómina TSS por defecto"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_discard_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "Discard"
+msgstr "Descartar"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__discard_reason
+msgid "Discard Reason"
+msgstr "Motivo del descarte"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_filing_discard
+msgid "Discard a filed document"
+msgstr "Descartar un documento de presentación"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__state__discarded
+msgid "Discarded"
+msgstr "Descartado"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__discarded_by_id
+msgid "Discarded by"
+msgstr "Descartado por"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__discarded_at
+msgid "Discarded on"
+msgstr "Descartado el"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_employee__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_payslip__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_version__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_check__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_discard__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_part__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_present__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_setup__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_res_company__display_name
+msgid "Display Name"
+msgstr "Nombre para mostrar"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__id_number
+msgid "Document number"
+msgstr "Número de documento"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__id_type
+msgid "Document type"
+msgstr "Tipo de documento"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_setup
+msgid "Dominican payroll settings"
+msgstr "Ajustes de nómina dominicana"
+
+#. module: l10n_do_payroll_tss
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "Download"
+msgstr "Descargar"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__state__draft
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_search
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.constraint,message:l10n_do_payroll_tss.constraint_l10n_do_payroll_tss_payroll_key_unique
+msgid "Each TSS payroll of a company has its own key."
+msgstr "Cada nómina TSS de una empresa tiene su propia clave."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__credit_ir18
+msgid "Education credit applied"
+msgstr "Crédito educativo aplicado"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_hr_employee
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_check__employee_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__employee_id
+msgid "Employee"
+msgstr "Empleado"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_hr_version
+msgid "Employee Contract"
+msgstr "Contrato del empleado"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_hr_employee__l10n_do_tss_payroll_id
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_hr_version__l10n_do_tss_payroll_id
+msgid "Empty means the company's default TSS payroll."
+msgstr "Vacío significa la nómina TSS por defecto de la empresa."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_setup__tss_encoding
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_res_company__l10n_do_tss_encoding
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_setting_log__setting__l10n_do_tss_encoding
+msgid "Encoding"
+msgstr "Codificación"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing_check__severity__error
+msgid "Error"
+msgstr "Error"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__error_count
+msgid "Errors"
+msgstr "Errores"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__exempt_summary
+msgid "Exempt income"
+msgstr "Ingresos exentos"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "Exempt income %(code)s"
+msgstr "Ingresos exentos %(code)s"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__exempt_income
+msgid "Exempt income by code"
+msgstr "Ingresos exentos por código"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_line__sex__f
+msgid "F"
+msgstr "F"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__period_month__2
+msgid "February"
+msgstr "Febrero"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__data
+msgid "File"
+msgstr "Archivo"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid "File %(name)s downloaded (SHA-256 %(sha)s)."
+msgstr "Archivo %(name)s descargado (SHA-256 %(sha)s)."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__file_name
+msgid "File Name"
+msgstr "Nombre del archivo"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__name
+msgid "File name"
+msgstr "Nombre del archivo"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_filing_output
+msgid "File of a filed document"
+msgstr "Archivo de un documento de presentación"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_filing
+msgid "Filed document"
+msgstr "Documento de presentación"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__output_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "Files"
+msgstr "Archivos"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_check__filing_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__filing_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_discard__filing_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__filing_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_present__filing_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__filing_id
+msgid "Filing"
+msgstr "Documento de presentación"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.ui.menu,name:l10n_do_payroll_tss.menu_filings
+msgid "Filings"
+msgstr "Presentaciones"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_employee__l10n_do_tss_last_name1
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__last_name1
+msgid "First surname (TSS)"
+msgstr "Primer apellido (TSS)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_filing_present__reference
+msgid "For example the number SUIR or the Ministry's portal showed."
+msgstr "Por ejemplo, el número que mostró SUIR o el portal del Ministerio."
+
+#. module: l10n_do_payroll_tss
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "Generate file"
+msgstr "Generar archivo"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid "Generate the file before downloading it."
+msgstr "Genere el archivo antes de descargarlo."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__state__generated
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_search
+msgid "Generated"
+msgstr "Generado"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__generated_by_id
+msgid "Generated by"
+msgstr "Generado por"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__generated_at
+msgid "Generated on"
+msgstr "Generado el"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid "Give the reason for discarding the document."
+msgstr "Indique el motivo para descartar el documento."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_tss.decision_dt4
+msgid ""
+"How is the salary of a worker who does not contribute to Social Security "
+"reported?"
+msgstr ""
+"¿Cómo se reporta el salario de un trabajador que no cotiza a la Seguridad "
+"Social?"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_res_company__l10n_do_tss_encoding
+msgid ""
+"How the letters of the TSS files are written. TSS's own Excel templates "
+"write Windows-1252."
+msgstr ""
+"Cómo se escriben las letras de los archivos TSS. Las plantillas Excel de la "
+"propia TSS escriben Windows-1252."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_employee__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_payslip__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_version__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_check__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_discard__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_part__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_present__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_setup__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__salary_infotep
+msgid "INFOTEP salary"
+msgstr "Salario cotizable INFOTEP"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_setup__tss_encoding__iso-8859-1
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__res_company__l10n_do_tss_encoding__iso-8859-1
+msgid "ISO-8859-1"
+msgstr "ISO-8859-1"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__salary_isr
+msgid "ISR salary"
+msgstr "Salario ISR"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_payslip__l10n_do_salary_isr
+msgid "ISR salary of the period"
+msgstr "Salario ISR del período"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren su atención."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_has_error
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__income_type
+msgid "Income Type"
+msgstr "Tipo de ingreso"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing_check__severity__info
+msgid "Information"
+msgstr "Información"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__period_month__1
+msgid "January"
+msgstr "Enero"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__period_month__7
+msgid "July"
+msgstr "Julio"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__period_month__6
+msgid "June"
+msgstr "Junio"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__kind
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_search
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_setup__tss_line_end__lf
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__res_company__l10n_do_tss_line_end__lf
+msgid "LF"
+msgstr "LF"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_check__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_discard__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_present__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_check__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_discard__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_present__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_setup__tss_line_end
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_res_company__l10n_do_tss_line_end
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_setting_log__setting__l10n_do_tss_line_end
+msgid "Line end"
+msgstr "Fin de línea"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_tss_line
+msgid "Line of a TSS file"
+msgstr "Línea de un archivo TSS"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__line_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "Lines"
+msgstr "Líneas"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_tss.decision_dt1_plantilla
+msgid "List of TSS's Excel templates (0001, 0006, 0009, 0010 and 0011)"
+msgstr ""
+"Lista de las plantillas Excel de la TSS (0001, 0006, 0009, 0010 y 0011)"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_tss.decision_dt1_instructivo
+msgid "List of the TSS instructions, version 6.0 (0001 to 0008)"
+msgstr "Lista del instructivo de la TSS, versión 6.0 (0001 a 0008)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_line__sex__m
+msgid "M"
+msgstr "M"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__period_month__3
+msgid "March"
+msgstr "Marzo"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_filing_present
+msgid "Mark a filed document as presented"
+msgstr "Marcar un documento de presentación como presentado"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_present_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "Mark as presented"
+msgstr "Marcar como presentado"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__presented_by_id
+msgid "Marked as presented by"
+msgstr "Marcado como presentado por"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__presented_at
+msgid "Marked as presented on"
+msgstr "Marcado como presentado el"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__period_month__5
+msgid "May"
+msgstr "Mayo"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_check__message
+msgid "Message"
+msgstr "Mensaje"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__period_month
+msgid "Month"
+msgstr "Mes"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_line__id_type__n
+msgid "N: NSS"
+msgstr "N: NSS"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__name
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_employee__l10n_do_tss_first_names
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__first_names
+msgid "Names (TSS)"
+msgstr "Nombres (TSS)"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_tss.decision_dt5_excluir
+msgid "No"
+msgstr "No"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__no_version
+msgid "No contract in force"
+msgstr "Sin contrato vigente"
+
+#. module: l10n_do_payroll_tss
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_search
+msgid "Not discarded"
+msgstr "No descartados"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__period_month__11
+msgid "November"
+msgstr "Noviembre"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__period_month__10
+msgid "October"
+msgstr "Octubre"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"Only a generated document that was neither presented nor discarded can be "
+"marked as presented or discarded."
+msgstr ""
+"Solo un documento generado que no se haya presentado ni descartado se puede "
+"marcar como presentado o descartar."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid "Only a generated or presented document can be corrected."
+msgstr "Solo se puede corregir un documento generado o presentado."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_hr_employee__l10n_do_tss_last_name1
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_hr_employee__l10n_do_tss_last_name2
+msgid "Only for a worker registered with the TSS by passport."
+msgstr "Solo para un trabajador registrado en la TSS con pasaporte."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_hr_employee__l10n_do_tss_first_names
+msgid ""
+"Only for a worker registered with the TSS by passport: the names as the TSS "
+"has them."
+msgstr ""
+"Solo para un trabajador registrado en la TSS con pasaporte: los nombres como"
+" los tiene la TSS."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid "Only payroll managers can do this with a filed document."
+msgstr ""
+"Solo los administradores de nómina pueden hacer esto con un documento de "
+"presentación."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__option_code
+msgid "Option"
+msgstr "Opción"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__option_name
+msgid "Option name"
+msgstr "Nombre de la opción"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__other_employers_pay
+msgid "Other employers' pay"
+msgstr "Remuneraciones de otros empleadores"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__other_pay
+msgid "Other remuneration"
+msgstr "Otras remuneraciones"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_tss_line__id_type__p
+msgid "P: passport"
+msgstr "P: pasaporte"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__no_version
+msgid "Paid in the period without a contract in force in it (decision DT5)."
+msgstr "Cobró en el período sin tener contrato vigente en él (decisión DT5)."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_filing_part
+msgid "Part of a filed document"
+msgstr "Parte de un documento de presentación"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__rt_payment_confirmed_by_id
+msgid "Payment confirmed by"
+msgstr "Pago confirmado por"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__rt_payment_confirmed_at
+msgid "Payment confirmed on"
+msgstr "Pago confirmado el"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"Payments to people without a contract in force are not included: %(list)s. "
+"The ISR withheld on them will not reach DGII through this file."
+msgstr ""
+"No se incluyen pagos a personas sin contrato vigente: %(list)s. El ISR "
+"retenido sobre ellos no llegará a la DGII por este archivo."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__payroll_key
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__key
+msgid "Payroll key"
+msgstr "Clave de nómina"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_hr_payslip
+msgid "Payslip"
+msgstr "Nómina"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__payslip_ids
+msgid "Payslips used"
+msgstr "Nóminas usadas"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__period_code
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_search
+msgid "Period"
+msgstr "Período"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__date_to
+msgid "Period end"
+msgstr "Fin del período"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__date_from
+msgid "Period start"
+msgstr "Inicio del período"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__state__presented
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_search
+msgid "Presented"
+msgstr "Presentado"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__agent_rnc
+msgid "RNC of the withholding agent"
+msgstr "RNC del agente de retención"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__kind__rt
+msgid "RT: ISR correction"
+msgstr "RT: rectificativa del ISR"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_discard__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_decision__user_id
+msgid "Recorded by"
+msgstr "Registrado por"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__presented_reference
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_present__reference
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__file_sha256
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__sha256
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_employee__l10n_do_tss_last_name2
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__last_name2
+msgid "Second surname (TSS)"
+msgstr "Segundo apellido (TSS)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing__period_month__9
+msgid "September"
+msgstr "Septiembre"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__sequence
+msgid "Sequence"
+msgstr "Secuencia"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__setting
+msgid "Setting"
+msgstr "Ajuste"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_check__severity
+msgid "Severity"
+msgstr "Gravedad"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__sex
+msgid "Sex"
+msgstr "Sexo"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__size
+msgid "Size (bytes)"
+msgstr "Tamaño (bytes)"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__salary_ss
+msgid "Social Security salary"
+msgstr "Salario_SS"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_tss.decision_dt4_ss_reportado
+msgid "Social Security salary as for any worker"
+msgstr "Salario de la Seguridad Social como para cualquier trabajador"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_tss.decision_dt4_ss_cero
+msgid "Social Security salary at zero"
+msgstr "Salario de la Seguridad Social en cero"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__state
+msgid "State"
+msgstr "Estado"
+
+#. module: l10n_do_payroll_tss
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.setup_view_form
+msgid "TSS file settings"
+msgstr "Ajustes de archivos TSS"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.actions.act_window,name:l10n_do_payroll_tss.action_tss_files
+#: model:ir.ui.menu,name:l10n_do_payroll_tss.menu_tss_files
+msgid "TSS files"
+msgstr "Archivos TSS"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_tss.decision_dt2_monto
+msgid ""
+"TSS frequently asked questions define the ISR salary with no condition, and "
+"TSS's NV template refuses a line whose ISR fields are all zero."
+msgstr ""
+"Las preguntas frecuentes de la TSS definen el salario ISR sin condición, y "
+"la plantilla NV de la TSS rechaza una línea con todos los campos de ISR en "
+"cero."
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_tss.decision_dt4_ss_cero
+msgid ""
+"TSS frequently asked questions, question 22: such a worker is registered and"
+" contributes only to the DGII and INFOTEP."
+msgstr ""
+"Preguntas frecuentes de la TSS, pregunta 22: ese trabajador se registra y "
+"aporta solo a la DGII y al INFOTEP."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_employee__l10n_do_tss_income_type
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_version__l10n_do_tss_income_type
+msgid "TSS income type"
+msgstr "Tipo de ingreso TSS"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_tss.decision_dt1_instructivo
+msgid ""
+"TSS instructions for the self-declaration files, version 6.0, pages 15 and "
+"22."
+msgstr ""
+"Instructivo de los archivos de autodeterminación de la TSS, versión 6.0, "
+"páginas 15 y 22."
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_tss.decision_dt2_ceros
+msgid ""
+"TSS instructions v6.0, pages 13 and 20: it is reported only when it differs "
+"from the Social Security salary."
+msgstr ""
+"Instructivo de la TSS v6.0, páginas 13 y 20: se reporta solo cuando difiere "
+"del salario de la Seguridad Social."
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_tss.decision_dt3_disponible
+msgid ""
+"TSS instructions v6.0, pages 14, 22 and 29: the balance in favour available "
+"to the worker in the period."
+msgstr ""
+"Instructivo de la TSS v6.0, páginas 14, 22 y 29: el saldo a favor disponible"
+" para el trabajador en el período."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model,name:l10n_do_payroll_tss.model_l10n_do_payroll_tss_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_employee__l10n_do_tss_payroll_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_hr_version__l10n_do_tss_payroll_id
+msgid "TSS payroll"
+msgstr "Nómina TSS"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"TSS payroll %(key)s, document %(type)s %(number)s, also on the line of "
+"%(other)s"
+msgstr ""
+"nómina TSS %(key)s, documento %(type)s %(number)s, también en la línea de "
+"%(other)s"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.actions.act_window,name:l10n_do_payroll_tss.action_tss_payrolls
+#: model:ir.ui.menu,name:l10n_do_payroll_tss.menu_tss_payrolls
+msgid "TSS payrolls"
+msgstr "Nóminas TSS"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_tss.decision_dt5_incluir
+msgid ""
+"The DGII builds the IR-3 only from the TSS file, so the ISR withheld on "
+"those payments reaches the DGII only this way (DGII's IR-3 guide)."
+msgstr ""
+"La DGII arma el IR-3 solo con el archivo de la TSS, así que el ISR retenido "
+"sobre esos pagos solo le llega por esta vía (guía del IR-3 de la DGII)."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/hr_payslip.py:0
+msgid ""
+"The ISR salary of the period (%(amount)s) was computed when the TSS files "
+"were installed, from this payslip's lines and the current flags of its pay "
+"items: the lines do not keep the flags they were computed with."
+msgstr ""
+"El salario ISR del período (%(amount)s) se calculó al instalar los archivos "
+"TSS, con las líneas de esta nómina y los indicadores actuales de sus "
+"conceptos: las líneas no guardan los indicadores con que se calcularon."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid ""
+"The NSS %(number)s of %(employee)s is not valid: it must have 9 digits and a"
+" correct check digit."
+msgstr ""
+"El NSS %(number)s de %(employee)s no es válido: debe tener 9 dígitos y un "
+"dígito verificador correcto."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid ""
+"The RNC of the withholding agent of %(employee)s must have 9 or 11 digits."
+msgstr ""
+"El RNC del agente de retención de %(employee)s debe tener 9 u 11 dígitos."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"The RNC or cédula of the company must have 9 or 11 digits; it has "
+"«%(value)s»."
+msgstr ""
+"El RNC o la cédula de la empresa debe tener 9 u 11 dígitos; tiene "
+"«%(value)s»."
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_tss.decision_dt4_ss_reportado
+msgid ""
+"The TSS leaves the worker out of contributions through the registration "
+"(question 22), and the instructions have an income type for workers exempt "
+"by law (0007)."
+msgstr ""
+"La TSS excluye al trabajador de los aportes por su registro (pregunta 22), y"
+" el instructivo tiene un tipo de ingreso para los exentos por ley (0007)."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__rt_payment_confirmed
+msgid "The TSS payment notice of the period is paid"
+msgstr "La notificación de pago de la TSS del período está pagada"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid ""
+"The TSS payroll key «%(key)s» is not valid: it must be a number from 1 to "
+"999."
+msgstr ""
+"La clave de nómina «%(key)s» no es válida: debe ser un número del 1 al 999."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_res_company__l10n_do_tss_payroll_id
+msgid "The TSS payroll of the versions that do not name one."
+msgstr "La nómina TSS de los contratos que no indican una."
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_tss.decision_dt2_monto
+msgid "The amount"
+msgstr "El monto"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid ""
+"The amount «%(field)s» of %(employee)s does not fit in the file: %(amount)s."
+msgstr ""
+"El monto «%(field)s» de %(employee)s no cabe en el archivo: %(amount)s."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "The amount «%(field)s» of %(employee)s is negative: %(amount)s."
+msgstr "El monto «%(field)s» de %(employee)s es negativo: %(amount)s."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid ""
+"The character «%(char)s» of %(field)s of %(employee)s cannot be written with"
+" the encoding %(encoding)s."
+msgstr ""
+"El carácter «%(char)s» de %(field)s de %(employee)s no se puede escribir con"
+" la codificación %(encoding)s."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "The cédula %(number)s of %(employee)s must have 11 digits."
+msgstr "La cédula %(number)s de %(employee)s debe tener 11 dígitos."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid "The date presented cannot be after today."
+msgstr "La fecha de presentación no puede ser posterior a hoy."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid "The document has no line."
+msgstr "El documento no tiene ninguna línea."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid ""
+"The field %(field)s of %(employee)s is not valid for the TSS: %(detail)s."
+msgstr ""
+"El campo %(field)s de %(employee)s no es válido para la TSS: %(detail)s."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid "The file was not made:"
+msgstr "No se generó el archivo:"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid ""
+"The income type %(code)s of %(employee)s is not in the list the company "
+"chose (%(list)s)."
+msgstr ""
+"El tipo de ingreso %(code)s de %(employee)s no está en la lista que eligió "
+"la empresa (%(list)s)."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "The line of %(employee)s has no amount above zero."
+msgstr "La línea de %(employee)s no tiene ningún monto mayor que cero."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"The monthly self-declaration of %(period)s is sent until %(date)s; after "
+"that the retroactive one is used."
+msgstr ""
+"La autodeterminación mensual de %(period)s se envía hasta el %(date)s; "
+"después se usa la retroactiva."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_tss_payroll__key
+msgid ""
+"The number under which the workers are registered in SUIR: 1 to 3 digits, "
+"written 001 to 999 in the files."
+msgstr ""
+"El número con que los trabajadores están registrados en SUIR: de 1 a 3 "
+"dígitos, escrito de 001 a 999 en los archivos."
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_tss.decision_dt3_disponible
+msgid "The one available at the start of the period"
+msgstr "El disponible al inicio del período"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_tss.decision_dt3_aplicado
+msgid "The one the payroll applied in the period"
+msgstr "El que la nómina aplicó en el período"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid ""
+"The passport %(number)s of %(employee)s can only have letters and digits, up"
+" to 25."
+msgstr ""
+"El pasaporte %(number)s de %(employee)s solo puede tener letras y números, "
+"hasta 25."
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_tss.decision_dt3_aplicado
+msgid ""
+"The payroll reduces the month's ISR by the IR-13 balance; TSS frequently "
+"asked questions: the field applies after an IR-13 filing."
+msgstr ""
+"La nómina reduce el ISR del mes con el saldo del IR-13; preguntas frecuentes"
+" de la TSS: el campo aplica después de una declaración IR-13."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_hr_payslip__l10n_do_salary_isr
+msgid ""
+"The payslip's earnings that go to the salary field of the TSS file and are "
+"taxable for ISR."
+msgstr ""
+"Los ingresos de la nómina que van al campo de salario del archivo TSS y "
+"están gravados con ISR."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"The period %(period)s is still within the time for the monthly self-"
+"declaration (until %(date)s)."
+msgstr ""
+"El período %(period)s aún está en plazo para la autodeterminación mensual "
+"(hasta el %(date)s)."
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_tss.decision_dt5_excluir
+msgid ""
+"The self-declaration is for the workers registered in the payroll, and it "
+"can change a worker's registration (TSS frequently asked questions 23 and "
+"24)."
+msgstr ""
+"La autodeterminación es para los trabajadores registrados en la nómina y "
+"puede cambiar el registro de un trabajador (preguntas frecuentes 23 y 24 de "
+"la TSS)."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"The stored file does not match its fingerprint and will not be downloaded. "
+"Tell the payroll administrator."
+msgstr ""
+"El archivo guardado no coincide con su huella y no se descargará. Avise al "
+"administrador de nómina."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_hr_employee__l10n_do_tss_income_type
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_hr_version__l10n_do_tss_income_type
+msgid ""
+"The type of income reported to the TSS. Empty means 0001 Normal, which both "
+"lists of codes share."
+msgstr ""
+"El tipo de ingreso que se reporta a la TSS. Vacío significa 0001 Normal, que"
+" comparten ambas listas de códigos."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"There are payslips of this period that are not confirmed: %(list)s. Confirm "
+"or delete them before preparing the file."
+msgstr ""
+"Hay nóminas de este período sin confirmar: %(list)s. Confírmelas o "
+"elimínelas antes de preparar el archivo."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"This document has already been generated and cannot be changed. To correct "
+"it, use «Create correction»."
+msgstr ""
+"Este documento ya se generó y no se puede modificar. Para corregirlo, use "
+"«Crear corrección»."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid ""
+"This document needs decisions the company has not made yet: %(decisions)s. A"
+" payroll manager must record them, with their adviser, in Payroll › "
+"Configuration › Legal decisions."
+msgstr ""
+"Este documento necesita decisiones que la empresa aún no ha tomado: "
+"%(decisions)s. Un administrador de nómina debe registrarlas, con su asesor, "
+"en Nómina › Configuración › Decisiones legales."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/filing.py:0
+msgid "This is changed only through the document's buttons."
+msgstr "Esto solo se cambia con los botones del documento."
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing_output__mimetype
+msgid "Type"
+msgstr "Tipo"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__new_value
+msgid "Value after"
+msgstr "Valor después"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_setting_log__old_value
+msgid "Value before"
+msgstr "Valor antes"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_tss_line__version_id
+msgid "Version"
+msgstr "Contrato"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_filing_check__severity__warning
+msgid "Warning"
+msgstr "Advertencia"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__warning_count
+msgid "Warnings"
+msgstr "Advertencias"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_l10n_do_payroll_filing__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,help:l10n_do_payroll_tss.field_res_company__l10n_do_tss_line_end
+msgid "What ends each record of the TSS files, the last one included."
+msgstr "Lo que termina cada registro de los archivos TSS, incluido el último."
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_tss.decision_dt2
+msgid ""
+"When the ISR salary equals the Social Security salary, what goes in the "
+"field «Salario ISR»?"
+msgstr ""
+"Cuando el salario ISR es igual al salario de la Seguridad Social, ¿qué se "
+"escribe en el campo «Salario ISR»?"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_tss.decision_dt3
+msgid "Which amount is reported as the balance in favour of the period?"
+msgstr "¿Qué monto se reporta como saldo a favor del período?"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_tss.decision_dt1
+msgid "Which list of income-type codes does the company use in TSS files?"
+msgstr ""
+"¿Qué lista de códigos de tipo de ingreso usa la empresa en los archivos de "
+"la TSS?"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__l10n_do_payroll_setup__tss_encoding__windows-1252
+#: model:ir.model.fields.selection,name:l10n_do_payroll_tss.selection__res_company__l10n_do_tss_encoding__windows-1252
+msgid "Windows-1252"
+msgstr "Windows-1252"
+
+#. module: l10n_do_payroll_tss
+#: model:ir.model.fields,field_description:l10n_do_payroll_tss.field_l10n_do_payroll_filing__period_year
+msgid "Year"
+msgstr "Año"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_tss.decision_dt5_incluir
+msgid "Yes, with the Social Security salary at zero"
+msgstr "Sí, con salario de la Seguridad Social en cero"
+
+#. module: l10n_do_payroll_tss
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_tss.decision_dt2_ceros
+msgid "Zeros"
+msgstr "Ceros"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "characters not accepted: %(chars)s"
+msgstr "caracteres no admitidos: %(chars)s"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "date of birth"
+msgstr "fecha de nacimiento"
+
+#. module: l10n_do_payroll_tss
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "errors stop the file: see the tab «Checks»."
+msgstr "errores impiden el archivo: vea la pestaña «Comprobaciones»."
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "longer than %(length)s characters"
+msgstr "más de %(length)s caracteres"
+
+#. module: l10n_do_payroll_tss
+#. odoo-python
+#: code:addons/l10n_do_payroll_tss/models/tss_line.py:0
+msgid "sex"
+msgstr "sexo"
+
+#. module: l10n_do_payroll_tss
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_tss.filing_view_form
+msgid "warnings: see the tab «Checks»."
+msgstr "advertencias: vea la pestaña «Comprobaciones»."
