@@ -40,17 +40,20 @@ tours.add("payroll_payment_batch_pay_tour", {
         },
         {
             content: "Open the order",
-            trigger: '.modal button[name="action_open_order"]:contains("Abrir la orden")',
+            trigger:
+                '.modal button[name="action_open_order"]:contains("Abrir la orden")',
             run: "click",
         },
         {
             content: "Confirm the order",
-            trigger: 'body:not(:has(.modal)) button[name="draft2open"]:contains("Confirmar")',
+            trigger:
+                'body:not(:has(.modal)) button[name="draft2open"]:contains("Confirmar")',
             run: "click",
         },
         {
             content: "It waits for approval",
-            trigger: '.o_field_widget[name="payroll_approval_state"]:contains("Por aprobar")',
+            trigger:
+                '.o_field_widget[name="payroll_approval_state"]:contains("Por aprobar")',
         },
     ],
 });
@@ -114,12 +117,14 @@ tours.add("payroll_payment_batch_generate_tour", {
     steps: () => [
         {
             content: "Generate the file",
-            trigger: 'button[name="action_payroll_generate"]:contains("Generar el archivo")',
+            trigger:
+                'button[name="action_payroll_generate"]:contains("Generar el archivo")',
             run: "click",
         },
         {
             content: "The order can now be marked uploaded",
-            trigger: 'button[name="generated2uploaded"]:contains("Marcar como cargada")',
+            trigger:
+                'button[name="generated2uploaded"]:contains("Marcar como cargada")',
         },
     ],
 });
@@ -137,7 +142,8 @@ tours.add("payroll_payment_batch_upload_tour", {
         },
         {
             content: "Mark it uploaded",
-            trigger: 'button[name="generated2uploaded"]:contains("Marcar como cargada")',
+            trigger:
+                'button[name="generated2uploaded"]:contains("Marcar como cargada")',
             run: "click",
         },
         {
@@ -156,7 +162,8 @@ tours.add("payroll_payment_batch_cancel_tour", {
         },
         {
             content: "The question is asked in Spanish",
-            trigger: '.modal label:contains("¿Se envió el archivo o la orden al banco?")',
+            trigger:
+                '.modal label:contains("¿Se envió el archivo o la orden al banco?")',
         },
         {
             content: "Answer No lo sé",
@@ -170,7 +177,8 @@ tours.add("payroll_payment_batch_cancel_tour", {
         },
         {
             content: "Cancel the order",
-            trigger: '.modal button[name="action_confirm"]:contains("Cancelar la orden")',
+            trigger:
+                '.modal button[name="action_confirm"]:contains("Cancelar la orden")',
             run: "click",
         },
         {
@@ -206,7 +214,8 @@ tours.add("payroll_payment_batch_regenerate_tour", {
     steps: () => [
         {
             content: "Generate the file again",
-            trigger: 'button[name="action_payroll_generate"]:contains("Generar el archivo")',
+            trigger:
+                'button[name="action_payroll_generate"]:contains("Generar el archivo")',
             run: "click",
         },
         {
@@ -216,7 +225,8 @@ tours.add("payroll_payment_batch_regenerate_tour", {
         },
         {
             content: "Generate",
-            trigger: '.modal button[name="action_confirm"]:contains("Generar el archivo")',
+            trigger:
+                '.modal button[name="action_confirm"]:contains("Generar el archivo")',
             run: "click",
         },
         {
@@ -251,7 +261,8 @@ tours.add("payroll_payment_batch_reject_tour", {
         },
         {
             content: "Mark it rejected",
-            trigger: '.modal button[name="action_confirm"]:contains("Marcar como rechazado")',
+            trigger:
+                '.modal button[name="action_confirm"]:contains("Marcar como rechazado")',
             run: "click",
         },
         {

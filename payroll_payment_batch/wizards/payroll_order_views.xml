@@ -31,7 +31,9 @@
         <field name="arch" type="xml">
             <form>
                 <field name="order_id" invisible="1" />
-                <separator string="Check that the bank did not execute an earlier file" />
+                <separator
+                    string="Check that the bank did not execute an earlier file"
+                />
                 <field name="file_ids">
                     <list>
                         <field name="sequence" />
