@@ -37,6 +37,22 @@ class TestRecordFolderLifecycle(RecordFolderCase):
         self.assertTrue(group.exists())
         self.assertIn(group, self.folder.group_ids)
 
+    def test_group_of_record_follows_record(self):
+        """Issue #323: the group made for a record is named after the record,
+        so it is read by the same users as the record's folder: before the
+        deletion, whoever may open the contact; after it, DMS managers only.
+        The group of a contact of another company stays hidden from Ana."""
+        Group = self.env["dms.access.group"]
+        group = Group._get_item_from_dms_field_ref(self.cliente)
+        group_b = Group._get_item_from_dms_field_ref(self.cliente_b)
+        self.assertEqual(Group.with_user(self.ana).search([("id", "=", group.id)]), group)
+        self.assertFalse(Group.with_user(self.ana).search([("id", "=", group_b.id)]))
+        self.cliente.unlink()
+        self.env.invalidate_all()
+        self.assertFalse(Group.with_user(self.ana).search([("id", "=", group.id)]))
+        self.assertFalse(Group.with_user(self.bruno).search([("id", "=", group.id)]))
+        self.assertEqual(group.with_user(self.dora).read(["name"])[0]["id"], group.id)
+
     def test_archive_keeps_files(self):
         """An archived contact keeps its folder, still shown in the contact
         and to the same users."""

@@ -51,3 +51,5 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `payment_btcpayserver_flow_test`           | Test-only: `payment_btcpayserver` paid in the shop, on a quotation, on a portal invoice and by payment link.                    |
 | `dms_file_search`                          | Search OCA `dms` files by the text inside them, in the three storage types, within each user's access (survey T6).              |
 | `dms_field`                                | A document folder inside contacts (and other records), shown to users who may open the record (OCA, ported, AGPL-3).            |
+| `account_dms_field`                        | A documents tab on invoices with the invoice's `dms_field` folder, shown to users who may open the invoice (AGPL-3).            |
+| `project_dms_field`                        | A documents tab on projects with the project's `dms_field` folder, shown to users who may open the project (AGPL-3).            |

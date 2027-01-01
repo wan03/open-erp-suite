@@ -95,6 +95,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./account_bill_receipt_match
 ./account_bill_receipt_match_payment_batch
 ./account_cutoff_start_end_dates
+./account_dms_field
 ./account_loan
 ./automation_oca_ab_test
 ./automation_oca_goal
@@ -124,6 +125,7 @@ odoo-addon-website_sale_wishlist_keep==19.0.*
 ./mrp_multi_level_schedule
 ./payment_btcpayserver
 ./payment_btcpayserver_flow_test
+./project_dms_field
 ./rental_base
 ./rental_pricelist
 ./resource_booking_crm_lead

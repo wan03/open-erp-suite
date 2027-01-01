@@ -981,3 +981,17 @@ covers = "D6: find document management files by the text inside them"
 source = "suite"
 licence = "AGPL-3"
 covers = "D5: a document folder inside each contact's form"
+
+# Document storage (issue #323, follow-up of #309): the documents tab of dms_field on
+# invoices. AGPL-3 because dms_field is. In no profile.
+[module.account_dms_field]
+source = "suite"
+licence = "AGPL-3"
+covers = "D5: a document folder inside each invoice's form"
+
+# Document storage (issue #323, follow-up of #309): the documents tab of dms_field on
+# projects. AGPL-3 because dms_field is. In no profile.
+[module.project_dms_field]
+source = "suite"
+licence = "AGPL-3"
+covers = "D5: a document folder inside each project's form"
