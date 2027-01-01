@@ -11,7 +11,7 @@
     "license": "AGPL-3",
     "development_status": "Beta",
     "depends": ["account", "dms_field"],
-    "data": [],
+    "data": ["views/account_move_views.xml"],
     "assets": {
         "web.assets_tests": [
             "account_dms_field/static/tests/tours/*",

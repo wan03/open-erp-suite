@@ -32,7 +32,9 @@ class TestInvoiceFolderAccess(InvoiceFolderCase):
         """#323: the invoice's folder is in the invoice, for a user who may
         open the invoice and is in the folder's access group."""
         self.env.invalidate_all()
-        self.assertEqual(self.factura.with_user(self.ana).dms_directory_ids, self.folder)
+        self.assertEqual(
+            self.factura.with_user(self.ana).dms_directory_ids, self.folder
+        )
         rows = self.factura.with_user(self.ana).web_read(
             {"dms_directory_ids": {"fields": {"name": {}}}}
         )

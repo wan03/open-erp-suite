@@ -232,6 +232,11 @@ msgid "Last Updated on"
 msgstr "Última actualización el"
 
 #. module: dms_field
+#: model:ir.model.fields,field_description:dms_field.field_dms_access_group__dms_field_record_readable
+msgid "Linked record readable"
+msgstr "Registro vinculado visible"
+
+#. module: dms_field
 #: model:ir.model,name:dms_field.model_base_partner_merge_automatic_wizard
 msgid "Merge Partner Wizard"
 msgstr "Asistente para fusionar contactos"
@@ -333,6 +338,15 @@ msgstr "Almacenamiento"
 #: code:addons/dms_field/static/src/views/dms_list/dms_list_renderer.xml:0
 msgid "Subdirectories:"
 msgstr "Subdirectorios:"
+
+#. module: dms_field
+#: model:ir.model.fields,help:dms_field.field_dms_access_group__dms_field_record_readable
+msgid ""
+"The current user may open the record this group was made for, or the group "
+"was made for no record."
+msgstr ""
+"El usuario actual puede abrir el registro para el que se creó este grupo, o "
+"el grupo no se creó para ningún registro."
 
 #. module: dms_field
 #. odoo-python

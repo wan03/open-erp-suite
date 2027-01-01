@@ -45,7 +45,9 @@ class TestRecordFolderLifecycle(RecordFolderCase):
         Group = self.env["dms.access.group"]
         group = Group._get_item_from_dms_field_ref(self.cliente)
         group_b = Group._get_item_from_dms_field_ref(self.cliente_b)
-        self.assertEqual(Group.with_user(self.ana).search([("id", "=", group.id)]), group)
+        self.assertEqual(
+            Group.with_user(self.ana).search([("id", "=", group.id)]), group
+        )
         self.assertFalse(Group.with_user(self.ana).search([("id", "=", group_b.id)]))
         self.cliente.unlink()
         self.env.invalidate_all()
@@ -145,3 +147,17 @@ class TestRecordFolderLifecycle(RecordFolderCase):
         self.assertEqual(
             self.visible_file_names(self.bruno), ["anexo.txt", "contrato.pdf"]
         )
+
+    def test_folder_names_of_records(self):
+        """Issue #323: a record whose name another record already has, or
+        whose name holds a "/", still gets its folder, and its creation does
+        not fail. The folder takes the record's number when the name is
+        taken, and a "-" for a "/"."""
+        homonimo = self.Partner.create(
+            {"name": "Cliente Ficticio SRL", "is_company": True}
+        )
+        folder = self.folder_of(homonimo)
+        self.assertEqual(folder.name, f"Cliente Ficticio SRL #{homonimo.id}")
+        self.assertEqual(self.folder.name, "Cliente Ficticio SRL")
+        barra = self.Partner.create({"name": "Pérez / Hijos SRL", "is_company": True})
+        self.assertEqual(self.folder_of(barra).name, "Pérez - Hijos SRL")

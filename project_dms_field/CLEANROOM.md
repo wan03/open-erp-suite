@@ -15,7 +15,9 @@
 - Reused code: none. The module adds `dms_field`'s mixin to the projects model and its
   folder field to the form, as `dms_field` does for contacts, by inheritance. It was
   written from `dms_field` in this repository and Odoo Community 19.0's
-  project/views/project_project_views.xml (the form `project.edit_project` and its notebook) and project/security/project_security.xml (who may open a project). No code was copied.
+  project/views/project_project_views.xml (the form `project.edit_project` and its
+  notebook) and project/security/project_security.xml (who may open a project). No code
+  was copied.
 - Licence: AGPL-3, because it depends on `dms_field`, which is AGPL-3
   (`standards/licences.md`).
 - Encountered forbidden material: none

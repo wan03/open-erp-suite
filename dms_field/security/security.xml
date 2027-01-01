@@ -16,4 +16,14 @@
             name="domain_force"
         >['|',('company_id','=',False),('company_id','in',company_ids)]</field>
     </record>
+    <!-- A group made for a record carries the record's name and counts its
+         folders: only the users who may see those folders see it (#323). -->
+    <record id="rule_dms_access_group_record" model="ir.rule">
+        <field name="name">DMS Access Group of a record the user may open</field>
+        <field name="model_id" ref="model_dms_access_group" />
+        <field name="global" eval="True" />
+        <field
+            name="domain_force"
+        >[('dms_field_record_readable', '=', True)]</field>
+    </record>
 </odoo>

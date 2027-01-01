@@ -13,7 +13,10 @@
 - Implementation session(s): 048d6359-f002-4f10-a0fc-fc32d7b5fe16, 2026-12-31 (issue
   #309: made installable on 19.0, record access on folders and files, folders kept on
   deletion and merge, folders of other models no longer shown, names shown as text in
-  the tree, storage check fixed, tests, Spanish)
+  the tree, storage check fixed, tests, Spanish); a288bc4e-61e9-42b5-8143-5db869e25de4,
+  2027-01-01 (issue #323: the access group made for a record follows the record's
+  access, a hook for the records a template makes folders for, valid and unique folder
+  names, jsTree check recorded)
 - Reused code: the module is OCA code from OCA/dms PR #576, commit
   `cdc18d50bb71bb40a0de5cdd12a180f6d2d7eaa3` (see `VENDORED.md`), authors Creu Blanca,
   Tecnativa, PyTech and the Odoo Community Association, kept in `__manifest__.py` and

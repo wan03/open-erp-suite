@@ -75,9 +75,7 @@ class ProjectFolderCase(BaseCommon):
                 "perm_create": True,
                 "perm_write": True,
                 "perm_unlink": True,
-                "explicit_user_ids": [
-                    Command.set((cls.ana | cls.gema | cls.dora).ids)
-                ],
+                "explicit_user_ids": [Command.set((cls.ana | cls.gema | cls.dora).ids)],
             }
         )
         cls.storage = cls.env["dms.storage"].create(

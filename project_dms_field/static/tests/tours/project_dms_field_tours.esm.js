@@ -54,8 +54,8 @@ registry.category("web_tour.tours").add("project_dms_field_project_tour", {
         },
         showsNothingReserved(".dms_tree .jstree-anchor"),
         {
-            content: "Select the project's folder",
-            trigger: ".dms_tree .jstree-anchor:contains(Obra Ficticia)",
+            content: "Select the project's folder (shown with the storage's name)",
+            trigger: ".dms_tree > ul > li:first-child > .jstree-anchor",
             run: "click",
         },
         {
@@ -116,8 +116,7 @@ registry.category("web_tour.tours").add("project_dms_field_folders_tour", {
     steps: () => [
         {
             content: "The folders list shows the open project's folder",
-            trigger:
-                ".o_list_view .o_data_row td[name='name']:contains(Obra Ficticia)",
+            trigger: ".o_list_view .o_data_row td[name='name']:contains(Obra Ficticia)",
         },
         showsNothingReserved(".o_list_view .o_data_row"),
     ],

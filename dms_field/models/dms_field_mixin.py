@@ -91,9 +91,15 @@ class DMSFieldMixin(models.AbstractModel):
             and self._name in self.models_to_track_dms_field_template()
         ):
             template = self.env["dms.field.template"].with_context(res_model=self._name)
-            for item in result:
+            for item in result._dms_field_template_records():
                 template.with_context(res_id=item.id).create_dms_directory()
         return result
+
+    def _dms_field_template_records(self):
+        """The records of `self` the model's template makes a folder for
+        when they are created: all of them, unless a model says otherwise
+        (issue #323)."""
+        return self
 
     def write(self, vals):
         """When modifying a record that has linked directories and changing the

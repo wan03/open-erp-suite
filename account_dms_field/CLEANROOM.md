@@ -5,8 +5,8 @@
   T5 (section 6, "a document folder inside each partner, invoice or project form") and
   feature D5 (section 2.1). The issue's rules add: the access and lifecycle rules are
   those of `dms_field`; someone who may not open the record never sees its files, its
-  folder's name or how many files it has; a posted invoice's folder still takes
-  files; a cancelled or deleted draft does not lose them.
+  folder's name or how many files it has; a posted invoice's folder still takes files; a
+  cancelled or deleted draft does not lose them.
 - Spec sources: specs/\_sources/office-tools-survey.md @
   79c934af8bc26afc647b1c856a92d4897fd080b0 (not read by the implementation session, as
   `standards/role-impl.md` requires)
@@ -16,7 +16,9 @@
 - Reused code: none. The module adds `dms_field`'s mixin to the invoices model and its
   folder field to the form, as `dms_field` does for contacts, by inheritance. It was
   written from `dms_field` in this repository and Odoo Community 19.0's
-  account/views/account_move_views.xml (the form `account.view_move_form`, its notebook and `move_type`) and account/models/account_move.py (`is_invoice`). No code was copied.
+  account/views/account_move_views.xml (the form `account.view_move_form`, its notebook
+  and `move_type`) and account/models/account_move.py (`is_invoice`). No code was
+  copied.
 - Licence: AGPL-3, because it depends on `dms_field`, which is AGPL-3
   (`standards/licences.md`).
 - Encountered forbidden material: none

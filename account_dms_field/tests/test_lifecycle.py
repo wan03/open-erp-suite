@@ -67,9 +67,7 @@ class TestInvoiceFolderLifecycle(InvoiceFolderCase):
         `dms_field`)."""
         files = self._files_of(self.folder)
         self.assertEqual(len(files), 2)
-        group = self.env["dms.access.group"]._get_item_from_dms_field_ref(
-            self.factura
-        )
+        group = self.env["dms.access.group"]._get_item_from_dms_field_ref(self.factura)
         folder_id = self.folder.id
         self.factura.unlink()
         self.assertFalse(self.factura.exists())
@@ -91,3 +89,27 @@ class TestInvoiceFolderLifecycle(InvoiceFolderCase):
         self.assertNotEqual(folder, self.folder)
         self.assertFalse(self._files_of(folder))
         self.assertEqual(len(self._files_of(self.folder)), 2)
+
+    def test_every_invoice_gets_a_folder(self):
+        """#323: every draft is named "Draft Invoice" until it is posted, and
+        a vendor bill's reference may hold a "/": creating such invoices
+        next to each other does not fail, and each gets its own folder,
+        told apart by the invoice's number in the database."""
+        otra = self.make_invoice(self.company_a)
+        factura_proveedor = self.make_invoice(self.company_a, move_type="in_invoice")
+        factura_proveedor.ref = "F/001"
+        con_barra = self.Move.create(
+            {
+                "move_type": "in_invoice",
+                "partner_id": self.cliente.id,
+                "ref": "B/002",
+                "invoice_date": "2026-12-15",
+            }
+        )
+        folders = self.folder_of(otra) | self.folder_of(con_barra)
+        self.assertEqual(len(folders), 2)
+        self.assertEqual(self.folder_of(otra).name, f"Draft Invoice #{otra.id}")
+        self.assertEqual(self.folder_of(con_barra).name, "Draft Bill (B-002)")
+        self.assertTrue(self.folder_of(factura_proveedor))
+        names = (self.archive.child_directory_ids).mapped("name")
+        self.assertEqual(len(names), len(set(names)))

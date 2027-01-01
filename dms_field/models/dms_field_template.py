@@ -4,6 +4,8 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from odoo.addons.dms.tools.file import check_name, unique_name
+
 
 class DmsFieldTemplate(models.Model):
     _name = "dms.field.template"
@@ -196,6 +198,9 @@ class DmsFieldTemplate(models.Model):
             record.ids,
             engine="inline_template",
         )[record.id]
+        directory_name = self._get_record_directory_name(
+            directory_name, record, directory
+        )
         vals = {
             "storage_id": directory.storage_id.id,
             "res_id": record.id,
@@ -210,6 +215,25 @@ class DmsFieldTemplate(models.Model):
                 {"parent_id": self.parent_directory_id.id, "inherit_group_ids": False}
             )
         return vals
+
+    def _get_record_directory_name(self, name, record, directory):
+        """A valid folder name for `record`, unique among the folders next
+        to it (issue #323). Records share names (two contacts of the same
+        name; every draft invoice is "Draft Invoice") and a name may hold a
+        "/" (a bill's reference), which `dms` refuses in a folder name:
+        either made the creation of the record itself fail. A taken name
+        gets the record's number, a "/" becomes a "-"."""
+        name = (name or "").replace("/", "-").strip()
+        if not name or not check_name(name):
+            name = f"{record._description} #{record.id}"
+        if self.parent_directory_id:
+            siblings = self.parent_directory_id.sudo().child_directory_ids
+        else:
+            siblings = directory.storage_id.sudo().root_directory_ids
+        names = siblings.mapped("name")
+        if name in names:
+            name = f"{name} #{record.id}"
+        return unique_name(name, names)
 
     @api.constrains("model_id")
     def _check_model_id(self):
