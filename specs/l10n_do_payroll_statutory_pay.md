@@ -817,8 +817,9 @@ is named by its Monday. Sheets are approved unless stated.
     (a holiday) 06:00, D16 `doble`: `DO_FERIADO` 6 × 250.00 × 2 = 3,000.00; the 8 night
     hours are one night shift (D15 not needed); the June payslip stops naming D26.
     `con_aumento`: `DO_NOCT` 8 × 250.00 × 0.15 = 300.00; `sin_aumento`: `DO_NOCT` 2 ×
-    250.00 × 0.15 = 75.00. Sunday 2026-03-15 22:00–24:00 on the weekly rest, choice
-    `pago`, D17 `doble`: `DO_DESCANSO` 1,000.00; `con_aumento` adds `DO_NOCT` 75.00,
+    250.00 × 0.15 = 75.00. Sunday 2026-03-15 21:00–24:00 on the weekly rest (3 night
+    hours, one night shift: D15 not needed), choice `pago`, D17 `doble`: `DO_DESCANSO`
+    3 × 250.00 × 2 = 1,500.00; `con_aumento` adds `DO_NOCT` 3 × 250.00 × 0.15 = 112.50,
     `sin_aumento` nothing; with `descanso_compensatorio` D26 is not needed.
 
 ### D. Vacation
