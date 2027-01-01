@@ -221,12 +221,27 @@ class HrEmployee(models.Model):
                 line.unlink()
         return self.env["hr.employee.calendar"].create(vals_list)
 
+    def copy_data(self, default=None):
+        # hr.version's employee_id is copied with the other fields of the version
+        # (hr/models/hr_version.py), so the new employee's version is first created
+        # for this employee, on the same date as its current version, which breaks
+        # the unique index hr_version_check_unique_date_version. Leave it empty:
+        # hr.employee._create links the version to the new employee.
+        default = dict(default or {})
+        default.setdefault("employee_id", False)
+        return super().copy_data(default)
+
     def copy(self, default=None):
         self.ensure_one()
+        default = dict(default or {})
+        planned_calendar = self.calendar_ids[:1].calendar_id
+        if planned_calendar and "resource_calendar_id" not in default:
+            # Start the copy on a planned calendar, not on this employee's generated
+            # one: regenerating the copy's calendar would rewrite this employee's.
+            default["resource_calendar_id"] = planned_calendar.id
         new = super().copy(default)
-        # Define a good main calendar for being able to regenerate it later
-        new.resource_id.calendar_id = fields.first(new.calendar_ids).calendar_id
-        new.filtered("calendar_ids").regenerate_calendar()
+        if new.calendar_ids and not new.resource_calendar_id.auto_generate:
+            new.regenerate_calendar()
         return new
 
     def _test_module_hr_attendance_employee_calendar_planning(self):

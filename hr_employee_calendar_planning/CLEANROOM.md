@@ -10,11 +10,13 @@
 - Implementation session(s): fa345840-0a54-4e95-8a33-174df6cfe03f, 2026-12-31 (issue
   #299: reproduced the failure of Community's `hr_holidays` demo data on several
   creation dates, found its cause in Community's demo data and this module's code, fixed
-  it, added tests and completed Spanish)
+  it, added tests and completed Spanish); a3697c53-8cf4-4031-a113-cca3bd2b43dc,
+  2027-01-01 (issue #339: reproduced the failure to duplicate an employee, fixed it,
+  made the copy test fail when the copy fails)
 - Reused code: the whole module is OCA code, AGPL-3, authors Tecnativa and the Odoo
   Community Association, from the PyPI release 19.0.1.4.3 of OCA/hr (see `VENDORED.md`).
   Its authors are kept in `__manifest__.py` and in the file headers; "open-erp-suite
-  contributors" was added for our changes. The fix was written from Odoo Community's
-  `hr`, `hr_holidays` and `resource` source.
+  contributors" was added for our changes. The fixes were written from Odoo Community's
+  `hr`, `hr_holidays`, `resource` and `web` source.
 - Licence: AGPL-3, as upstream (`standards/licences.md`).
 - Encountered forbidden material: none
