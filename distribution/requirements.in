@@ -29,6 +29,7 @@ odoo-addon-account_tax_balance==19.0.*
 odoo-addon-account_usability==19.0.*
 odoo-addon-barcodes_generator_abstract==19.0.*
 odoo-addon-barcodes_generator_product==19.0.*
+odoo-addon-base_territory==19.0.*
 odoo-addon-commission_oca==19.0.*
 odoo-addon-contract==19.0.*
 odoo-addon-contract_line_successor==19.0.*
@@ -36,6 +37,8 @@ odoo-addon-contract_sale==19.0.*
 odoo-addon-contract_termination==19.0.*
 odoo-addon-currency_rate_update==19.0.*
 odoo-addon-date_range==19.0.*
+odoo-addon-dms==19.0.*
+odoo-addon-fieldservice==19.0.*
 odoo-addon-helpdesk_mgmt==19.0.*
 odoo-addon-mail_gateway==19.0.*
 odoo-addon-mail_gateway_whatsapp==19.0.*

@@ -866,6 +866,27 @@ repo = "OCA/social"
 licence = "AGPL-3"
 dependency_only = true
 
+# Document folders, for dms_field and dms_file_search (specs/office-tools-survey.md T5, T6).
+[module.dms]
+source = "oca"
+repo = "OCA/dms"
+licence = "LGPL-3"
+dependency_only = true
+
+# Field service orders, for fieldservice_worksheet (specs/fieldservice_worksheet.md).
+[module.fieldservice]
+source = "oca"
+repo = "OCA/field-service"
+licence = "AGPL-3"
+dependency_only = true
+
+# Territories, a dependency of fieldservice.
+[module.base_territory]
+source = "oca"
+repo = "OCA/field-service"
+licence = "AGPL-3"
+dependency_only = true
+
 # Tickets for mail_gateway_whatsapp_helpdesk (specs/mail_gateway_whatsapp_helpdesk.md 1.1)
 [module.helpdesk_mgmt]
 source = "oca"
