@@ -33,6 +33,19 @@ class TestEmployeeData(DoPayrollCase):
         self.ana.identification_id = False
         self.assertFalse(self.ana.l10n_do_cedula_is_valid())
 
+    def test_r28_cedula_well_formed(self):
+        """R28, R70 (issue #333): a cédula is well formed when it has 11 digits,
+        whatever its check digit; letters or another length are not."""
+        self.ana.identification_id = "99900000012"
+        self.assertTrue(self.ana.l10n_do_cedula_is_well_formed())
+        self.assertFalse(self.ana.l10n_do_cedula_is_valid(), "check digit")
+        self.ana.identification_id = "999-0000001-1"
+        self.assertTrue(self.ana.l10n_do_cedula_is_well_formed())
+        for cedula in ("9990000001", "999000000111", "999000000AB", False):
+            with self.subTest(cedula=cedula):
+                self.ana.identification_id = cedula
+                self.assertFalse(self.ana.l10n_do_cedula_is_well_formed())
+
     def test_r28_nss_kept_as_digits(self):
         """R28: the NSS is kept as digits; its length is not checked here."""
         self.ana.ssnid = "1990-0002 1"

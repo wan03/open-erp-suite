@@ -20,7 +20,16 @@ first fortnight pays the salary of its own fifteen days; with D10
 earnings, with ``segunda_quincena`` they are nil. The second fortnight computes
 the whole month, with the first fortnight's earnings, and pays or withholds the
 month's amount less what the confirmed first fortnight did, line by line, so
-that the two always add up to the month (R59)."""
+that the two always add up to the month (R59).
+
+Off-cycle payslips (R8 of specs/l10n_do_payroll_statutory_pay.md) belong to
+the month of their pay date, a settlement to the month of its end. Every
+payslip but a first fortnight computes the month so far: the month of section F
+on the earnings of the month's confirmed payslips and its own, less what those
+payslips withheld, line by line. A payslip with no confirmed payslip before it
+in its month computes exactly as before. An off-cycle payslip pays salary only
+for the days of a regular period it pays in advance; the regular payslip of
+that period then adds ``DO_SAL_ADEL``, the opposite amount (R9)."""
 
 import calendar
 from decimal import Decimal
@@ -73,11 +82,14 @@ class DoComputation:
         self.company = payslip.company_id
         self.employee = payslip.employee_id.sudo()
         self.version = contracts[:1].sudo()
-        # R10: one month, one set of figures.
-        self.day = payslip.date_from.replace(day=1)
+        # R10: one month, one set of figures; the month of an off-cycle payslip
+        # is that of its pay date (R8).
+        self.day = payslip._l10n_do_pay_month()
+        kind = payslip.struct_id._l10n_do_kind() if payslip.struct_id else False
+        self.offcycle = kind == "offcycle"
         # Section G: None for a monthly payslip, else 1 or 2 for the fortnight.
         self.half = None
-        if payslip.struct_id and payslip.struct_id._l10n_do_kind() == "fortnightly":
+        if kind == "fortnightly":
             self.half = 1 if payslip.date_from.day == 1 else 2
         self.collector = Collector()
         self.lines = []
@@ -89,6 +101,8 @@ class DoComputation:
         self._paid = None
         self._salary = None
         self._first = None
+        self._done = None
+        self._advanced = None
         self._dep_charge = ZERO
 
     # Figures and decisions -------------------------------------------------------
@@ -132,6 +146,28 @@ class DoComputation:
 
     def has_input(self, code):
         return bool(self.input(code))
+
+    def pays_salary(self):
+        """Whether the payslip has a ``DO_SAL`` line: a regular payslip always;
+        an off-cycle one when it pays salary in advance (R9)."""
+        return not self.offcycle or bool(self._pay()["parts"])
+
+    def salary_advanced(self):
+        """``DO_SAL_ADEL``: minus the salary of this regular period that
+        confirmed off-cycle payslips paid in advance (R9)."""
+        if self._advanced is None:
+            self._advanced = ZERO
+            if not self.offcycle:
+                for payslip in self.slip.sudo()._l10n_do_advance_payslips():
+                    self._advanced -= sum(
+                        (
+                            money(line.total)
+                            for line in payslip.line_ids
+                            if line.code == "DO_SAL"
+                        ),
+                        ZERO,
+                    )
+        return float(self._advanced)
 
     def salary(self):
         """``DO_SAL``: the version's monthly wage for a full month (R43), prorated
@@ -236,15 +272,43 @@ class DoComputation:
 
     def _pay(self):
         if self._paid is None:
-            self._paid = self._prorate(*self._frame())
+            if self.offcycle:
+                self._paid = self._advance_pay()
+            else:
+                self._paid = self._prorate(*self._frame())
         return self._paid
 
-    def _prorate(self, start, end, share):
+    def _advance_pay(self):
+        """R9: the salary an off-cycle payslip pays in advance, for days of one
+        regular period (a month, or a fortnight for a version paid twice a
+        month), prorated with D1 over that period. Nothing when the regular
+        payslip of those days is already confirmed (R56: "unless that salary
+        was already paid")."""
+        nothing = {"parts": [], "maternity": ZERO, "paid_share": ONE, "versions": []}
+        slip = self.slip.sudo()
+        period = slip._l10n_do_advance_period()
+        if not period or slip._l10n_do_advance_paid():
+            return nothing
+        start, end, share = period
+        return self._prorate(
+            start,
+            end,
+            share,
+            paid=(slip.l10n_do_advance_date_from, slip.l10n_do_advance_date_to),
+        )
+
+    def _prorate(self, start, end, share, paid=None):
         """The salary of the period [start, end] (section H): each version's wage
         times ``share`` for the time it is paid, by the method of D1 when the
         period is not paid whole; the half paid during maternity leave (D4); and
-        the part of the scheduled hours paid, for D2 (R67)."""
+        the part of the scheduled hours paid, for D2 (R67). With ``paid``, a
+        pair of dates, only those days of the period are paid (R9)."""
         parts = paid_time.parts(self.employee, start, end)
+        if paid:
+            for part in parts:
+                part.start = max(part.start, paid[0])
+                part.end = min(part.end, paid[1])
+            parts = [part for part in parts if part.start <= part.end]
         leaves = paid_time.leaves(self.employee, start, end)
         codes = set(leaves.holiday_status_id.mapped("l10n_do_work_entry_code"))
         d3 = self.decide("D3") if paid_time.SICK in codes else None
@@ -289,16 +353,29 @@ class DoComputation:
         result["paid_share"] = min(paid_hours / scheduled, ONE) if scheduled else ZERO
         return result
 
-    def _credits(self, credit_type):
+    def _credits(self, credit_type, used=None):
         """The employee's credits of a type with a balance, notified by the end of
-        the period, oldest first (R35, R52)."""
+        the period, oldest first (R35, R52). ``used`` adds back to a credit's
+        balance what the month's confirmed payslips used of it (R8)."""
+        used = used or {}
         return (
             self.employee.l10n_do_credit_ids.filtered(
                 lambda c: c.credit_type == credit_type
                 and c.date_notified <= self.slip.date_to
-                and money(c.balance) > ZERO
+                and money(c.balance) + used.get(c, ZERO) > ZERO
             )
         ).sorted(lambda c: (c.date_notified, c.id))
+
+    def _month_credit_uses(self):
+        """What the month's confirmed payslips used of each credit against the
+        ISR (R8): the month so far applies the credits to the month's ISR."""
+        used = {}
+        if self.half == 1:
+            return used
+        for use in self._month_done().l10n_do_credit_use_ids:
+            if use.use == "isr":
+                used[use.credit_id] = used.get(use.credit_id, ZERO) + money(use.amount)
+        return used
 
     def _weekly_hours(self):
         versions = self._pay()["versions"] or self.version
@@ -315,7 +392,7 @@ class DoComputation:
             if message:
                 self.collector.error(message)
         if not self.half:
-            self.results, self.values = self._month(earnings)
+            self._month_so_far(earnings)
             return
         option = self.decide("D10")
         if self.half == 1 and option == "segunda_quincena":
@@ -333,21 +410,39 @@ class DoComputation:
             }
             self.values = self._scale(values, lambda amount: money(amount / TWO))
         else:
-            # R57, R58, R60: the month, less what the first fortnight did.
-            first = self._first_slips()
-            earnings += [
-                (line.salary_rule_id, money(line.total))
-                for line in first.line_ids
-                if line.salary_rule_id._l10n_do_is_pay_item()
-            ]
-            results, values = self._month(earnings)
-            done = {}
-            for line in first.line_ids:
-                done[line.code] = done.get(line.code, ZERO) + money(line.total)
-            self.results = {
-                code: amount - done.get(code, ZERO) for code, amount in results.items()
-            }
-            self.values = self._less(values, first)
+            # R57, R58, R60: the month, less what the first fortnight did; with
+            # R8, less what every confirmed payslip of the month did.
+            self._month_so_far(earnings)
+
+    def _month_done(self):
+        """The confirmed payslips of the employee and month, other than this
+        one, not refunds and not reversed (R8): the first fortnight of a second
+        fortnight among them (R57)."""
+        if self._done is None:
+            self._done = self.slip.sudo()._l10n_do_month_payslips()
+        return self._done
+
+    def _month_so_far(self, earnings):
+        """R8: section F on the earnings of the month's confirmed payslips and
+        this one's, less what those payslips paid or withheld, line by line.
+        Alone in its month, a payslip computes its own month (section F)."""
+        done = self._month_done()
+        if not done:
+            self.results, self.values = self._month(earnings)
+            return
+        earnings = earnings + [
+            (line.salary_rule_id, money(line.total))
+            for line in done.line_ids
+            if line.salary_rule_id._l10n_do_is_pay_item()
+        ]
+        results, values = self._month(earnings)
+        withheld = {}
+        for line in done.line_ids:
+            withheld[line.code] = withheld.get(line.code, ZERO) + money(line.total)
+        self.results = {
+            code: amount - withheld.get(code, ZERO) for code, amount in results.items()
+        }
+        self.values = self._less(values, done)
 
     @staticmethod
     def _scale(values, operation):
@@ -597,18 +692,24 @@ class DoComputation:
         return money(isr_tax(scale, TWELVE * isr_base) / TWELVE)
 
     def _apply_credits(self, isr):
-        """ISR credits: IR-13 first, then IR-18 when offset (R52, D8)."""
+        """ISR credits: IR-13 first, then IR-18 when offset (R52, D8). In the
+        month so far (R8), the credits go against the month's ISR, with what
+        the month's confirmed payslips used of them added back; this payslip
+        records the rest of each use."""
         remaining = isr
         applied = {"saldo_favor_ir13": ZERO, "gastos_educativos_ir18": ZERO}
         self.education_refund()
+        used = self._month_credit_uses()
         for credit_type in applied:
             if credit_type == "gastos_educativos_ir18" and self._d8 != "compensar":
                 continue
-            for credit in self._credits(credit_type):
-                use = min(money(credit.balance), remaining)
+            for credit in self._credits(credit_type, used):
+                before = used.get(credit, ZERO)
+                use = min(money(credit.balance) + before, remaining)
                 if use <= ZERO:
                     break
-                self.credit_uses.append((credit, use, "isr"))
+                if use != before:
+                    self.credit_uses.append((credit, use - before, "isr"))
                 applied[credit_type] += use
                 remaining -= use
         return applied
@@ -635,7 +736,12 @@ class DoComputation:
             return minimum
         if option == "proporcional":
             part_time = min(self._weekly_hours() / FORTY_FOUR, ONE)
-            return max(base, money(minimum * part_time * self._pay()["paid_share"]))
+            share = self._pay()["paid_share"]
+            if self.offcycle:
+                # The month's paid share, not that of the days paid in advance.
+                start, end, _whole = self._frame()
+                share = self._prorate(start, end, ONE)["paid_share"]
+            return max(base, money(minimum * part_time * share))
         return base
 
     def _other_employers(self, agent, caps):
@@ -647,11 +753,12 @@ class DoComputation:
                 for line in self.slip.input_line_ids
                 if line.code == "DO_OTROS_EMPL" and line.amount
             ]
-            if not typed:
-                # The month's figure typed on the first fortnight (R57).
+            if not typed and self.half != 1:
+                # The month's figure typed on the first fortnight (R57) or on
+                # another payslip of the month (R8).
                 typed = [
                     line
-                    for line in self._first_slips().input_line_ids
+                    for line in self._month_done().input_line_ids
                     if line.code == "DO_OTROS_EMPL" and line.amount
                 ]
             reported = (
@@ -678,7 +785,7 @@ class DoComputation:
         return {"reported": reported, "added": added}
 
     def _check_identity(self):
-        """R70: the employee's identity documents (D-C1 to D-C4)."""
+        """R70: the employee's identity documents (D-C1 to D-C4, D-C10)."""
         employee = self.employee
         cedula, nss = employee.identification_id, employee.ssnid
         passport = employee.passport_id
@@ -690,7 +797,8 @@ class DoComputation:
                     employee=employee.name,
                 ),
             )
-        elif cedula and not employee.l10n_do_cedula_is_valid():
+            return
+        if cedula and not employee.l10n_do_cedula_is_well_formed():
             self.collector.check_error(
                 "D-C2",
                 self.env._(
@@ -699,7 +807,20 @@ class DoComputation:
                     employee=employee.name,
                 ),
             )
-        elif cedula and not nss:
+            return
+        if cedula and not employee.l10n_do_cedula_is_valid():
+            # Issue #333: TSS does not check the digit and real cédulas fail it.
+            self.collector.warning(
+                "D-C10",
+                self.env._(
+                    "The check digit of the cédula %(cedula)s of %(employee)s is "
+                    "not the expected one. Compare the number with the identity "
+                    "document.",
+                    cedula=cedula,
+                    employee=employee.name,
+                ),
+            )
+        if cedula and not nss:
             self.collector.warning(
                 "D-C3",
                 self.env._(

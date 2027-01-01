@@ -32,6 +32,12 @@
         <field name="global" eval="True" />
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_salary_history_company" model="ir.rule">
+        <field name="name">Ordinary salary history: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_salary_history" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
     <!-- R92, R93: payroll officers open pay runs (OCA payroll opens them to
          managers only); a run belongs to its company. -->
     <record id="rule_payslip_run_company" model="ir.rule">

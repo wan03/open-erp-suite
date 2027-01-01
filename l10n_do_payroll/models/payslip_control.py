@@ -141,6 +141,10 @@ class HrPayslip(models.Model):
                 )
             )
         kind = self.struct_id._l10n_do_kind()
+        if kind == "offcycle":
+            # R8, R29 of the statutory pay spec: a month can have several
+            # off-cycle payslips; their own modules check repeats.
+            return checks
         others = (
             self.sudo()
             .search(
