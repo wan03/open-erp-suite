@@ -16,6 +16,7 @@ from odoo.addons.l10n_do_payroll.models.figure import format_day
 
 from . import hours as engine
 from .hours_sheet import SYSTEM
+from .salary_rule import ACCOUNTS, MODULE
 
 STASH = "l10n_do_payroll_overtime_pay"
 # R43, R44: the factor of the hourly value each item pays. Holiday and
@@ -251,6 +252,22 @@ class HrPayslip(models.Model):
         string="Worked intervals paid",
         readonly=True,
     )
+
+    def _get_salary_rules(self):
+        """H3 R101: every Dominican payslip, whatever copy of the structures it
+        uses, runs the hours items and accepts their inputs."""
+        rules = super()._get_salary_rules()
+        if len(self) == 1 and rules and self._l10n_do_applies():
+            rules = (rules | self._l10n_do_hours_rules()).sorted("sequence")
+        return rules
+
+    def _l10n_do_hours_rules(self):
+        rules = self.env["hr.salary.rule"]
+        for xmlid in ACCOUNTS:
+            rules |= (
+                self.env.ref(f"{MODULE}.{xmlid}", raise_if_not_found=False) or rules
+            )
+        return rules
 
     def _get_baselocaldict(self, contracts):
         localdict = super()._get_baselocaldict(contracts)

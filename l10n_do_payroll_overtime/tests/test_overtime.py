@@ -264,6 +264,25 @@ class TestOvertime(DoOvertimeCase):
         lines = july.line_ids.filtered(lambda line: line.code == "DO_HEX35")
         self.assertEqual(sorted(round(x.total, 2) for x in lines), [675.00, 1485.00])
 
+    def test_r47_week_across_two_fortnights(self):
+        """R47: on fortnightly pay (D10 ``proporcional``), the week of
+        2026-04-13 with C8's hours gives the first fortnight its Monday to
+        Wednesday (6 hours = 2,025.00) and the second its Thursday and Friday
+        (4 hours = 1,350.00)."""
+        self.eva.version_id.write(
+            {
+                "schedule_pay": "bi-monthly",
+                "struct_id": self.company.l10n_do_payroll_structure("fortnightly").id,
+            }
+        )
+        self.use("D10", "proporcional")
+        self.sheet(self.eva, D(2026, 4, 13), C8)
+        first = self.payslip_for(self.eva, D(2026, 4, 1), D(2026, 4, 15))
+        self.assertAmounts(first, {"DO_HEX35": 2025.00})
+        first.action_payslip_done()
+        second = self.payslip_for(self.eva, D(2026, 4, 16), D(2026, 4, 30))
+        self.assertAmounts(second, {"DO_HEX35": 1350.00})
+
     def test_c09_payslip_with_overtime(self):
         """C9 (R47, R11; survey Example D): Eva's March payslip with C1's week:
         DO_HEX35 2,025.00 outside the TSS base; SFS 1,448.86; AFP 1,367.84;
@@ -365,9 +384,24 @@ class TestOvertime(DoOvertimeCase):
             "DO_FERIADO": "Trabajo en día feriado",
             "DO_DESCANSO": "Trabajo en el descanso semanal",
         }
-        for kind in ("monthly", "fortnightly"):
-            structure = self.company.l10n_do_payroll_structure(kind)
-            rules = structure.with_context(lang="es_DO").rule_ids
+        monthly = self.payslip(self.eva, 2026, 3, compute=False)
+        self.eva.version_id.write(
+            {
+                "schedule_pay": "bi-monthly",
+                "struct_id": self.company.l10n_do_payroll_structure("fortnightly").id,
+            }
+        )
+        fortnightly = self.payslip_for(
+            self.eva, D(2026, 4, 1), D(2026, 4, 15), compute=False
+        )
+        self.assertEqual(fortnightly.struct_id.l10n_do_kind, "fortnightly")
+        for kind, slip in (("monthly", monthly), ("fortnightly", fortnightly)):
+            rules = slip.with_context(lang="es_DO")._get_salary_rules()
+            self.assertNotIn(
+                "DO_HEX35",
+                slip.struct_id.rule_ids.mapped("code"),
+                "the structure's own rules are left as l10n_do_payroll ships them",
+            )
             for code, flags in expected.items():
                 with self.subTest(kind=kind, code=code):
                     rule = rules.filtered(lambda r, code=code: r.code == code)

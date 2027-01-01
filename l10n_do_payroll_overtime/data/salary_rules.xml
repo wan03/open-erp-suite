@@ -3,7 +3,9 @@
      License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
 <!-- R12, Appendix B of specs/l10n_do_payroll_statutory_pay.md: the pay items of
      the hours sheets, with their flags (H3 R37). Each is also a payslip input,
-     in hours, that replaces the sheets for that payslip (R47). Inputs have no
+     in hours, that replaces the sheets for that payslip (R47). Every Dominican
+     payslip runs them (models/hr_payslip.py), so the structures' own rules are left
+     as l10n_do_payroll ships them. Inputs have no
      translation in OCA payroll: their names are written in Spanish. -->
 <odoo>
     <record id="rule_do_hex35" model="hr.salary.rule">
@@ -152,5 +154,4 @@
         <field name="code">DO_DESCANSO</field>
         <field name="input_id" ref="rule_do_descanso" />
     </record>
-    <function model="hr.payroll.structure" name="_l10n_do_overtime_link_rules" />
 </odoo>
