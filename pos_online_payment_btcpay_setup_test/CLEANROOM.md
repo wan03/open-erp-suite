@@ -1,8 +1,8 @@
 # Clean-room record: pos_online_payment_btcpay_setup_test
 
 - Spec: specs/payment_btcpay_coins.md @ ccf0b3443d4509e00d3d3d630de1960fa9bd96e4. The
-  addon is a test-only module as section 15 and question Q8 describe; it holds the
-  tests of R117 (the point of sale pay page shows the notice of R72), which need
+  addon is a test-only module as section 15 and question Q8 describe; it holds the tests
+  of R117 (the point of sale pay page shows the notice of R72), which need
   `payment_btcpay_setup`, a module `pos_online_payment_btcpay` does not depend on, as
   the maintainer asked on issue #290.
 - Spec sources: specs/\_sources/payment_btcpay_coins.md @

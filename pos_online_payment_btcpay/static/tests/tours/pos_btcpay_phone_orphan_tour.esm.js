@@ -9,7 +9,8 @@ registry.category("web_tour.tours").add("pos_online_payment_btcpay_phone_orphan"
     steps: () => [
         {
             content: "The payment arrived: speak to the staff",
-            trigger: ".o_btcpay_pos_orphan:contains('Pago recibido: hable con el personal')",
+            trigger:
+                ".o_btcpay_pos_orphan:contains('Pago recibido: hable con el personal')",
         },
         {
             content: "The staff will apply the payment or return the money",

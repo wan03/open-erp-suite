@@ -9,7 +9,8 @@ registry.category("web_tour.tours").add("payment_btcpay_refund_close_by_hand", {
     steps: () => [
         {
             content: "The review is being refunded through BTCPay",
-            trigger: "button[name='action_btcpay_close_refund']:contains('Cerrar a mano')",
+            trigger:
+                "button[name='action_btcpay_close_refund']:contains('Cerrar a mano')",
         },
         {
             content: "Write a note",
