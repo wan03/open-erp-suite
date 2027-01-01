@@ -89,9 +89,7 @@
         <field name="decision_id" ref="decision_d24" />
         <field name="code">monto_manual</field>
         <field name="sequence">2</field>
-        <field
-            name="name"
-        >The company types the amount, with its adviser's note</field>
+        <field name="name">The company types the amount, with its adviser's note</field>
         <field
             name="basis"
         >No regulation says how to compute a service that spans both periods.</field>

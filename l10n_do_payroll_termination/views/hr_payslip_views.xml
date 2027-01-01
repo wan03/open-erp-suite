@@ -33,10 +33,7 @@
                             <field name="l10n_do_term_window_to" />
                             <field name="l10n_do_term_ordinary" />
                             <field name="l10n_do_term_months" />
-                            <field
-                                name="l10n_do_term_adw"
-                                class="o_l10n_do_term_adw"
-                            />
+                            <field name="l10n_do_term_adw" class="o_l10n_do_term_adw" />
                             <field name="l10n_do_term_daily_rate" />
                         </group>
                     </group>

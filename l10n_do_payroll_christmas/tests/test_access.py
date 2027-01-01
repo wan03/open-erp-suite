@@ -49,9 +49,7 @@ class TestAccess(DoChristmasCase):
         the payroll manager answers it."""
         with self.assertRaises(AccessError), mute_logger("odoo.models"):
             self.answer("D11", "minimo_empresa", D(2026, 1, 1), user=self.officer)
-        answer = self.answer(
-            "D11", "minimo_empresa", D(2026, 1, 1), user=self.manager
-        )
+        answer = self.answer("D11", "minimo_empresa", D(2026, 1, 1), user=self.manager)
         self.assertEqual(answer.option_id.code, "minimo_empresa")
 
     def test_r90_uncapped_default_only_for_managers(self):

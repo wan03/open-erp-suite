@@ -22,6 +22,8 @@ MODULES = [
     "l10n_do_payroll_vacation",
     "l10n_do_payroll_termination",
 ]
+
+
 class DoSettlementCase(DoVacationCase):
     @classmethod
     def setUpClass(cls):
@@ -43,9 +45,11 @@ class DoSettlementCase(DoVacationCase):
         start = end - relativedelta(years=1) + relativedelta(days=1)
         served = employee.l10n_do_service(end)
         start = max(start, served.start)
-        period_start = self.env["hr.payslip"].new(
-            {"employee_id": employee.id}
-        )._l10n_do_regular_period(end)[0]
+        period_start = (
+            self.env["hr.payslip"]
+            .new({"employee_id": employee.id})
+            ._l10n_do_regular_period(end)[0]
+        )
         last = period_start - relativedelta(days=1)
         if last < start:
             return self.env["l10n_do.payroll.salary.history"]

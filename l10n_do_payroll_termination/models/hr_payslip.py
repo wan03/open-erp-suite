@@ -37,8 +37,7 @@ class HrPayslip(models.Model):
         string="Late days",
         readonly=True,
         copy=False,
-        help="The days after the deadline of CT art. 86 that this complement "
-        "pays.",
+        help="The days after the deadline of CT art. 86 that this complement pays.",
     )
     # R81: what the settlement document shows.
     l10n_do_term_service_years = fields.Integer(
@@ -237,17 +236,14 @@ class HrPayslip(models.Model):
             ).amount
             if own and own + sum(paid.values()) > owed:
                 others = (
-                    employee._l10n_do_christmas_payslips(year, exclude=self)
-                    | together
+                    employee._l10n_do_christmas_payslips(year, exclude=self) | together
                 )
                 raise UserError(
                     payslip._l10n_do_christmas_duplicate_message(
                         year, others or payslip
                     )
                 )
-        return super(
-            HrPayslip, self - settlements
-        )._l10n_do_check_christmas_once()
+        return super(HrPayslip, self - settlements)._l10n_do_check_christmas_once()
 
     def _l10n_do_payslip_checks(self):
         checks = super()._l10n_do_payslip_checks()

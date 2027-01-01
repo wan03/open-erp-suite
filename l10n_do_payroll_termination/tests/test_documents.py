@@ -72,9 +72,7 @@ class TestDocuments(DoSettlementCase):
         def debit(code):
             return round(
                 sum(
-                    lines.filtered(lambda x: x.account_id.code == code).mapped(
-                        "debit"
-                    )
+                    lines.filtered(lambda x: x.account_id.code == code).mapped("debit")
                 ),
                 2,
             )

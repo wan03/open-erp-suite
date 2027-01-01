@@ -58,9 +58,7 @@ class TestPaidOnce(DoSettlementCase):
         leave = self.vacation(self.tomas, D(2026, 7, 20), D(2026, 8, 5))
         self.pay(leave, pay_date=D(2026, 7, 17)).action_payslip_done()
         self.history_for(self.tomas, D(2026, 7, 31))
-        settlement = self.terminate(
-            self.tomas, D(2026, 7, 31), "mutuo_consentimiento"
-        )
+        settlement = self.terminate(self.tomas, D(2026, 7, 31), "mutuo_consentimiento")
         expected = {"DO_SAL": 34800.00, "DO_SAL_ADEL": -34800.00}
         self.assertAmounts(settlement, expected)
         record = settlement.l10n_do_termination_id

@@ -49,9 +49,7 @@ class ReportLiquidacion(models.AbstractModel):
 
     def _settlement(self, termination, slip):
         details = slip.l10n_do_term_details or {}
-        reasons = dict(
-            termination._fields["reason"]._description_selection(self.env)
-        )
+        reasons = dict(termination._fields["reason"]._description_selection(self.env))
         earnings = []
         deductions = []
         for line in slip.line_ids.sorted(lambda x: (x.sequence, x.id)):

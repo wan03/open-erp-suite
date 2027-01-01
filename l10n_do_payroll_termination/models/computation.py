@@ -510,9 +510,7 @@ class SettlementComputation(DoComputation):
         served = self.employee.l10n_do_service(termination.date_end)
         if not served:
             return ZERO
-        days = max(
-            notice_days(served, self.decide) - termination.notice_days_given, 0
-        )
+        days = max(notice_days(served, self.decide) - termination.notice_days_given, 0)
         if not days:
             return ZERO
         owed = self._by_days("DO_PREAV_TRAB", days)

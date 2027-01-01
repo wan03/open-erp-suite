@@ -229,8 +229,7 @@ class L10nDoPayrollTermination(models.Model):
         string="Net pay paid on",
         readonly=True,
         copy=False,
-        help="The date of the payment reconciled with the net pay of the "
-        "settlement.",
+        help="The date of the payment reconciled with the net pay of the settlement.",
     )
     late_days_further = fields.Integer(
         string="Further late days",
@@ -812,9 +811,7 @@ class L10nDoPayrollTermination(models.Model):
         )._l10n_do_regular_period(end)
         version = employee.l10n_do_version_on(end)
         values = {
-            "name": self.env._(
-                "Settlement of %(employee)s", employee=employee.name
-            ),
+            "name": self.env._("Settlement of %(employee)s", employee=employee.name),
             "employee_id": employee.id,
             "company_id": company.id,
             "contract_id": version.id if version else False,
@@ -935,8 +932,10 @@ class L10nDoPayrollTermination(models.Model):
         """A reversed or cancelled settlement archives the exit and gives the
         version back the end it had."""
         self.ensure_one()
-        changes = self.env["l10n_do.payroll.tss.change"].sudo().search(
-            [("termination_id", "=", self.id), ("code", "=", EXIT)]
+        changes = (
+            self.env["l10n_do.payroll.tss.change"]
+            .sudo()
+            .search([("termination_id", "=", self.id), ("code", "=", EXIT)])
         )
         for change in changes:
             version = change.version_id
@@ -956,9 +955,7 @@ class L10nDoPayrollTermination(models.Model):
         self.ensure_one()
         days = self.late_days_further
         if not days:
-            raise UserError(
-                self.env._("The settlement has no late days left to pay.")
-            )
+            raise UserError(self.env._("The settlement has no late days left to pay."))
         settlement = self.settlement_id.sudo()
         version = self.employee_id.sudo().l10n_do_version_on(self.date_end)
         values = {

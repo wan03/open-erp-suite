@@ -17,7 +17,9 @@
   spec that the issue asked for, in its sections C, F, the acceptance tests C14 to C19
   and F4, Appendices A and C, and R42 of `specs/l10n_do_payroll.md`, from the issue, the
   spec itself and Odoo Community's source only, without reading any source of
-  `specs/_sources/`; D26's options use only articles the spec already cited); e9b9e8ac-9105-4627-af27-63ccd58bf13e, 2027-01-01 (issue #351: for this module, step F1 (R90-R92; tests A8, F2), from the spec @ 9a133ca420b008e6ea27765644c82e30d4b1f2d4)
+  `specs/_sources/`; D26's options use only articles the spec already cited);
+  e9b9e8ac-9105-4627-af27-63ccd58bf13e, 2027-01-01 (issue #351: for this module, step F1
+  (R90-R92; tests A8, F2), from the spec @ 9a133ca420b008e6ea27765644c82e30d4b1f2d4)
 - Reused code: none copied. The module extends this repository's `l10n_do_payroll`
   (AGPL-3: its payslip computation, figure and decision lookups, checks and test
   fixtures; the loader of R39's figures follows its `_l10n_do_load_figures`), OCA

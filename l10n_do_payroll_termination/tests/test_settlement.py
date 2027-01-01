@@ -39,9 +39,7 @@ class TestSettlement(DoSettlementCase):
         record = settlement.l10n_do_termination_id
         self.assertEqual(record.settlement_id, settlement)
         self.assertEqual(settlement.state, "verify")
-        self.assertEqual(
-            (settlement.date_from, settlement.date_to), (D(2026, 9, 1), T)
-        )
+        self.assertEqual((settlement.date_from, settlement.date_to), (D(2026, 9, 1), T))
         self.assertEqual(settlement.struct_id.name, "Liquidación RD")
         self.assertAmounts(settlement, E1)
         self.assertEqual(settlement.l10n_do_term_adw, "2,517.834662")
@@ -150,9 +148,7 @@ class TestSettlement(DoSettlementCase):
         self.history_for(self.ana, T, skip={(2026, 3)})
         record = self.record(self.ana, T, "desahucio_empleador")
         with self.assertRaises(UserError) as error:
-            record.with_user(self.officer).with_context(
-                lang="es_DO"
-            ).action_confirm()
+            record.with_user(self.officer).with_context(lang="es_DO").action_confirm()
         self.assertIn("03/2026", str(error.exception))
         self.assertIn("Falta el salario ordinario", str(error.exception))
         self.assertEqual(record.state, "borrador")
@@ -380,9 +376,7 @@ class TestSettlement(DoSettlementCase):
         """E9 (R77, D23): art. 82 ordinal 2, with Lucía as payee."""
         self.history_for(self.ramon, D(2026, 5, 31))
         lucia = self.env["res.partner"].create({"name": "Lucía Vidal Ejemplo"})
-        record = self.record(
-            self.ramon, D(2026, 5, 31), "art82", art82_ordinal="2"
-        )
+        record = self.record(self.ramon, D(2026, 5, 31), "art82", art82_ordinal="2")
         with self.assertRaises(UserError):
             record.with_user(self.officer).action_confirm()
         record.payee_ids.create(
@@ -436,12 +430,9 @@ class TestSettlement(DoSettlementCase):
         self.history_for(self.irene, D(2026, 8, 14))
         record = self.record(self.irene, D(2026, 8, 14), "desahucio_trabajador")
         with self.assertRaises(UserError) as error:
-            record.with_user(self.officer).with_context(
-                lang="es_DO"
-            ).action_confirm()
+            record.with_user(self.officer).with_context(lang="es_DO").action_confirm()
         self.assertIn(
-            "Cuando el trabajador no dio el preaviso, ¿se descuenta de la "
-            "liquidación?",
+            "Cuando el trabajador no dio el preaviso, ¿se descuenta de la liquidación?",
             str(error.exception),
         )
         self.use("D25", "no_descontar")
@@ -457,9 +448,7 @@ class TestSettlement(DoSettlementCase):
         }
         self.recompute(settlement)
         self.assertEqual(settlement.l10n_do_term_adw, "1,680.860553")
-        self.assertAmounts(
-            settlement, dict(base, DO_PREAV_TRAB=None, DO_NETO=55145.29)
-        )
+        self.assertAmounts(settlement, dict(base, DO_PREAV_TRAB=None, DO_NETO=55145.29))
         self.assertEqual(
             self.messages(settlement, "T-I1"),
             [
@@ -486,9 +475,7 @@ class TestSettlement(DoSettlementCase):
         self.history_for(self.hugo, T)
         record = self.record(self.hugo, T, "desahucio_empleador")
         with self.assertRaises(UserError) as error:
-            record.with_user(self.officer).with_context(
-                lang="es_DO"
-            ).action_confirm()
+            record.with_user(self.officer).with_context(lang="es_DO").action_confirm()
         self.assertIn("29 de mayo de 1992", str(error.exception))
         self.use("D24", "quince_dias")
         record.with_user(self.officer).action_confirm()
