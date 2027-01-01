@@ -18,9 +18,29 @@
 - Spec session of the statutory pay spec: 644a9bb7-26d8-47af-ac9b-d9db23cf2bd2,
   2027-01-01 (issue #312)
 - Implementation session(s): an earlier session of issue #253 that stopped before
-  recording its id (I1 and I2, commits dcce0ea to 74ad00b), and
+  recording its id (I1 and I2, commits dcce0ea to 74ad00b),
   6d351494-7a4a-472f-bed5-e17e408c7c86, 2026-12-31 (issue #253: review of I1 and I2, I3,
   I4, Spanish texts and tours), fe269619-4dd2-4866-b880-08bbad2c2be6, 2026-12-31 (issue
+  #282: I5, I6 and I7), 628aa038-beef-4207-8a2b-cb10a1a385f2, 2026-12-31 (issue #293:
+  I8, I9 and I10), 0116a5b1-ff87-4799-a980-0da0704b9873, 2027-01-01 (issue #334:
+  statutory pay P1 and P2), d86a110d-57a2-452b-9721-0c698f7c2626, 2027-01-01 (issue
+  #333: a failing cédula check digit becomes warning D-C10; this session also wrote the
+  R28, R70, test 30 and Appendix D changes to the spec that the issue asked for, from
+  the issue and `specs/l10n_do_payroll_filings.md` R48 and Q2 only, without reading any
+  source), and acb5389e-ae64-4b75-b0b7-9b17b354f4f1, 2027-01-01 (issue #347: the test of
+  R42 uses a code no module defines; this session also added that sentence to R42 of the
+  spec, from the issue only); #282: I5, I6 and I7), and
+  628aa038-beef-4207-8a2b-cb10a1a385f2, 2026-12-31 (issue #293: I8, I9 and I10), and
+  0116a5b1-ff87-4799-a980-0da0704b9873, 2027-01-01 (issue #334: statutory pay P1 and
+  P2); #282: I5, I6 and I7), 628aa038-beef-4207-8a2b-cb10a1a385f2, 2026-12-31 (issue
+  #293: I8, I9 and I10), and d86a110d-57a2-452b-9721-0c698f7c2626, 2027-01-01 (issue
+  #333: a failing cédula check digit becomes warning D-C10; this session also wrote the
+  R28, R70, test 30 and Appendix D changes to the spec that the issue asked for, from
+  the issue and `specs/l10n_do_payroll_filings.md` R48 and Q2 only, without reading any
+  source) ;
+- Implementation session of issue #344: 1f2b10b2-f774-4a3d-856f-2c765f2c1bcf, 2027-01-01
+  (two hooks for `l10n_do_payroll_vacation`, statutory pay V2 R57: the leave types whose
+  days leave the paid time, and the days of a leave that stay paid);;
   #282: I5, I6 and I7), and 628aa038-beef-4207-8a2b-cb10a1a385f2, 2026-12-31 (issue
   #293: I8, I9 and I10), and 0116a5b1-ff87-4799-a980-0da0704b9873, 2027-01-01 (issue
   #334: statutory pay P1 and P2); #282: I5, I6 and I7),

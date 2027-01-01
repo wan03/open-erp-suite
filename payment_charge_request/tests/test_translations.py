@@ -104,7 +104,7 @@ class TestTranslations(ChargeCommon):
             {name: values["string"] for name, values in company_fields.items()},
             {
                 "charge_product_id": "Producto de los cobros sin pedido",
-                "charge_default_validity_days": "Vigencia por defecto (días)",
+                "charge_default_validity_days": "Vigencia del cobro (días)",
                 "charge_reminder_auto": "Recordatorios automáticos",
                 "charge_reminder_days": "Días después del envío",
                 "charge_reminder_before_expiry_days": "Días antes del vencimiento",

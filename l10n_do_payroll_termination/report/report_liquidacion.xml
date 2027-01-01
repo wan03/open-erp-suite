@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R81: the settlement document, with what a person needs to check each amount
+     by hand (R13), and blank signature lines. -->
+<odoo>
+    <record id="report_liquidacion" model="ir.actions.report">
+        <field name="name">Settlement of employment benefits</field>
+        <field name="model">l10n_do.payroll.termination</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_do_payroll_termination.liquidacion</field>
+        <field name="report_file">l10n_do_payroll_termination.liquidacion</field>
+        <field
+            name="print_report_name"
+        >'Liquidación - %s' % (object.employee_id.name)</field>
+        <field name="binding_model_id" ref="model_l10n_do_payroll_termination" />
+        <field name="binding_type">report</field>
+        <field
+            name="group_ids"
+            eval="[Command.set([ref('payroll.group_payroll_user')])]"
+        />
+    </record>
+
+    <template id="liquidacion_document">
+        <t t-call="web.external_layout">
+            <t t-set="s" t-value="settlements[o.id]" />
+            <div class="page">
+                <h2>Settlement of employment benefits</h2>
+                <table class="table table-sm table-borderless">
+                    <tr>
+                        <td>
+                            <strong>Employer</strong>
+                        </td>
+                        <td>
+                            <span t-out="o.company_id.name" />
+                        </td>
+                        <td>
+                            <strong>Worker</strong>
+                        </td>
+                        <td>
+                            <span t-out="o.employee_id.name" />
+                            <span
+                                t-if="o.employee_id.identification_id"
+                                t-out="o.employee_id.identification_id"
+                            />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Termination date</strong>
+                        </td>
+                        <td>
+                            <span t-out="s['date_end']" />
+                        </td>
+                        <td>
+                            <strong>Reason</strong>
+                        </td>
+                        <td>
+                            <span t-out="s['reason']" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Reason chosen by</strong>
+                        </td>
+                        <td>
+                            <span t-out="s['chosen_by']" />
+                            <span t-out="s['chosen_on']" />
+                        </td>
+                        <td>
+                            <strong>Service</strong>
+                        </td>
+                        <td>
+                            <span t-out="s['years']" /> years,
+                            <span t-out="s['months']" /> months and
+                            <span t-out="s['days']" /> days
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Last year</strong>
+                        </td>
+                        <td>
+                            <span t-out="s['window_from']" /> –
+                            <span t-out="s['window_to']" />
+                        </td>
+                        <td>
+                            <strong>Ordinary salary of the last year</strong>
+                        </td>
+                        <td>
+                            <span t-out="s['ordinary']" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Months worked</strong>
+                        </td>
+                        <td>
+                            <span t-out="s['months_worked']" />
+                        </td>
+                        <td>
+                            <strong>Average daily wage</strong>
+                        </td>
+                        <td>
+                            <span t-out="s['adw']" />
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <strong>Daily rate</strong>
+                        </td>
+                        <td>
+                            <span t-out="s['daily_rate']" />
+                        </td>
+                        <td>
+                            <strong>Payment deadline</strong>
+                        </td>
+                        <td>
+                            <span t-out="s['deadline']" />
+                        </td>
+                    </tr>
+                </table>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th class="text-end">Days</th>
+                            <th class="text-end">Value</th>
+                            <th class="text-end">Amount</th>
+                            <th>Article</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="s['earnings']" t-as="line">
+                            <td>
+                                <span t-out="line['name']" />
+                            </td>
+                            <td class="text-end">
+                                <span t-out="line['days']" />
+                            </td>
+                            <td class="text-end">
+                                <span t-out="line['value']" />
+                            </td>
+                            <td class="text-end">
+                                <span t-out="line['amount']" />
+                            </td>
+                            <td>
+                                <span t-out="line['article']" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3">
+                                <strong>Gross pay</strong>
+                            </td>
+                            <td class="text-end">
+                                <strong t-out="s['gross']" />
+                            </td>
+                            <td />
+                        </tr>
+                        <tr t-foreach="s['deductions']" t-as="line">
+                            <td>
+                                <span t-out="line['name']" />
+                            </td>
+                            <td class="text-end">
+                                <span t-out="line['days']" />
+                            </td>
+                            <td class="text-end">
+                                <span t-out="line['value']" />
+                            </td>
+                            <td class="text-end">
+                                <span t-out="line['amount']" />
+                            </td>
+                            <td>
+                                <span t-out="line['article']" />
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="3">
+                                <strong>Total deductions</strong>
+                            </td>
+                            <td class="text-end">
+                                <strong t-out="s['total_deductions']" />
+                            </td>
+                            <td />
+                        </tr>
+                        <tr>
+                            <td colspan="3">
+                                <strong>Net pay</strong>
+                            </td>
+                            <td class="text-end">
+                                <strong t-out="s['net']" />
+                            </td>
+                            <td />
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="row mt-5 pt-5">
+                    <div class="col-6">
+                        <p>______________________________</p>
+                        <p>For the employer</p>
+                    </div>
+                    <div class="col-6">
+                        <p>______________________________</p>
+                        <p>Received by the worker</p>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="liquidacion">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="l10n_do_payroll_termination.liquidacion_document" />
+            </t>
+        </t>
+    </template>
+</odoo>

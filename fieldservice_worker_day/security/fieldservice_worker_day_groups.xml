@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R36 -->
+    <record id="group_fsm_day_technician" model="res.groups">
+        <field name="name">Field technician</field>
+        <field name="privilege_id" ref="fieldservice.privilege_fsm" />
+        <field
+            name="implied_ids"
+            eval="[(4, ref('fieldservice.group_fsm_user_own')), (4, ref('hr_timesheet.group_hr_timesheet_user'))]"
+        />
+        <field
+            name="comment"
+        >Opens the technician's day on a phone, with the user's own field service orders only.</field>
+    </record>
+</odoo>

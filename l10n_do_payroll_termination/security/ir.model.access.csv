@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_termination_user,termination user,model_l10n_do_payroll_termination,payroll.group_payroll_user,1,1,1,1
+access_termination_payee_user,termination payee user,model_l10n_do_payroll_termination_payee,payroll.group_payroll_user,1,1,1,1
+access_tss_change_user,tss change user,model_l10n_do_payroll_tss_change,payroll.group_payroll_user,1,0,0,0
+access_tss_change_manager,tss change manager,model_l10n_do_payroll_tss_change,payroll.group_payroll_manager,1,1,1,1

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R51: every day, the vacation earned on each anniversary of service. -->
+<odoo noupdate="1">
+    <record id="cron_vacation_entitlement" model="ir.cron">
+        <field name="name">Dominican payroll: vacation earned on anniversaries</field>
+        <field name="model_id" ref="hr.model_hr_employee" />
+        <field name="state">code</field>
+        <field name="code">model._cron_l10n_do_vacation_entitlement()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

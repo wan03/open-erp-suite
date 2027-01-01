@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R51, R52, R60: the service year of a vacation allocation, the opening
+     balance and the list of pending vacations. -->
+<odoo>
+    <record id="hr_leave_allocation_view_form" model="ir.ui.view">
+        <field name="name">hr.leave.allocation.form.l10n_do_vacation</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="inherit_id" ref="hr_holidays.hr_leave_allocation_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@id='full_group']" position="after">
+                <field name="l10n_do_vacation" invisible="1" />
+                <group
+                    name="l10n_do_vacation"
+                    string="Dominican vacation"
+                    invisible="not l10n_do_vacation_rule"
+                >
+                    <field name="l10n_do_vacation_rule" />
+                    <field
+                        name="l10n_do_service_year"
+                        invisible="l10n_do_vacation_rule == 'opening'"
+                    />
+                    <field
+                        name="l10n_do_service_year_start"
+                        invisible="l10n_do_vacation_rule == 'opening'"
+                    />
+                    <field
+                        name="l10n_do_service_year_end"
+                        invisible="l10n_do_vacation_rule == 'opening'"
+                    />
+                    <field
+                        name="l10n_do_vacation_note"
+                        invisible="l10n_do_vacation_rule != 'opening'"
+                        readonly="1"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="hr_leave_allocation_view_list_pending" model="ir.ui.view">
+        <field name="name">hr.leave.allocation.list.l10n_do_pending</field>
+        <field name="model">hr.leave.allocation</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false">
+                <field name="employee_id" />
+                <field name="date_from" string="Acquired on" />
+                <field name="l10n_do_vacation_rule" />
+                <field name="number_of_days" string="Days" />
+                <field name="l10n_do_vacation_remaining" />
+                <field name="l10n_do_vacation_pending_message" />
+            </list>
+        </field>
+    </record>
+    <record id="action_pending_vacations" model="ir.actions.act_window">
+        <field name="name">Pending vacations</field>
+        <field name="res_model">hr.leave.allocation</field>
+        <field name="view_mode">list,form</field>
+        <field
+            name="view_ids"
+            eval="[Command.clear(), Command.create({'view_mode': 'list', 'view_id': ref('hr_leave_allocation_view_list_pending')}), Command.create({'view_mode': 'form', 'view_id': ref('hr_holidays.hr_leave_allocation_view_form_manager')})]"
+        />
+        <field name="domain">[('l10n_do_vacation_pending', '=', True)]</field>
+        <field name="context">{'create': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No pending vacation</p>
+            <p
+            >Vacations acquired more than six months ago and not fully taken are listed here.</p>
+        </field>
+    </record>
+</odoo>

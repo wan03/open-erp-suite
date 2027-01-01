@@ -39,14 +39,16 @@ jobs:
   test:
     runs-on: ubuntu-22.04
     container: ${{ matrix.container }} # zizmor: ignore[unpinned-images]
-    name: ${{ matrix.name }}
+    name: ${{ matrix.name }} (${{ matrix.shard }} of 5)
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - container: ghcr.io/oca/oca-ci/py3.10-odoo19.0:latest
-            name: test with Odoo
-            makepot: "false"
+        # Every job installs every module together; scripts/ci-shard divides only
+        # the tests. With another number of jobs, change the 5 in this file.
+        shard: [1, 2, 3, 4, 5]
+        container: ["ghcr.io/oca/oca-ci/py3.10-odoo19.0:latest"]
+        name: ["test with Odoo"]
+        makepot: ["false"]
     services:
       postgres:
         image: postgres:13
@@ -70,13 +72,31 @@ jobs:
         run: manifestoo -d . check-dev-status --default-dev-status=Beta
       - name: Initialize test db
         run: oca_init_test_database
-      - name: Run tests
-        run: oca_run_tests
+      - name: Run this job's tests
+        # oca_run_tests with --test-tags, which Odoo reads only on the command line
+        # (it ignores test_tags in its configuration file).
+        run: |
+          set -exo pipefail
+          scripts/ci-shard --check 5
+          tags=$(scripts/ci-shard "$SHARD" 5)
+          test -n "$tags"
+          oca_wait_for_postgres
+          addons=$(oca_list_addons_to_test)
+          unbuffer coverage run --include "${ADDONS_DIR}/*" --branch \
+            "$(which odoo)" \
+            -d "${PGDATABASE}" \
+            -i "${addons}" \
+            --test-tags "${tags}" \
+            --http-interface=127.0.0.1 \
+            --stop-after-init | oca_checklog_odoo
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
       - name: Upload screenshots from JS tests
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ failure() }}
         with:
-          name: Screenshots of failed JS tests - ${{ matrix.name }}${{ join(matrix.include) }}
+          name: Screenshots of failed JS tests - ${{ matrix.name }} ${{ matrix.shard }}
           path: /tmp/odoo_tests/${{ env.PGDATABASE }}
           if-no-files-found: ignore
       - name: Update .pot files

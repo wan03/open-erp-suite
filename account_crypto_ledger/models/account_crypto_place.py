@@ -21,6 +21,7 @@ NETWORKS = [
     ("bsc", "BNB Smart Chain"),
     ("solana", "Solana"),
     ("polygon", "Polygon"),
+    ("liquid", "Liquid"),
     ("internal", "Internal (within the provider)"),
 ]
 

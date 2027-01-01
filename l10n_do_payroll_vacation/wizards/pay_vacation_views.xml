@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R55: "Pagar vacaciones". -->
+<odoo>
+    <record id="vacation_pay_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.vacation.pay.form</field>
+        <field name="model">l10n_do.payroll.vacation.pay</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="leave_id" invisible="1" />
+                        <field name="employee_id" />
+                        <field name="date_from" />
+                        <field name="date_to" />
+                        <field name="number_of_days" />
+                    </group>
+                    <group>
+                        <field name="method" widget="radio" />
+                        <field
+                            name="pay_date"
+                            invisible="method != 'offcycle'"
+                            required="method == 'offcycle'"
+                        />
+                        <field
+                            name="payslip_id"
+                            invisible="method != 'regular'"
+                            required="method == 'regular'"
+                            options="{'no_create': True}"
+                        />
+                    </group>
+                </group>
+                <div class="alert alert-warning" role="alert" invisible="not late">
+                    The vacation is paid at the latest the day before it starts (Labour Code art. 181).
+                </div>
+                <footer>
+                    <button
+                        name="action_pay"
+                        string="Pay"
+                        type="object"
+                        class="btn-primary"
+                        data-hotkey="q"
+                    />
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

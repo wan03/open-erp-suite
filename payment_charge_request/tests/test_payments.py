@@ -80,6 +80,85 @@ class TestPayments(ChargeCommon):
         self.assertIn(invoice, tx.invoice_ids)
         self.assertFalse(charge.is_uninvoiced)
 
+    # Invoices of charges read as the same invoice made by hand: in the
+    # customer's language, as Community writes them, else the company's.
+    # The charge's own messages and tasks stay in the salesperson's.
+
+    def test_31_invoice_in_the_customers_language(self):
+        """R57.1, R49 (test 31, customer's language): Rosa works in English,
+        Hotel Brisa reads Spanish, and a provider's notification with no
+        language processes the payment. The invoice is made and posted in
+        Hotel Brisa's language; the charge's messages and Rosa's task are in
+        English."""
+        self.rosa.lang = "en_US"
+        charge = self._brisa_charge("auto_post")
+        with self.invoice_languages() as languages:
+            self.pay_unattended(charge)
+        invoice = charge.charge_invoice_ids
+        self.assertEqual(invoice.state, "posted")
+        self.assertEqual(languages, {"created": ["es_DO"], "posted": ["es_DO"]})
+        self.assertEqual(invoice.partner_id.lang, "es_DO")
+        self.assertIn(
+            "Charge paid: RD$ 5,900.00 with Método P-Tarjeta.", self.bodies(charge)
+        )
+        self.assertIn(
+            f"{charge.name} — Charge paid: RD$ 5,900.00 with Método P-Tarjeta.",
+            self.bodies(self.brisa),
+        )
+        self.assertIn(
+            f"Charge {charge.name} paid: follow up.",
+            self.activity_summaries(charge, self.rosa),
+        )
+
+    def test_31_customer_without_language(self):
+        """R57.1 (test 31, customer's language): a customer with no language
+        gets an invoice in the company's language, not in the
+        salesperson's."""
+        self.rosa.lang = "en_US"
+        self.company.partner_id.lang = "es_DO"
+        self.brisa.lang = False
+        charge = self._brisa_charge("auto_post")
+        with self.invoice_languages() as languages:
+            self.pay_unattended(charge)
+        self.assertEqual(charge.charge_invoice_ids.state, "posted")
+        self.assertEqual(languages, {"created": ["es_DO"], "posted": ["es_DO"]})
+
+    def test_35_draft_in_the_customers_language(self):
+        """R58 (test 35, customer's language): the draft is made in Hotel
+        Brisa's language; the accounting contact's task (here Rosa, no one
+        being named) is in Rosa's English."""
+        self.rosa.lang = "en_US"
+        charge = self._brisa_charge("auto_draft")
+        with self.invoice_languages() as languages:
+            self.pay_unattended(charge)
+        self.assertEqual(charge.charge_invoice_ids.state, "draft")
+        self.assertEqual(languages, {"created": ["es_DO"], "posted": []})
+        self.assertIn(
+            f"Review and post the invoice of charge {charge.name}.",
+            self.activity_summaries(charge, self.rosa),
+        )
+
+    def test_36_create_invoice_in_the_customers_language(self):
+        """R59, R63 (test 36, customer's language): Rosa's task is in her
+        English; Carlos, who also works in English, clicks "Crear factura"
+        and the draft is made in Hotel Brisa's Spanish."""
+        self.rosa.lang = "en_US"
+        self.carlos.lang = "en_US"
+        charge = self._brisa_charge("manual")
+        self.pay_unattended(charge)
+        self.assertIn(
+            f"Charge {charge.name} received without invoice: invoice it or "
+            "assign it to an order.",
+            self.activity_summaries(charge, self.rosa),
+        )
+        # As the web client calls it: in Carlos's language.
+        as_carlos = charge.with_user(self.carlos).with_context(lang="en_US")
+        with self.invoice_languages() as languages:
+            action = as_carlos.action_create_invoice()
+        invoice = self.env["account.move"].browse(action["res_id"])
+        self.assertEqual(invoice.state, "draft")
+        self.assertEqual(languages, {"created": ["es_DO"], "posted": []})
+
     def test_32_auto_post_exact_total(self):
         """R57.1 (test 32): the total equals the payment exactly."""
         charge = self._brisa_charge("auto_post", amount=1000.0)

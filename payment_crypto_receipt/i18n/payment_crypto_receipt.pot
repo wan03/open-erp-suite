@@ -242,6 +242,11 @@ msgid "Lightning"
 msgstr ""
 
 #. module: payment_crypto_receipt
+#: model:ir.model.fields.selection,name:payment_crypto_receipt.selection__payment_provider_crypto_place__network__liquid
+msgid "Liquid"
+msgstr ""
+
+#. module: payment_crypto_receipt
 #: model:ir.model.fields,field_description:payment_crypto_receipt.field_payment_transaction__message_has_error
 msgid "Message Delivery error"
 msgstr ""
