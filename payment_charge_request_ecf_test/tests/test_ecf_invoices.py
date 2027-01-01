@@ -106,6 +106,17 @@ class TestChargeEcfInvoices(EcfChargeCommon):
         tx._post_process()
         self.assert_test_80(charge, tx)
 
+    def test_80_salesperson_in_english(self):
+        """R57.1, `l10n_do_ecf` (test 80, customer's language): Rosa works
+        in English and a provider's notification with no language processes
+        the payment. The e-CF reads as one made by hand for Hotel Brisa, in
+        Spanish: its item is "Pago anticipado de cliente"."""
+        self.rosa.lang = "en_US"
+        self.set_policy("auto_post")
+        charge = self.create_charge(partner=self.brisa)
+        tx = self.pay_unattended(charge)
+        self.assert_test_80(charge, tx)
+
     # ------------------------------------------------------------------ 81
 
     def test_81_order_down_payment_and_balance(self):
@@ -201,6 +212,47 @@ class TestChargeEcfInvoices(EcfChargeCommon):
         )
         self.assertTrue(tree.findall(ENTRY))
         self.assertNoEmptyElements(tree)
+        self.assertDgiiValid(tree, "31")
+
+    def test_81_salesperson_in_english(self):
+        """R57.2, `l10n_do_ecf` D3 (test 81, customer's language): Rosa works
+        in English, "Mesa de comedor" has an English name, and providers'
+        notifications with no language process both payments of S00010.
+        The down-payment and final e-CF read in Hotel Brisa's Spanish."""
+        self.rosa.lang = "en_US"
+        self.mesa.with_context(lang="en_US").name = "Dining table"
+        self.set_policy("auto_post")
+        order = self.create_order()
+        charge = self.order_charge(order)
+        self.pay_unattended(charge)
+        deposit = self.charge_invoice(charge)
+        self.assertEqual(deposit.state, "posted")
+        self.assertEqual(deposit.l10n_do_ecf_type_code, "31")
+        tree = self.xml_tree(deposit)
+        self.assertEqual(
+            [item.findtext("NombreItem") for item in self.items(tree)], ["Anticipo"]
+        )
+        self.assertDgiiValid(tree, "31")
+
+        rest = self.order_charge(order)
+        self.assertEqual(rest.amount, 11800.0)
+        self.pay_unattended(rest)
+        final = self.charge_invoice(rest)
+        self.assertEqual(final.state, "posted")
+        self.assertEqual(final.l10n_do_ecf_type_code, "31")
+        tree = self.xml_tree(final)
+        self.assertEqual(
+            [item.findtext("NombreItem") for item in self.items(tree)],
+            ["Mesa de comedor"],
+        )
+        self.assertEqual(
+            [
+                entry.findtext("DescripcionDescuentooRecargo")
+                for entry in self.entries(tree)
+            ],
+            [f"Anticipo {deposit.l10n_do_ecf_encf}"],
+        )
+        self.assertXmlValues(tree, {f"{TOTALS}/MontoTotal": "11800.00"})
         self.assertDgiiValid(tree, "31")
 
     # ------------------------------------------------------------------ 82
