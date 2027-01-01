@@ -6,9 +6,9 @@ changes and upload results, and the two times of a photo or a signature."""
 
 from datetime import datetime
 
-from odoo.tests import freeze_time, tagged
+from odoo.tests import TransactionCase, freeze_time, new_test_user, tagged
 
-from .common import DEVICE, DayCase, jpeg_bytes, sha256
+from .common import DEVICE, TECHNICIAN, DayCase, jpeg_bytes, sha256
 
 
 @tagged("post_install", "-at_install")
@@ -216,3 +216,21 @@ class TestContract(DayCase):
         self.assertEqual(photo.offset_seconds, 60)
         self.assertEqual(photo.device_id, DEVICE)
 
+
+@tagged("post_install", "-at_install")
+class TestWithoutSpanish(TransactionCase):
+    """Section 1: the screen is in Spanish whatever the user's language. A
+    database where no Spanish is active still serves the day: the API does
+    not stop on a language it cannot use."""
+
+    def test_no_spanish_active(self):
+        Lang = self.env["res.lang"].with_context(active_test=False)
+        Lang.search([("code", "=like", "es_%"), ("active", "=", True)]).write(
+            {"active": False}
+        )
+        user = new_test_user(
+            self.env, login="tec.sin.espanol", groups=TECHNICIAN, lang="en_US"
+        )
+        api = self.env["fsm.day.api"].with_user(user)._fsm_day_env()
+        self.assertEqual(api.env.lang, "en_US")
+        self.assertEqual(api._fsm_day_message("too_large"), "The file is too large.")

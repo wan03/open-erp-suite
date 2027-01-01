@@ -139,6 +139,25 @@ describe("test 46 (R79, R80, R82, R83, R98)", () => {
         expect(await outbox(ctl)).toEqual([]);
     });
 
+    test("a page opened without signal gets its token before sending a photo", async () => {
+        const clock = new ManualClock();
+        const server = new FakeDayServer({clock});
+        const platform = makeTestPlatform({server, clock});
+        const {ctl} = await startDay({server, clock, platform});
+        await ctl.stop();
+        // Opened again without signal: the user and the day come from the
+        // phone, the token does not (it is never kept).
+        server.failNext(1);
+        const {ctl: again} = await startDay({server, clock, platform});
+        expect(again.csrfToken).toBe("");
+        await again.answer(101, LINE.Q3(101), LINE.DANADO(101));
+        await again.addPhoto(101, LINE.Q4(101), photoFile());
+        await clock.advance(1000);
+        await again.idle();
+        const blobs = server.routeRequests("/mi-dia/api/blob");
+        expect(blobs.map((b) => b.fields.csrf_token)).toEqual(["csrf-of-the-test"]);
+    });
+
     test("a confirmed photo stays on the phone until the next snapshot lists it", async () => {
         const {ctl, clock} = await startDay();
         await ctl.answer(101, LINE.Q3(101), LINE.DANADO(101));

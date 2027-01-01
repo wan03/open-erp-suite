@@ -285,6 +285,11 @@ export class Sender {
                     location: change.payload.location,
                 });
             }
+            if (!ctl.csrfToken) {
+                // A page opened without signal has no token yet (it is
+                // never kept on the phone): ask for one before the file.
+                await ctl.refreshIdentity();
+            }
             const result = await ctl.transport.postBlob(fields, blob.bytes, blob.type, {
                 timeout: BLOB_TIMEOUT,
             });

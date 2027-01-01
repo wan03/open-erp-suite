@@ -123,12 +123,28 @@ class FsmDayApi(models.AbstractModel):
     # Environment and gate (R36, R39-R43) --------------------------------------
 
     @api.model
+    def _fsm_day_lang(self):
+        """Section 1: the day screen is shown in Spanish. The user's own
+        Spanish, else the screen's, else any active Spanish. With no Spanish
+        active the API answers in the user's language rather than not at
+        all (the phone's own texts stay Spanish)."""
+        user = self.env.user
+        active = {code for code, _name in self.env["res.lang"].get_installed()}
+        spanish = sorted(code for code in active if code.startswith("es_"))
+        if user.lang in spanish:
+            return user.lang
+        if DAY_LANG in spanish:
+            return DAY_LANG
+        if spanish:
+            return spanish[0]
+        return user.lang if user.lang in active else None
+
+    @api.model
     def _fsm_day_env(self):
         """The API runs as the user, with all the user's companies active
-        (R41), in Spanish unless the user reads another Spanish (section
-        1: the day screen is shown in Spanish)."""
+        (R41), in Spanish (section 1, see ``_fsm_day_lang``)."""
         user = self.env.user
-        lang = user.lang if (user.lang or "").startswith("es_") else DAY_LANG
+        lang = self._fsm_day_lang()
         companies = user.company_id.ids + (user.company_ids - user.company_id).ids
         return self.with_context(
             allowed_company_ids=companies, lang=lang, tz=user.tz or "UTC"
