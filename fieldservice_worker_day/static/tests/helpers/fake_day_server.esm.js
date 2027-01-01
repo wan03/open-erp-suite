@@ -9,7 +9,7 @@
  * `duplicate` (R85). It never opens a network connection.
  */
 
-import {sha256Hex} from "./day_test_helpers";
+import {sha256Hex} from "./day_test_helpers.esm";
 
 export const ANA = {id: 7, name: "Ana Rosario", tz: "America/Santo_Domingo"};
 export const LUIS = {id: 8, name: "Luis Batista", tz: "America/Santo_Domingo"};
@@ -479,7 +479,7 @@ export class FakeDayServer {
                 data: null,
             });
         }
-        let data;
+        let data = null;
         if (fields.kind === "photo") {
             const attachmentId = ++this.attachmentSeq;
             const line = this.findLine(order, Number(fields.line_id));

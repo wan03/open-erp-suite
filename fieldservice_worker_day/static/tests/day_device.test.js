@@ -2,23 +2,26 @@ import {afterEach, describe, expect, test} from "@odoo/hoot";
 import {waitUntil} from "@odoo/hoot-dom";
 import {patchWithCleanup} from "@web/../tests/web_test_helpers";
 
-import {DayController} from "@fieldservice_worker_day/day_screen/controller";
-import {DeviceStore, deviceStoreName} from "@fieldservice_worker_day/day_screen/store";
+import {DayController} from "@fieldservice_worker_day/day_screen/controller.esm";
+import {
+    DeviceStore,
+    deviceStoreName,
+} from "@fieldservice_worker_day/day_screen/store.esm";
 import {
     ANA,
     DB,
     FakeDayServer,
     LINE,
     LUIS,
-} from "@fieldservice_worker_day/../tests/helpers/fake_day_server";
+} from "@fieldservice_worker_day/../tests/helpers/fake_day_server.esm";
 import {
     ManualClock,
     makeTestPlatform,
     settle,
     sha256Hex,
     waitUntilTrue,
-} from "@fieldservice_worker_day/../tests/helpers/day_test_helpers";
-import {useDayScreenSpanish} from "@fieldservice_worker_day/../tests/helpers/catalogue_es";
+} from "@fieldservice_worker_day/../tests/helpers/day_test_helpers.esm";
+import {useDayScreenSpanish} from "@fieldservice_worker_day/../tests/helpers/catalogue_es.esm";
 
 useDayScreenSpanish();
 

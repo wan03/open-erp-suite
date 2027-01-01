@@ -14,7 +14,7 @@ import {
     intervalMinutes,
     isAnswered,
     visibleLines,
-} from "../model";
+} from "../model.esm";
 
 export class SignaturePage extends Component {
     static template = "fieldservice_worker_day.SignaturePage";

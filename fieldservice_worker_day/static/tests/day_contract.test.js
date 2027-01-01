@@ -8,16 +8,16 @@
 
 import {afterEach, describe, expect, test} from "@odoo/hoot";
 
-import {DayController} from "@fieldservice_worker_day/day_screen/controller";
+import {DayController} from "@fieldservice_worker_day/day_screen/controller.esm";
 import {
     FakeDayServer,
     LINE,
-} from "@fieldservice_worker_day/../tests/helpers/fake_day_server";
+} from "@fieldservice_worker_day/../tests/helpers/fake_day_server.esm";
 import {
     ManualClock,
     makeTestPlatform,
-} from "@fieldservice_worker_day/../tests/helpers/day_test_helpers";
-import {useDayScreenSpanish} from "@fieldservice_worker_day/../tests/helpers/catalogue_es";
+} from "@fieldservice_worker_day/../tests/helpers/day_test_helpers.esm";
+import {useDayScreenSpanish} from "@fieldservice_worker_day/../tests/helpers/catalogue_es.esm";
 
 useDayScreenSpanish();
 

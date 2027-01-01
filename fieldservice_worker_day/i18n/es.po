@@ -18,49 +18,49 @@ msgstr ""
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "%(n)s not applied"
 msgstr "%(n)s no aplicados"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/components/worksheet_line.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/components/worksheet_line.esm.js:0
 msgid "%(n)s of at most %(max)s photos"
 msgstr "%(n)s de %(max)s fotos como máximo"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "%(n)s photos"
 msgstr "%(n)s fotos"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "%(n)s to send"
 msgstr "%(n)s por enviar"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "%(question)s: has %(n)s of %(min)s required photos."
 msgstr "%(question)s: tiene %(n)s de %(min)s fotos obligatorias."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/components/order_page.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/components/order_page.esm.js:0
 msgid "%(r)s of %(t)s required answered"
 msgstr "%(r)s de %(t)s obligatorias respondidas"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "1 not applied"
 msgstr "1 no aplicado"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "1 photo"
 msgstr "1 foto"
 
@@ -170,7 +170,7 @@ msgstr "Agregar material"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "All sent"
 msgstr "Todo enviado"
 
@@ -244,7 +244,7 @@ msgstr "Cambios después de la firma"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "Changes not applied"
 msgstr "Con cambios no aplicados"
 
@@ -331,7 +331,7 @@ msgstr "Completar"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "Complete %(order)s? Afterwards you cannot change the answers."
 msgstr "¿Completar %(order)s? Después no podrá cambiar las respuestas."
 
@@ -343,7 +343,7 @@ msgstr "Completar orden"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "Completed"
 msgstr "Completada"
 
@@ -361,7 +361,7 @@ msgstr "Completadas hoy"
 #. module: fieldservice_worker_day
 #. odoo-javascript
 #: code:addons/fieldservice_worker_day/static/src/day_screen/components/order_page.xml:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "Completed — to be sent"
 msgstr "Completada — por enviar"
 
@@ -377,7 +377,7 @@ msgstr "Ajustes de configuración"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid ""
 "Could not save on the phone. Do not close this screen and free up space."
 msgstr ""
@@ -431,7 +431,7 @@ msgstr "Datos de quien firma en sitio"
 #. odoo-javascript
 #. odoo-python
 #: code:addons/fieldservice_worker_day/models/fsm_day_api.py:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "Describe the material in at most %(max)s characters."
 msgstr "Describa el material en %(max)s caracteres como máximo."
 
@@ -503,7 +503,7 @@ msgstr "Empleado"
 #. odoo-javascript
 #. odoo-python
 #: code:addons/fieldservice_worker_day/models/fsm_day_api.py:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "Enter a number; use a dot for decimals."
 msgstr "Escriba un número; use punto para los decimales."
 
@@ -574,7 +574,7 @@ msgstr "Cédula o pasaporte"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "In progress"
 msgstr "En curso"
 
@@ -680,7 +680,7 @@ msgstr ""
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "Little space left on the phone for photos (%(mb)s MB)."
 msgstr "Queda poco espacio en el teléfono para fotos (%(mb)s MB)."
 
@@ -761,7 +761,7 @@ msgstr "Minutos"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "Missing answer: %(question)s"
 msgstr "Falta responder: %(question)s"
 
@@ -793,19 +793,19 @@ msgstr "Solo el nombre"
 #. odoo-python
 #: code:addons/fieldservice_worker_day/models/fsm_day_change.py:0
 #: code:addons/fieldservice_worker_day/static/src/day_screen/components/worksheet_line.xml:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "No"
 msgstr "No"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "No connection — %(n)s to send"
 msgstr "Sin conexión — %(n)s por enviar"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "No connection. Data of %(date)s at %(time)s."
 msgstr "Sin conexión. Datos del %(date)s a las %(time)s."
 
@@ -822,7 +822,7 @@ msgstr "No aplicado"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/components/day_screen.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/components/day_screen.esm.js:0
 msgid "Not applied (%(n)s)"
 msgstr "No aplicados (%(n)s)"
 
@@ -835,7 +835,7 @@ msgstr "Sin enviar"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "Not started"
 msgstr "Por iniciar"
 
@@ -862,13 +862,13 @@ msgstr "Más antiguo sin enviar (hora del teléfono)"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "On this phone there are %(n)s unsent changes of another user."
 msgstr "En este teléfono hay %(n)s cambios sin enviar de otro usuario."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "On this phone there is 1 unsent change of another user."
 msgstr "En este teléfono hay 1 cambio sin enviar de otro usuario."
 
@@ -902,7 +902,7 @@ msgstr "Una línea por teléfono y orden."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "Only JPEG, PNG or WebP photos are accepted."
 msgstr "Solo se aceptan fotos JPEG, PNG o WebP."
 
@@ -1016,13 +1016,13 @@ msgstr "Foto"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "Photo damaged on the phone; take it again."
 msgstr "Foto dañada en el teléfono; tómela de nuevo."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/components/worksheet_line.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/components/worksheet_line.esm.js:0
 msgid ""
 "Photograph only the equipment and the work done. Avoid people or personal "
 "documents in the picture."
@@ -1151,7 +1151,7 @@ msgstr "Enviar ahora"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "Sending…"
 msgstr "Enviando…"
 
@@ -1201,7 +1201,7 @@ msgstr "Área de firma"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "Signature damaged on the phone; ask the customer to sign again."
 msgstr "Firma dañada en el teléfono; pida al cliente que firme de nuevo."
 
@@ -1217,7 +1217,7 @@ msgstr "Firmado por"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/components/order_page.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/components/order_page.esm.js:0
 msgid "Signed by %(name)s %(when)s"
 msgstr "Firmado por %(name)s %(when)s"
 
@@ -1418,7 +1418,7 @@ msgstr "El cambio no tiene un identificador válido."
 #. odoo-javascript
 #. odoo-python
 #: code:addons/fieldservice_worker_day/models/fsm_day_api.py:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "The chosen option does not belong to this question."
 msgstr "La opción elegida no pertenece a esta pregunta."
 
@@ -1426,7 +1426,7 @@ msgstr "La opción elegida no pertenece a esta pregunta."
 #. odoo-javascript
 #. odoo-python
 #: code:addons/fieldservice_worker_day/models/fsm_day_api.py:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "The closing notes have %(count)s characters; the maximum is %(max)s."
 msgstr ""
 "Las notas de cierre tienen %(count)s caracteres; el máximo es %(max)s."
@@ -1471,7 +1471,7 @@ msgstr ""
 #. odoo-javascript
 #. odoo-python
 #: code:addons/fieldservice_worker_day/models/fsm_order.py:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "The customer's signature is missing."
 msgstr "Falta la firma del cliente."
 
@@ -1497,7 +1497,7 @@ msgstr "Falta el archivo."
 #. odoo-javascript
 #. odoo-python
 #: code:addons/fieldservice_worker_day/models/fsm_day_api.py:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/transport.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/transport.esm.js:0
 msgid "The file is too large."
 msgstr "El archivo es demasiado grande."
 
@@ -1505,7 +1505,7 @@ msgstr "El archivo es demasiado grande."
 #. odoo-javascript
 #. odoo-python
 #: code:addons/fieldservice_worker_day/models/fsm_day_api.py:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "The identity card or passport number of the signer is missing."
 msgstr "Falta el número de cédula o pasaporte de quien firma."
 
@@ -1556,7 +1556,7 @@ msgstr "Aplicación de mapas del teléfono (geo:)"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "The photo is too large."
 msgstr "La foto es demasiado grande."
 
@@ -1564,7 +1564,7 @@ msgstr "La foto es demasiado grande."
 #. odoo-javascript
 #. odoo-python
 #: code:addons/fieldservice_worker_day/models/fsm_day_api.py:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "The quantity must be greater than zero."
 msgstr "La cantidad debe ser mayor que cero."
 
@@ -1614,49 +1614,49 @@ msgstr "El técnico no tiene empleado en %(company)s."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "The text has %(n)s characters; the maximum is %(max)s."
 msgstr "El texto tiene %(n)s caracteres; el máximo es %(max)s."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "The time of %(order)s will stop. Continue?"
 msgstr "Se detendrá el tiempo de %(order)s. ¿Continuar?"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "The value must be at least %(min)s %(unit)s."
 msgstr "El valor debe ser al menos %(min)s %(unit)s."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "The value must be at least %(min)s."
 msgstr "El valor debe ser al menos %(min)s."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "The value must be at most %(max)s %(unit)s."
 msgstr "El valor debe ser como máximo %(max)s %(unit)s."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "The value must be at most %(max)s."
 msgstr "El valor debe ser como máximo %(max)s."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "The value must be between %(min)s and %(max)s %(unit)s."
 msgstr "El valor debe estar entre %(min)s y %(max)s %(unit)s."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "The value must be between %(min)s and %(max)s."
 msgstr "El valor debe estar entre %(min)s y %(max)s."
 
@@ -1691,7 +1691,7 @@ msgstr "Este producto no está disponible para servicio de campo."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "This question accepts at most %(max)s photos."
 msgstr "Esta pregunta admite como máximo %(max)s fotos."
 
@@ -1766,7 +1766,7 @@ msgstr "Unidad"
 #. module: fieldservice_worker_day
 #. odoo-javascript
 #: code:addons/fieldservice_worker_day/static/src/day_screen/components/order_page.xml:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "Units"
 msgstr "Unidades"
 
@@ -1830,7 +1830,7 @@ msgstr ""
 #. odoo-javascript
 #. odoo-python
 #: code:addons/fieldservice_worker_day/models/res_company.py:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "With my signature I confirm that the service described above was done."
 msgstr "Con mi firma confirmo que se realizó el servicio descrito arriba."
 
@@ -1860,7 +1860,7 @@ msgstr "Escriba una nota para marcar el cambio como resuelto."
 #. odoo-javascript
 #. odoo-python
 #: code:addons/fieldservice_worker_day/models/fsm_day_api.py:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid ""
 "Write the identity card or passport number (%(min)s to %(max)s letters, "
 "digits or dashes)."
@@ -1872,7 +1872,7 @@ msgstr ""
 #. odoo-javascript
 #. odoo-python
 #: code:addons/fieldservice_worker_day/models/fsm_day_api.py:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid ""
 "Write the name of the person who signs (%(min)s to %(max)s characters)."
 msgstr "Escriba el nombre de quien firma (de %(min)s a %(max)s caracteres)."
@@ -1882,13 +1882,13 @@ msgstr "Escriba el nombre de quien firma (de %(min)s a %(max)s caracteres)."
 #. odoo-python
 #: code:addons/fieldservice_worker_day/models/fsm_day_change.py:0
 #: code:addons/fieldservice_worker_day/static/src/day_screen/components/worksheet_line.xml:0
-#: code:addons/fieldservice_worker_day/static/src/day_screen/model.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/model.esm.js:0
 msgid "Yes"
 msgstr "Sí"
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid ""
 "You have %(n)s unsent changes. They will stay on this phone until you sign "
 "in again. Sign out?"
@@ -1898,7 +1898,7 @@ msgstr ""
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid ""
 "You have 1 unsent change. It will stay on this phone until you sign in "
 "again. Sign out?"
@@ -1908,20 +1908,20 @@ msgstr ""
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "You need a connection the first time you open your day on this phone."
 msgstr ""
 "Necesita conexión la primera vez que abre su jornada en este teléfono."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "Your session ended. Sign in again to send %(n)s changes."
 msgstr "Su sesión terminó. Entre de nuevo para enviar %(n)s cambios."
 
 #. module: fieldservice_worker_day
 #. odoo-javascript
-#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.js:0
+#: code:addons/fieldservice_worker_day/static/src/day_screen/controller.esm.js:0
 msgid "Your session ended. Sign in again to send 1 change."
 msgstr "Su sesión terminó. Entre de nuevo para enviar 1 cambio."
 

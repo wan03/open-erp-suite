@@ -8,9 +8,9 @@ import {Component, onMounted, onWillUnmount, useState} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
 import {sprintf} from "@web/core/utils/strings";
 
-import {addressText, formatTime, orderProgress, orderStatus} from "../model";
-import {OrderPage} from "./order_page";
-import {SignaturePage} from "./signature_page";
+import {addressText, formatTime, orderProgress, orderStatus} from "../model.esm";
+import {OrderPage} from "./order_page.esm";
+import {SignaturePage} from "./signature_page.esm";
 
 /** `#/orden/101`, `#/orden/101/firma`, `#/no-aplicados`, or the list. */
 export function parseRoute(hash) {

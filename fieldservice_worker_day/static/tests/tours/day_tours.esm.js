@@ -8,7 +8,7 @@
 
 import {registry} from "@web/core/registry";
 
-import {dayNetwork} from "./day_network";
+import {dayNetwork} from "./day_network.esm";
 
 const tours = registry.category("web_tour.tours");
 

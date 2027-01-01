@@ -5,7 +5,7 @@
  * failure, 2, 4, 8, 16, 32 and then every 60 seconds later.
  */
 
-import {BATCH_TIMEOUT, BLOB_TIMEOUT} from "./transport";
+import {BATCH_TIMEOUT, BLOB_TIMEOUT} from "./transport.esm";
 
 export const RETRY_DELAYS = [2000, 4000, 8000, 16000, 32000];
 export const RETRY_MAX_DELAY = 60000;
@@ -164,7 +164,7 @@ export class Sender {
                 return;
             }
             ctl.state.sending = true;
-            let outcome;
+            let outcome = null;
             try {
                 await ctl.markSent(batch);
                 outcome = await this._send(batch, pending);

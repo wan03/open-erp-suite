@@ -3,7 +3,7 @@
 """The Spanish catalogue of the day screen, read from i18n/es.po.
 
 Run as a script, it writes the fixture the JavaScript unit tests use
-(static/tests/helpers/catalogue_es.js):
+(static/tests/helpers/catalogue_es.esm.js):
 
     python3 fieldservice_worker_day/tests/day_screen_catalogue.py
 
@@ -19,7 +19,7 @@ from babel.messages import pofile
 MODULE_DIR = Path(__file__).resolve().parent.parent
 PO_PATH = MODULE_DIR / "i18n" / "es.po"
 POT_PATH = MODULE_DIR / "i18n" / "fieldservice_worker_day.pot"
-FIXTURE_PATH = MODULE_DIR / "static" / "tests" / "helpers" / "catalogue_es.js"
+FIXTURE_PATH = MODULE_DIR / "static" / "tests" / "helpers" / "catalogue_es.esm.js"
 FIXTURE_START = "export const DAY_SCREEN_ES = "
 JS_TERM = re.compile(r"""\b_t\(\s*"((?:[^"\\]|\\.)*)"\s*[,)]""")
 

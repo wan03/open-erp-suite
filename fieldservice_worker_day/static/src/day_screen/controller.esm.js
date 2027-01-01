@@ -20,15 +20,15 @@ import {
     runningInterval,
     signatureSummary,
     validateAnswer,
-} from "./model";
+} from "./model.esm";
 import {
-    deleteDeviceStore,
     DeviceStore,
+    deleteDeviceStore,
     deviceStoreName,
     otherUsersPending,
-} from "./store";
-import {Sender} from "./sync";
-import {Transport, TransportError} from "./transport";
+} from "./store.esm";
+import {Sender} from "./sync.esm";
+import {Transport, TransportError} from "./transport.esm";
 
 export const PAGE_PATH = "/mi-dia";
 export const TYPING_DELAY = 300;
@@ -109,9 +109,9 @@ export class UpdateWatcher {
 
 export class DayController {
     /**
-     * @param {object} params
-     * @param {object} params.platform browser APIs (platform.js, or a test one)
-     * @param {object} params.boot what the page shell carries (app version)
+     * @param {Object} params
+     * @param {Object} params.platform browser APIs (platform.js, or a test one)
+     * @param {Object} params.boot what the page shell carries (app version)
      */
     constructor({platform, boot = {}}) {
         this.platform = platform;
@@ -418,7 +418,7 @@ export class DayController {
                         this.sender.schedule(SEND_DELAY);
                     }
                     item.resolve(result);
-                } catch (error) {
+                } catch {
                     this.state.storeError = true;
                     this.keepWaiting = true;
                     for (const signal of this._keepWaitSignals.splice(0)) {
@@ -553,7 +553,7 @@ export class DayController {
         if (this.stopped || this.state.sessionExpired) {
             return;
         }
-        let day;
+        let day = null;
         let products = null;
         try {
             day = await this.transport.call("/mi-dia/api/day", {
@@ -972,7 +972,7 @@ export class DayController {
                         this._recompute();
                     }
                 })
-                .catch(() => {})
+                .catch(() => null)
         );
         return null;
     }
@@ -1062,8 +1062,8 @@ export class DayController {
     }
 
     async _commitTyped(key, entry) {
-        let value;
-        let error;
+        let value = null;
+        let error = null;
         let change = null;
         if (entry.notes) {
             const text = String(entry.raw || "");
@@ -1144,7 +1144,7 @@ export class DayController {
             );
             return null;
         }
-        let image;
+        let image = null;
         try {
             image = await this.platform.resizePhoto(file);
         } catch {
@@ -1322,7 +1322,7 @@ export class DayController {
             this.state.locationNotice = true;
             await this._waitForUser((resolve) => this._noticeWaiters.push(resolve));
         }
-        let location;
+        let location = null;
         let timer = null;
         try {
             // The browser's timeout starts only once its permission prompt is
@@ -1639,7 +1639,7 @@ export class DayController {
             return "";
         }
         const n = state.pendingCount;
-        let text;
+        let text = "";
         if (state.sending) {
             text = String(_t("Sending…"));
         } else if (!n) {

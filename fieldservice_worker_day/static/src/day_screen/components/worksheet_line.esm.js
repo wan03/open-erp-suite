@@ -8,7 +8,7 @@ import {Component, useState} from "@odoo/owl";
 import {_t} from "@web/core/l10n/translation";
 import {sprintf} from "@web/core/utils/strings";
 
-import {answerValue, linePhotos} from "../model";
+import {answerValue, linePhotos} from "../model.esm";
 
 export class WorksheetLine extends Component {
     static template = "fieldservice_worker_day.WorksheetLine";

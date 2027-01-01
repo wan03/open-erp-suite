@@ -16,10 +16,10 @@ import {
 import {registry} from "@web/core/registry";
 import {mountComponent} from "@web/env";
 
-import {DayScreen} from "./components/day_screen";
-import {DayController} from "./controller";
-import {makeBrowserPlatform} from "./platform";
-import {registerServiceWorker} from "./service_worker_client";
+import {DayScreen} from "./components/day_screen.esm";
+import {DayController} from "./controller.esm";
+import {makeBrowserPlatform} from "./platform.esm";
+import {registerServiceWorker} from "./service_worker_client.esm";
 
 function dayScreenLocalization(catalogue) {
     return {

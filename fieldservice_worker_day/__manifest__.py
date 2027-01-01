@@ -59,7 +59,7 @@
         "web.assets_unit_tests": [
             "web/static/lib/signature_pad/signature_pad.umd.js",
             "fieldservice_worker_day/static/src/day_screen/**/*",
-            ("remove", "fieldservice_worker_day/static/src/day_screen/main.js"),
+            ("remove", "fieldservice_worker_day/static/src/day_screen/main.esm.js"),
             ("remove", "fieldservice_worker_day/static/src/day_screen/**/*.scss"),
             "fieldservice_worker_day/static/tests/helpers/**/*",
             "fieldservice_worker_day/static/tests/*.test.js",

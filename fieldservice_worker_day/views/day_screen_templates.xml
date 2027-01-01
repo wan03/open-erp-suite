@@ -33,16 +33,18 @@
             <script type="text/javascript">
 odoo.define(
     "fieldservice_worker_day.boot",
-    ["@fieldservice_worker_day/day_screen/main"],
+    ["@fieldservice_worker_day/day_screen/main.esm"],
     function (require) {
-        const {startDayScreen} = require("@fieldservice_worker_day/day_screen/main");
+        const {
+            startDayScreen,
+        } = require("@fieldservice_worker_day/day_screen/main.esm");
         startDayScreen(JSON.parse(document.documentElement.dataset.fsmDayBoot));
     }
 );
             </script>
         </head>
         <body class="o_fsm_day_body">
-            <!-- Shown until the screen is mounted, then removed (main.js). -->
+            <!-- Shown until the screen is mounted, then removed (main.esm.js). -->
             <p id="fsm_day_shell_loading" class="o_fsm_day_loading" t-out="loading" />
         </body>
     </html>

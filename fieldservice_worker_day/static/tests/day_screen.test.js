@@ -4,19 +4,19 @@ import {animationFrame} from "@odoo/hoot-mock";
 import {patchWithCleanup} from "@web/../tests/web_test_helpers";
 import {mountComponent} from "@web/env";
 
-import {DayController} from "@fieldservice_worker_day/day_screen/controller";
-import {DayScreen} from "@fieldservice_worker_day/day_screen/components/day_screen";
-import {DeviceStore} from "@fieldservice_worker_day/day_screen/store";
+import {DayController} from "@fieldservice_worker_day/day_screen/controller.esm";
+import {DayScreen} from "@fieldservice_worker_day/day_screen/components/day_screen.esm";
+import {DeviceStore} from "@fieldservice_worker_day/day_screen/store.esm";
 import {
     FakeDayServer,
     LINE,
-} from "@fieldservice_worker_day/../tests/helpers/fake_day_server";
+} from "@fieldservice_worker_day/../tests/helpers/fake_day_server.esm";
 import {
     ManualClock,
     makeTestPlatform,
     settle,
-} from "@fieldservice_worker_day/../tests/helpers/day_test_helpers";
-import {useDayScreenSpanish} from "@fieldservice_worker_day/../tests/helpers/catalogue_es";
+} from "@fieldservice_worker_day/../tests/helpers/day_test_helpers.esm";
+import {useDayScreenSpanish} from "@fieldservice_worker_day/../tests/helpers/catalogue_es.esm";
 
 useDayScreenSpanish();
 

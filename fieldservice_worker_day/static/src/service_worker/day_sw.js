@@ -10,6 +10,7 @@
  *   empty and no field has focus (message FSM_DAY_ACTIVATE).
  */
 /* eslint-env serviceworker */
+/* eslint strict: "off" */
 
 const CONFIG = /* FSM_DAY_SW_CONFIG */ {};
 const CACHE_PREFIX = "fsm-day-";

@@ -89,7 +89,7 @@ export class Transport {
                 status: response.status,
             });
         }
-        let body;
+        let body = null;
         try {
             body = await response.json();
         } catch {
@@ -174,7 +174,7 @@ export class Transport {
                 status: response.status,
             });
         }
-        let body;
+        let body = null;
         try {
             body = await response.json();
         } catch {

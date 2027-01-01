@@ -20,8 +20,8 @@ import {
     runningInterval,
     searchProducts,
     visibleLines,
-} from "../model";
-import {WorksheetLine} from "./worksheet_line";
+} from "../model.esm";
+import {WorksheetLine} from "./worksheet_line.esm";
 
 export class OrderPage extends Component {
     static template = "fieldservice_worker_day.OrderPage";

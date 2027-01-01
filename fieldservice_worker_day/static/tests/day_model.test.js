@@ -14,14 +14,14 @@ import {
     roundHalfUp,
     searchProducts,
     validateAnswer,
-} from "@fieldservice_worker_day/day_screen/model";
+} from "@fieldservice_worker_day/day_screen/model.esm";
 import {
     LINE,
     anaOrders,
     wtLines,
-} from "@fieldservice_worker_day/../tests/helpers/fake_day_server";
-import {sha256Hex} from "@fieldservice_worker_day/../tests/helpers/day_test_helpers";
-import {useDayScreenSpanish} from "@fieldservice_worker_day/../tests/helpers/catalogue_es";
+} from "@fieldservice_worker_day/../tests/helpers/fake_day_server.esm";
+import {sha256Hex} from "@fieldservice_worker_day/../tests/helpers/day_test_helpers.esm";
+import {useDayScreenSpanish} from "@fieldservice_worker_day/../tests/helpers/catalogue_es.esm";
 
 useDayScreenSpanish();
 

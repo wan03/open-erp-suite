@@ -55,8 +55,8 @@ function createMissingStores(db) {
 
 export class DeviceStore {
     /**
-     * @param {object} platform the browser APIs (indexedDB)
-     * @param {string} name database name
+     * @param {Object} platform the browser APIs (indexedDB)
+     * @param {String} name database name
      */
     static async open(platform, name) {
         const store = new DeviceStore(platform, name);
@@ -103,7 +103,7 @@ export class DeviceStore {
         }
         const db = this.db || (await this._connect());
         return new Promise((resolve, reject) => {
-            let tx;
+            let tx = null;
             try {
                 tx = db.transaction(storeNames, mode);
             } catch (error) {
@@ -124,7 +124,7 @@ export class DeviceStore {
                     requestPromise(tx.objectStore(store).delete(key)),
                 count: (store) => requestPromise(tx.objectStore(store).count()),
             };
-            let result;
+            let result = null;
             let failed = false;
             Promise.resolve()
                 .then(() => fn(api))
@@ -137,7 +137,7 @@ export class DeviceStore {
                         try {
                             tx.abort();
                         } catch {
-                            // already finished
+                            // Already finished
                         }
                         reject(error);
                     }

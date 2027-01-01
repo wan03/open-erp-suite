@@ -86,10 +86,6 @@ export function roundHalfUp(value, digits = 0) {
     return sign * Number(`${shifted}e-${digits}`);
 }
 
-function withUnit(text, unit) {
-    return unit ? `${text} ${unit}` : text;
-}
-
 function numberError(line, value) {
     const hasMin = line.min !== null && line.min !== undefined && line.min !== false;
     const hasMax = line.max !== null && line.max !== undefined && line.max !== false;
