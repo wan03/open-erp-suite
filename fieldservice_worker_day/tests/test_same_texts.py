@@ -9,7 +9,7 @@ from odoo.tools.translate import code_translations
 
 from ..controllers.day_screen import day_screen_catalogue
 from .common import LANG, DayCase, pdf_bytes
-from .day_screen_catalogue import source_terms
+from .day_screen_catalogue import MODULE_DIR, source_terms
 
 
 @tagged("post_install", "-at_install")
@@ -19,11 +19,17 @@ class TestSameTexts(DayCase):
         super().setUpClass()
         cls.catalogue = day_screen_catalogue()
         cls.javascript_terms = source_terms()
+        templates = (MODULE_DIR / "static" / "src").rglob("*.xml")
+        cls.template_texts = "".join(
+            path.read_text(encoding="utf-8") for path in templates
+        )
 
     def phone(self, msgid, **values):
         """What the phone shows: its Spanish text for ``msgid``, filled as
-        its ``sprintf`` does."""
-        self.assertIn(msgid, self.javascript_terms, "the phone uses this text")
+        its ``sprintf`` does. The text is either passed to ``_t()`` in the
+        phone's code or written in one of its templates."""
+        if msgid not in self.javascript_terms:
+            self.assertIn(msgid, self.template_texts, "the phone uses this text")
         return self.catalogue[msgid] % values if values else self.catalogue[msgid]
 
     def rejected(self, change, **kwargs):

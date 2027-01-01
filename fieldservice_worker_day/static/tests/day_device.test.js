@@ -421,6 +421,26 @@ describe("what loses data in real life", () => {
         });
     });
 
+    test("the status line claims nothing before the phone has read what it holds", async () => {
+        const clock = new ManualClock();
+        const server = new FakeDayServer({clock});
+        const platform = makeTestPlatform({server, clock});
+        const {ctl} = await startDay({server, clock, platform});
+        await ctl.answer(102, LINE.Q1(102), "yes");
+        await ctl.answer(102, LINE.Q3(102), LINE.SUCIO(102));
+        expect((await outbox(ctl)).length).toBe(2);
+        await ctl.stop();
+        // The page opens again: until its store is read it does not know.
+        const again = new DayController({platform, boot: {app_version: "19.0.1.0.0"}});
+        controllers.push(again);
+        expect(again.statusText()).toBe("");
+        await again.start();
+        expect(again.statusText()).toBe("2 por enviar");
+        await clock.advance(1000);
+        await again.idle();
+        expect(again.statusText()).toBe("Todo enviado");
+    });
+
     test("a new version of the app keeps the unsent changes of the old one", async () => {
         // An older version left a database with only its outbox and one change.
         const name = "fsm_day:hoot_db:7";
@@ -509,6 +529,20 @@ describe("R85-R88: results of the server", () => {
         await ctl.idle();
         expect(await outbox(ctl)).toEqual([]);
         expect(ctl.state.rejected).toEqual([]);
+    });
+
+    test("a rejected change keeps the name of an order that has left the day", async () => {
+        const {ctl, clock, server} = await startDay();
+        await ctl.answer(102, LINE.Q1(102), "yes");
+        server.orders = server.orders.filter((o) => o.id !== 102);
+        // The day is loaded again before the answer is sent: OS-0102 is gone.
+        await ctl.refreshSnapshot();
+        expect(ctl.data.snapshot.orders.map((o) => o.name)).not.toInclude("OS-0102");
+        await clock.advance(1000);
+        await ctl.idle();
+        expect(ctl.state.rejected.map((r) => [r.order_name, r.message])).toEqual([
+            ["OS-0102", "Esta orden no está asignada a usted."],
+        ]);
     });
 
     test("a rejected change is listed until «Entendido», and does not stop the next ones", async () => {

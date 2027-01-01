@@ -691,11 +691,15 @@ export class DayController {
     }
 
     _newChange(kind, orderId, payload, extra = {}) {
+        const order = (this.data.snapshot?.orders || []).find((o) => o.id === orderId);
         return {
             id: this.platform.randomUUID(),
             seq: 0,
             kind,
             order_id: orderId,
+            // Kept on the phone (not sent) so that a change not applied
+            // still names its order when the order has left the day.
+            order_name: order?.name || "",
             payload,
             device_time: this.nowIso(),
             merge_key: this._mergeKey(kind, orderId, payload),
@@ -816,6 +820,8 @@ export class DayController {
         const orderNames = new Map(
             (this.data.snapshot?.orders || []).map((o) => [o.id, o.name])
         );
+        const orderName = (stored) =>
+            stored.order_name || orderNames.get(stored.order_id) || "";
         await this.keep(() =>
             this.store.transaction(
                 ["outbox", "applied", "blobs", "rejected", "drafts"],
@@ -859,7 +865,7 @@ export class DayController {
                                 await tx.put("rejected", {
                                     id: change.id,
                                     order_id: change.order_id,
-                                    order_name: orderNames.get(change.order_id) || "",
+                                    order_name: orderName(stored),
                                     kind: change.kind,
                                     code: "damaged",
                                     message: this.damagedText({kind: change.kind}),
@@ -875,7 +881,7 @@ export class DayController {
                             await tx.put("rejected", {
                                 id: change.id,
                                 order_id: change.order_id,
-                                order_name: orderNames.get(change.order_id) || "",
+                                order_name: orderName(stored),
                                 kind: change.kind,
                                 code: result.code,
                                 message: result.message,
@@ -1613,6 +1619,11 @@ export class DayController {
     // --- Texts shown by the screen (R81, R89, R90, R93, R94, R97, R85) ----
 
     statusText(state = this.state) {
+        if (state.phase === "loading") {
+            // What the phone holds is not read yet: «Todo enviado» could be
+            // false.
+            return "";
+        }
         const n = state.pendingCount;
         let text;
         if (state.sending) {

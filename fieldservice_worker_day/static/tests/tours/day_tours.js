@@ -220,14 +220,16 @@ function completeOrder() {
  * and on the server's alike.
  */
 function workForAMinute() {
-    return {
-        content: "The work on site takes a minute",
+    // R62: shorter than a minute is «too short» and logs no time. A step
+    // may last at most 60 s, so the minute is two steps of 31 s.
+    return [1, 2].map((half) => ({
+        content: `The work on site takes a minute (${half}/2)`,
         trigger: ".o_fsm_day_timer_action:contains(Pausar)",
-        timeout: 80000,
+        timeout: 45000,
         async run() {
-            await new Promise((resolve) => setTimeout(resolve, 62000));
+            await new Promise((resolve) => setTimeout(resolve, 31000));
         },
-    };
+    }));
 }
 
 function understoodLocation() {
@@ -344,7 +346,7 @@ tours.add("fsm_day_50_normal_day", {
             content: "The material is listed",
             trigger: '.o_fsm_day_material:contains("Filtro de aire 20x25")',
         },
-        workForAMinute(),
+        ...workForAMinute(),
         ...sign("Pedro Almonte"),
         ...completeOrder(),
         status("Todo enviado"),
@@ -730,7 +732,7 @@ tours.add("fsm_day_joined_journey", {
                 }
             },
         },
-        workForAMinute(),
+        ...workForAMinute(),
         unblock(),
         status("Todo enviado"),
         {content: "The photo is sent", trigger: `${Q4}:not(:has(.o_fsm_day_unsent))`},
