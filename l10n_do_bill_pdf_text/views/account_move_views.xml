@@ -35,6 +35,25 @@
                     groups="account.group_account_invoice"
                     invisible="not l10n_do_bill_xml_missing"
                 />
+                <field name="l10n_do_bill_duplicate_found" invisible="1" />
+                <field name="l10n_do_bill_can_rebuild" invisible="1" />
+                <!-- R58 -->
+                <button
+                    name="action_l10n_do_bill_attach_existing"
+                    string="Attach to the existing bill and discard this draft"
+                    type="object"
+                    class="btn-secondary"
+                    groups="account.group_account_invoice"
+                    invisible="not l10n_do_bill_duplicate_found"
+                />
+                <!-- R63.3 -->
+                <button
+                    name="action_l10n_do_bill_rebuild_from_xml"
+                    string="Rebuild from the XML"
+                    type="object"
+                    groups="account.group_account_invoice"
+                    invisible="not l10n_do_bill_can_rebuild"
+                />
                 <!-- R40 -->
                 <button
                     name="action_l10n_do_bill_create_supplier"

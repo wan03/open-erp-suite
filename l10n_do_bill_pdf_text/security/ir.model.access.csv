@@ -14,3 +14,4 @@ access_dgii_check_invoice,l10n_do_bill.dgii_check invoice,model_l10n_do_bill_dgi
 access_confirm_invoice,l10n_do_bill.confirm invoice,model_l10n_do_bill_confirm,account.group_account_invoice,1,1,1,0
 access_dgii_check_wizard_invoice,l10n_do_bill.dgii_check.wizard invoice,model_l10n_do_bill_dgii_check_wizard,account.group_account_invoice,1,1,1,0
 access_settings_invoice,l10n_do_bill.settings invoice,model_l10n_do_bill_settings,account.group_account_invoice,1,1,1,0
+access_document_key_system,l10n_do_bill.document_key system,model_l10n_do_bill_document_key,base.group_system,1,0,0,0

@@ -10,6 +10,7 @@ from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.service.model import PG_CONCURRENCY_EXCEPTIONS_TO_RETRY
 
 from odoo.addons.account.models.account_document_import_mixin import (
     extract_pdf_embedded_files,
@@ -299,6 +300,10 @@ class L10nDoBillReading(models.Model):
         try:
             with self.env.cr.savepoint():
                 self._l10n_do_bill_read()
+        except PG_CONCURRENCY_EXCEPTIONS_TO_RETRY:
+            # R57: another transaction handled the same key or file; Odoo
+            # retries the whole transaction with a fresh snapshot.
+            raise
         except Exception:
             _logger.exception("Reading %s failed", self.id)
             self._l10n_do_bill_fail("unreadable_file")
@@ -335,6 +340,8 @@ class L10nDoBillReading(models.Model):
     def _l10n_do_bill_read(self):
         """R14-R16, then the values (section D and E) and the bill (G)."""
         self.ensure_one()
+        if self._l10n_do_bill_same_file():
+            return
         raw = self.sudo().attachment_id.raw or b""
         limit = self._l10n_do_bill_param("max_file_mib")
         if len(raw) > limit * MIB:
@@ -386,6 +393,9 @@ class L10nDoBillReading(models.Model):
         if reason:
             self._l10n_do_bill_refuse(reason)
             self._l10n_do_bill_sync_checks()
+            return
+        # R56: the document may already be booked or received.
+        if not self._l10n_do_bill_place():
             return
         self._l10n_do_bill_build_read_bill()
 
@@ -521,8 +531,29 @@ class L10nDoBillReading(models.Model):
             by_source, rates
         )
         rows = []
+        # Answer to #318 question 6: "Read again" keeps every value a person
+        # edited or confirmed, and shows the newly read value beside it.
+        kept = {record.key: record for record in self.sudo().value_ids}
         for sequence, key in enumerate(self._l10n_do_bill_keys(), start=1):
             item = current.get(key) or {}
+            found = [
+                {
+                    "value": other["value"],
+                    "source": other["source"],
+                    "confidence": other["confidence"],
+                    "detail_code": other.get("detail_code"),
+                    "detail_params": other.get("detail_params"),
+                }
+                for other in ([item] if item.get("value") else [])
+                + alternatives.get(key, [])
+            ]
+            if key in kept:
+                record = kept[key]
+                earlier = [
+                    other for other in record.alternatives or [] if other not in found
+                ]
+                record.write({"alternatives": found + earlier or False})
+                continue
             rows.append(
                 {
                     "reading_id": self.id,
@@ -533,16 +564,7 @@ class L10nDoBillReading(models.Model):
                     "confidence": item.get("confidence") or False,
                     "detail_code": item.get("detail_code") or False,
                     "detail_params": item.get("detail_params") or False,
-                    "alternatives": [
-                        {
-                            "value": other["value"],
-                            "source": other["source"],
-                            "confidence": other["confidence"],
-                            "detail_code": other.get("detail_code"),
-                            "detail_params": other.get("detail_params"),
-                        }
-                        for other in alternatives.get(key, [])
-                    ]
+                    "alternatives": (found[1:] if item.get("value") else found)
                     or False,
                 }
             )
@@ -665,10 +687,11 @@ class L10nDoBillReading(models.Model):
             )
         return move
 
-    def _l10n_do_bill_attach(self, move):
+    def _l10n_do_bill_attach(self, move, main=True):
         """R39: the file on the bill, as its main attachment (the side preview
         shows it). An attachment with the same bytes already on the bill (the
-        e-mail's, the chatter's) is used as it is."""
+        e-mail's, the chatter's) is used as it is. With `main` False (R56),
+        the bill's main attachment stays."""
         self.ensure_one()
         Attachment = self.env["ir.attachment"].sudo()
         existing = Attachment.search(
@@ -692,7 +715,8 @@ class L10nDoBillReading(models.Model):
                     "company_id": move.company_id.id,
                 }
             )
-        move.sudo().message_main_attachment_id = same
+        if main:
+            move.sudo().message_main_attachment_id = same
         return same
 
     def _l10n_do_bill_plain_bill(self):
@@ -719,6 +743,14 @@ class L10nDoBillReading(models.Model):
         move._message_log(body=self._l10n_do_bill_note(move.env))
         move._l10n_do_bill_autopost_skipped()
         self._l10n_do_bill_sync_checks()
+        others = self._l10n_do_bill_possible_duplicates()
+        if others:
+            # R60: listed, never attached automatically.
+            self._l10n_do_bill_add_check(
+                "possible_duplicate",
+                "warning",
+                {"number": self._l10n_do_bill_fiscal(), "bill_ids": others.ids},
+            )
         return move
 
     def _l10n_do_bill_note(self, env):
@@ -773,9 +805,12 @@ class L10nDoBillReading(models.Model):
         return True
 
     def _l10n_do_bill_reset(self):
-        """What a new reading of the same file replaces: its values and the
-        checks found on it."""
-        self.sudo().value_ids.unlink()
+        """What a new reading of the same file replaces: the values no person
+        edited or confirmed (answer to #318 question 6), and the checks found
+        on it."""
+        self.sudo().value_ids.filtered(
+            lambda value: value.state not in ("confirmed", "edited")
+        ).unlink()
         self.sudo().check_ids.unlink()
         self.sudo().write(
             {
@@ -912,7 +947,14 @@ class L10nDoBillReading(models.Model):
                 for move_id in term[2]
             ]
         )
-        invoices = community | readings.bill_id
+        # R56: the bills the files were attached to, and the earlier
+        # reading's bill of a repeated file.
+        invoices = (
+            community
+            | readings.bill_id
+            | readings.filtered(lambda r: r.state == "attached").existing_bill_ids
+            | readings.filtered(lambda r: r.state == "repeated").earlier_bill_id
+        )
         action = dict(action, domain=[("id", "in", invoices.ids)])
         action.pop("res_id", None)
         if len(invoices) == 1:

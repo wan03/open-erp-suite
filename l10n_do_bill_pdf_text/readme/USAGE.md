@@ -20,3 +20,19 @@ DGII's page" shows the link or the lookup hint and records what you saw; the rec
 cannot be changed afterwards. "Ask the supplier for the XML" opens an e-mail to the
 supplier. Automatic posting and posting by a scheduled action never apply to a read
 bill.
+
+One document, one bill:
+
+- the same file read again (by hand and by e-mail, or twice in one upload) is marked
+  "Same file already read" and points to the first reading;
+- a document whose supplier RNC and fiscal number are already on a bill (draft or
+  posted) is attached to that bill, with a note when its amounts differ; when several
+  bills have them, the file is refused and the bills are listed;
+- when a person's correction makes a draft match a booked document, the draft shows the
+  error "already booked" and offers "Attach to the existing bill and discard this
+  draft";
+- the XML of an e-CF wins: when it arrives after the PDF, the read draft is rebuilt from
+  it (same bill, the PDF stays its main attachment, a note lists what a person had
+  changed); a posted read bill is linked to the XML without changes, and "Rebuild from
+  the XML" resets it to draft and rebuilds it. When the XML came first, the PDF is
+  attached to its bill.

@@ -30,6 +30,13 @@
                         invisible="state not in ('failed', 'nothing_read', 'to_review') or content_purged"
                     />
                     <button
+                        name="action_l10n_do_bill_attach_existing"
+                        string="Attach to the existing bill and discard this draft"
+                        type="object"
+                        groups="account.group_account_invoice"
+                        invisible="not has_duplicate"
+                    />
+                    <button
                         name="action_open_bill"
                         string="Open the bill"
                         type="object"
@@ -58,6 +65,17 @@
                             <field name="sender" invisible="not sender" />
                             <field name="subject" invisible="not subject" />
                             <field name="bill_id" />
+                            <field name="has_duplicate" invisible="1" />
+                            <field
+                                name="earlier_reading_id"
+                                invisible="not earlier_reading_id"
+                            />
+                            <field
+                                name="existing_bill_ids"
+                                widget="many2many_tags"
+                                invisible="not existing_bill_ids"
+                            />
+                            <field name="received_id" invisible="not received_id" />
                             <field
                                 name="company_id"
                                 groups="base.group_multi_company"

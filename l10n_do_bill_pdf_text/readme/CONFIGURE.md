@@ -1,6 +1,6 @@
 Accounting managers switch reading on per company, in the company's accounting settings:
-"Read vendor bills from PDF files". It is off by default and should stay off in
-production until the duplicate checks of the next step are in (see the description).
+"Read vendor bills from PDF files". It is off by default: the business decides when to
+turn it on.
 
 Beside the switch are the default kind of purchase (services unless changed), the preset
 values that come from published rules (ITBIS rates, fiscal types that do not expire),

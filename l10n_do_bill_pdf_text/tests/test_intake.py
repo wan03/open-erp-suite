@@ -115,7 +115,9 @@ class TestIntake(BillReadingCommon):
         stay queued, the upload opens its readings, the scheduled action reads
         them and the uploader gets readings_done."""
         self.set_param("inline_files", 1)
-        action, readings = self.upload_files([self.file("B01"), self.file("B01-MIXED")])
+        action, readings = self.upload_files(
+            [self.file("B01"), self.renumbered("B01-MIXED", "B0100000126")]
+        )
         self.assertEqual(readings.mapped("state"), ["to_review", "queued"])
         self.assertEqual(action["res_model"], "l10n_do_bill.reading")
         self.assertEqual(self.Reading.sudo().search(action["domain"]), readings)
@@ -216,7 +218,7 @@ class TestIntake(BillReadingCommon):
                     f"import sys; sys.path.insert(0, {TOOLS!r}); import child; "
                     f"child.install_guard(); {attempt}"
                 )
-                result = subprocess.run(  # noqa: S603
+                result = subprocess.run(
                     [sys.executable, "-I", "-c", code],
                     capture_output=True,
                     check=False,
@@ -238,7 +240,9 @@ class TestIntake(BillReadingCommon):
         """Test 24, R9, R12.2: an e-mail's files are read in the background; the
         first reading that needs a bill is built into the e-mail draft, the
         next gets its own draft."""
-        moves = self.deliver_mail([self.file("B01"), self.file("B01-MIXED")])
+        moves = self.deliver_mail(
+            [self.file("B01"), self.renumbered("B01-MIXED", "B0100000126")]
+        )
         self.assertEqual(len(moves), 1, "only the e-mail draft")
         draft = moves
         readings = (

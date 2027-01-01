@@ -169,6 +169,8 @@ class TestConfirm(BillCommon):
         self.assertFalse(closed.is_open)
         self.assertEqual(closed.closed_by_id, self.luis)
 
+        # B01-TOTAL has the same supplier and NCF (R56: one bill per document).
+        bill.unlink()
         reading, bill = self.upload("B01-TOTAL")
         self.assertEqual(
             self.open_checks(reading)["total_mismatch"].message,

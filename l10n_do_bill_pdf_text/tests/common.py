@@ -158,6 +158,14 @@ class BillReadingCommon(ImportCommon):
         """The text lines of a fixture of Appendix B."""
         return list(make_fixtures.TEXT_FIXTURES[key][1])
 
+    def renumbered(self, key, number, name=None):
+        """(file name, bytes) of a fixture with another NCF than B0100000123:
+        B01's variants share its NCF, and one document gives one bill (R56)."""
+        lines = [
+            line.replace("B0100000123", number) for line in self.fixture_lines(key)
+        ]
+        return (name or self.fx_names[key], make_fixtures.text_pdf(lines))
+
     def upload(self, key, **options):
         """Upload one fixture; returns (reading, bill)."""
         _action, readings = self.upload_files([self.file(key)], **options)

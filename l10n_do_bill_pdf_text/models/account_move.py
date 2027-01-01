@@ -1,10 +1,11 @@
 """Where the module plugs into Community import (spec R6-R13), and the read
-bill: its tab, banner, edits, posting gate and actions (R36-R49)."""
+bill: its tab, banner, edits, posting gate and actions (R36-R49); the read bill
+when the XML arrives (R58, R62-R63) and the import's duplicate rule (R62.4)."""
 
 from markupsafe import Markup, escape
 
 from odoo import Command, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 from ..const import READ_BILL_STATES
 from ..tools import texts, values
@@ -486,6 +487,131 @@ class AccountMove(models.Model):
         self.partner_id = partner
         return True
 
+    # R58: the draft offers to attach its file to the booked document.
+    l10n_do_bill_duplicate_found = fields.Boolean(
+        string="Already booked", compute="_compute_l10n_do_bill_xml_actions"
+    )
+    # R63.3
+    l10n_do_bill_can_rebuild = fields.Boolean(
+        string="Can be rebuilt from the XML",
+        compute="_compute_l10n_do_bill_xml_actions",
+    )
+
+    @api.depends(
+        "state",
+        "l10n_do_bill_reading_id.state",
+        "l10n_do_bill_check_ids.is_open",
+        "l10n_do_ecf_rcv_received_id",
+    )
+    def _compute_l10n_do_bill_xml_actions(self):
+        for move in self:
+            reading = move.l10n_do_bill_reading_id
+            move.l10n_do_bill_duplicate_found = bool(
+                move.state == "draft"
+                and move.l10n_do_bill_is_read
+                and move.l10n_do_bill_check_ids.filtered(
+                    lambda c: c.is_open and c.code == "duplicate_found"
+                )
+            )
+            move.l10n_do_bill_can_rebuild = bool(
+                move.state == "posted"
+                and reading.state == "superseded"
+                and move.l10n_do_ecf_rcv_received_id
+            )
+
+    # ------------------------------------------------------------------
+    # R62.1: the receiver builds into the read draft
+    # ------------------------------------------------------------------
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        # EXTENDS account (R62.1): while a received e-CF is built into a read
+        # draft, the bill the receiver creates is that draft, rebuilt.
+        into = self.env.context.get("l10n_do_bill_into_move_id")
+        if (
+            into
+            and len(vals_list) == 1
+            and vals_list[0].get("l10n_do_ecf_rcv_received_id")
+        ):
+            move = self.browse(into).exists()
+            if move and move.state == "draft":
+                return move._l10n_do_bill_rebuild_with(vals_list[0])
+        return super().create(vals_list)
+
+    def _l10n_do_bill_rebuild_with(self, vals):
+        """R62.1: header, lines, taxes and 606 data from the XML replace the
+        read values; the bill keeps its id and its journal."""
+        self.ensure_one()
+        vals = dict(vals)
+        for name in ("company_id", "journal_id"):
+            vals.pop(name, None)
+        lines = vals.pop("invoice_line_ids", [])
+        reset = {
+            "reversed_entry_id": False,
+            "l10n_do_dgii_modified_fiscal_number": False,
+            "l10n_do_bill_lines_changed": False,
+        }
+        if "debit_origin_id" in self._fields:
+            reset["debit_origin_id"] = False
+        building = self.with_context(
+            l10n_do_bill_building=True,
+            l10n_do_ecf_rcv_no_recheck=True,
+            l10n_do_bill_into_move_id=False,
+        )
+        old = self.invoice_line_ids
+        building.write(
+            {
+                **reset,
+                **vals,
+                "invoice_line_ids": [Command.unlink(line.id) for line in old] + lines,
+            }
+        )
+        return self
+
+    # ------------------------------------------------------------------
+    # R58, R63.3: actions
+    # ------------------------------------------------------------------
+
+    def action_l10n_do_bill_attach_existing(self):
+        """R58: "Attach to the existing bill and discard this draft"."""
+        reading = self._l10n_do_bill_reading()
+        return reading.action_l10n_do_bill_attach_existing()
+
+    def action_l10n_do_bill_rebuild_from_xml(self):
+        """R63.3: "Rebuild from the XML", for invoicing users."""
+        self.ensure_one()
+        if not self.env.user.has_group("account.group_account_invoice"):
+            raise AccessError(
+                self.env._("Only invoicing users can rebuild a bill from its XML.")
+            )
+        self.check_access("write")
+        self.env["l10n_do_ecf.received"]._l10n_do_bill_rebuild(self)
+        return True
+
+    # ------------------------------------------------------------------
+    # R62.4: a read bill is not a hand-typed bill for import R21
+    # ------------------------------------------------------------------
+
+    @api.model
+    def _l10n_do_ecf_imp_manual_bills(self, company, rnc, number, states=None):
+        # EXTENDS l10n_do_ecf_receiver_import (R62.4): for the refusal
+        # duplicate_manual_bill (import R21, the only caller that passes
+        # `states`), read bills are left out: the import goes on and the
+        # receiver builds into them (R62, R63). References of notes (import
+        # R32, R42 here) still find them.
+        bills = super()._l10n_do_ecf_imp_manual_bills(company, rnc, number, states)
+        if states is None or not self.env.context.get("l10n_do_bill_import"):
+            return bills
+        return bills.filtered(
+            lambda m: m.l10n_do_bill_reading_id.state not in READ_BILL_STATES
+        )
+
+    def _l10n_do_ecf_imp_decode(self, invoice, file_data, new=False):
+        # EXTENDS l10n_do_ecf_receiver_import (R62.4): an e-CF posted on a bill
+        return super(
+            AccountMove, self.with_context(l10n_do_bill_import=True)
+        )._l10n_do_ecf_imp_decode(invoice, file_data, new)
+
 
 # R46.3: bill fields that are values.
 EDITED_FIELDS = (
@@ -496,3 +622,13 @@ EDITED_FIELDS = (
     "invoice_date_due",
     "currency_id",
 )
+
+
+class L10nDoEcfImportBatch(models.Model):
+    _inherit = "l10n_do_ecf.import.batch"
+
+    def _l10n_do_ecf_imp_importer(self):
+        # EXTENDS l10n_do_ecf_receiver_import (R62.4): uploads and e-mails
+        return super(
+            L10nDoEcfImportBatch, self.with_context(l10n_do_bill_import=True)
+        )._l10n_do_ecf_imp_importer()

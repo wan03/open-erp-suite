@@ -62,6 +62,8 @@ class TestDgii(BillCommon):
         self.assertIn('rel="noopener noreferrer"', dialog.link_html)
         self.assertIn('target="_blank"', dialog.link_html)
 
+        # The same e-NCF again: one bill per document (R56).
+        bill.unlink()
         _reading, bill = self.upload("E31-TEXT3960")
         dialog = self.dialog(bill)
         self.assertFalse(dialog.url)

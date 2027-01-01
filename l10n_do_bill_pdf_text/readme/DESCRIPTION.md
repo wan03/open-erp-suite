@@ -9,6 +9,9 @@ value came from, and lists what is missing or does not add up. A value that was 
 only a suggestion until a person confirms it, and the module never posts a bill by
 itself: not on upload, not in bulk and not from a scheduled action.
 
-**Status: switched off by default.** The duplicate checks and the rule that an e-CF's
-XML wins over its PDF come in a later step of this module. Until that step is merged,
-leave the switch "Read vendor bills from PDF files" off on production companies.
+One document gives one bill. A file already read is not read twice; a document already
+booked (the same supplier RNC and fiscal number) gets the file attached instead of a
+second draft; and when the e-CF's XML arrives, before or after its PDF, there is still
+one bill and the XML's data win.
+
+The module is switched off by default: each company's accounting manager turns it on.

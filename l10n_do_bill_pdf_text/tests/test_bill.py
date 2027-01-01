@@ -217,6 +217,9 @@ class TestBill(BillCommon):
         reading, refund = self.upload("B04")
         self.assertIn("reference_not_found", self.open_checks(reading))
         self.assertEqual(refund.move_type, "in_refund")
+        # One bill per document (R56): the first note goes before the same
+        # file is read again.
+        refund.unlink()
         original = self.env["account.move"].create(
             {
                 "move_type": "in_invoice",
@@ -267,6 +270,8 @@ class TestBill(BillCommon):
         self.assertFalse(
             [c for c in self.open_checks(reading).values() if c.severity != "info"]
         )
+        # B01-16 has the same supplier and NCF (R56: one bill per document).
+        bill.unlink()
         reading, bill = self.upload("B01-16")
         self.assertEqual(
             [(line[1], line[2]) for line in self.lines(bill)],
@@ -299,7 +304,9 @@ class TestBill(BillCommon):
             )
 
         self.assertEqual(len(activities()), 1)
-        self.upload("B02")
+        # Another consumer invoice (another NCF: the same one would be the
+        # same document, R56).
+        self.upload_lines(self.b02_lines("B0200000457"))
         self.assertEqual(len(activities()), 1)
 
         self.set_s1("cost")
@@ -316,14 +323,19 @@ class TestBill(BillCommon):
         self.assertNotIn("bill_differs", checks)
 
         self.set_s1("credit")
-        reading, bill = self.upload("B02")
+        reading, bill = self.upload_lines(self.b02_lines("B0200000458"))
         self.assertEqual(bill.invoice_line_ids.tax_ids, self.tax_18_purch)
 
         self.set_s1("refuse")
-        reading, bill = self.upload("B02")
+        reading, bill = self.upload_lines(self.b02_lines("B0200000459"))
         self.assertEqual(reading.state, "refused")
         self.assertEqual(reading.reason_code, "consumer_refused")
         self.assertFalse(bill)
+
+    def b02_lines(self, number):
+        return [
+            line.replace("B0200000456", number) for line in self.fixture_lines("B02")
+        ]
 
     def test_13_nothing_to_read_is_hand_typed(self):
         """Test 13, posting: a bill with nothing read is a hand-typed bill;

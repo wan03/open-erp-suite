@@ -8,3 +8,5 @@ from . import test_confirm
 from . import test_settings
 from . import test_dgii
 from . import test_tours
+from . import test_duplicates
+from . import test_xml

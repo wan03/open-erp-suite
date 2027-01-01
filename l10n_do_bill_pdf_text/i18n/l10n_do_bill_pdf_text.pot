@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 02:05+0000\n"
-"PO-Revision-Date: 2027-01-01 02:05+0000\n"
+"POT-Creation-Date: 2027-01-01 03:00+0000\n"
+"PO-Revision-Date: 2027-01-01 03:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -18,13 +18,37 @@ msgstr ""
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+msgid "%(field)s (PDF %(pdf)s; XML %(xml)s)"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_ecf_received.py:0
+msgid "%(field)s: %(value)s (XML %(xml)s)"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "%(figure)s: bill %(bill)s, document %(document)s"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_reading_bill.py:0
+msgid "%(file)s was attached to this bill; its amounts differ: %(figures)s"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "%(itbis)s = %(rate)s %% of %(base)s"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_ecf_received.py:0
+msgid "%(label)s (%(account)s, %(amount)s)"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -166,6 +190,13 @@ msgid "Activity Type Icon"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_account_bank_statement_line__l10n_do_bill_duplicate_found
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_account_move__l10n_do_bill_duplicate_found
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__has_duplicate
+msgid "Already booked"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
 #: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_ecf_import_settings_form
 msgid ""
 "Also applies to consumer invoices read from PDF files or photos (B02 and "
@@ -184,6 +215,12 @@ msgid "An ITBIS rate is between 1 and 99."
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.constraint,message:l10n_do_bill_pdf_text.constraint_l10n_do_bill_reading_key_unique
+msgid ""
+"Another read document to review already has this supplier and fiscal number."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
 #: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_layout_form
 #: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_layout_search
 msgid "Archived"
@@ -194,6 +231,12 @@ msgstr ""
 #: code:addons/l10n_do_bill_pdf_text/models/account_move.py:0
 #: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_move_form_l10n_do_bill_pdf_text
 msgid "Ask the supplier for the XML"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_reading_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_move_form_l10n_do_bill_pdf_text
+msgid "Attach to the existing bill and discard this draft"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -230,6 +273,11 @@ msgid "Bill"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__earlier_bill_id
+msgid "Bill of the earlier reading"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_itbis_rate__indicator
 msgid "Billing indicator"
 msgstr ""
@@ -257,6 +305,12 @@ msgid "Can Edit"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_account_bank_statement_line__l10n_do_bill_can_rebuild
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_account_move__l10n_do_bill_can_rebuild
+msgid "Can be rebuilt from the XML"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
 #: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_confirm_form
 msgid "Cancel"
 msgstr ""
@@ -271,6 +325,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__changed_by_id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_setting_log__user_id
 msgid "Changed by"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_account_move_line__l10n_do_bill_line_changed
+msgid "Changed by a person"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -372,6 +431,7 @@ msgstr ""
 
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_dgii_check__company_id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_document_key__company_id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_itbis_rate__company_id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__company_id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__company_id
@@ -622,6 +682,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_confirm__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_dgii_check__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_dgii_check_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_document_key__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_itbis_rate__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__display_name
@@ -631,6 +692,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_setting_log__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_settings__display_name
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_ecf_import_batch__display_name
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_ecf_received__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_res_company__display_name
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_res_config_settings__display_name
 msgid "Display Name"
@@ -640,6 +703,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_settings__p2_expired__block
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__res_company__l10n_do_bill_p2_expired__block
 msgid "Do not post documents issued after their expiry"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model,name:l10n_do_bill_pdf_text.model_l10n_do_bill_document_key
+msgid "Document key of a bill (lock row)"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -666,6 +734,11 @@ msgstr ""
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__email_move_id
 msgid "E-mail draft"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__earlier_reading_id
+msgid "Earlier reading"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -717,6 +790,11 @@ msgid "Existing contact"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__existing_bill_ids
+msgid "Existing documents"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_res_company__l10n_do_bill_p2_expired_at
 msgid "Expired NCF setting chosen at"
 msgstr ""
@@ -752,6 +830,11 @@ msgid ""
 "Files uploaded on the vendor bills, e-mailed to a purchase journal or posted"
 " on an empty draft bill are read on this server, and the values found are "
 "proposed for a person to confirm."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_document_key__fiscal_number
+msgid "Fiscal Number"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -858,6 +941,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_confirm__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_dgii_check__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_dgii_check_wizard__id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_document_key__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_itbis_rate__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_layout_rule__id
@@ -867,6 +951,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_setting_log__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_settings__id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_ecf_import_batch__id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_ecf_received__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_res_company__id
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_res_config_settings__id
 msgid "ID"
@@ -968,6 +1054,16 @@ msgstr ""
 #. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading_value__key
 msgid "Key"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__key_fiscal
+msgid "Key: fiscal number"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__key_rnc
+msgid "Key: supplier RNC"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -1315,9 +1411,26 @@ msgid "Old Value"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.constraint,message:l10n_do_bill_pdf_text.constraint_l10n_do_bill_document_key_key_unique
+msgid "One row per document key."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_reading_bill.py:0
+msgid "Only a draft can be discarded."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/models/res_company.py:0
 msgid "Only an accounting manager can change these settings."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_reading_bill.py:0
+msgid "Only invoicing users can attach a document."
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -1330,6 +1443,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_reading_bill.py:0
 msgid "Only invoicing users can confirm values."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/account_move.py:0
+msgid "Only invoicing users can rebuild a bill from its XML."
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -1364,6 +1483,12 @@ msgstr ""
 #. module: l10n_do_bill_pdf_text
 #: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_reading_form
 msgid "Open the bill"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+msgid "Other bills have the fiscal number %(number)s: %(bills)s"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -1540,6 +1665,11 @@ msgid "Read documents are kept and cannot be deleted."
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_ecf_received__l10n_do_bill_attachment_ids
+msgid "Read files waiting for the bill"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_reading.py:0
 msgid ""
@@ -1632,12 +1762,23 @@ msgstr ""
 
 #. module: l10n_do_bill_pdf_text
 #: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_move_form_l10n_do_bill_pdf_text
+msgid "Rebuild from the XML"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_move_form_l10n_do_bill_pdf_text
 msgid "Rebuild lines from values"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
 #: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_reading_list
 msgid "Received"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model,name:l10n_do_bill_pdf_text.model_l10n_do_ecf_received
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_reading__received_id
+msgid "Received e-CF"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -1693,6 +1834,12 @@ msgstr ""
 #. module: l10n_do_bill_pdf_text
 #: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_reading_search
 msgid "Refused or failed"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_ecf_received.py:0
+msgid "Remove the payments of %s before rebuilding it from the XML."
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -1794,6 +1941,12 @@ msgid "Settings of vendor bill reading"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+msgid "Several bills already have %(number)s of this supplier: %(bills)s"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_reading__reason_code__duplicate_several
 msgid "Several bills already have it"
 msgstr ""
@@ -1874,6 +2027,7 @@ msgstr ""
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_document_key__supplier_rnc
 msgid "Supplier RNC"
 msgstr ""
 
@@ -1968,6 +2122,13 @@ msgstr ""
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+msgid ""
+"The PDF and the received XML differ: %(fields)s. The XML's data are used."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "The PDF is password-protected and could not be read."
 msgstr ""
 
@@ -2031,6 +2192,27 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_reading.py:0
 msgid "The bill of %s is no longer a draft."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_ecf_received.py:0
+msgid "The bill of e-CF %s could not be rebuilt."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_ecf_received.py:0
+msgid "The bill of e-CF %s needs review."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_ecf_received.py:0
+msgid ""
+"The bill was rebuilt from the XML of e-CF %(encf)s. Values a person had "
+"confirmed that differ from the XML: %(values)s. Lines changed by a person: "
+"%(lines)s"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -2227,6 +2409,13 @@ msgstr ""
 
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+msgid ""
+"The security code of the PDF (%(pdf)s) differs from the XML's (%(xml)s)."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_reading_bill.py:0
 msgid "The setting \"%(setting)s\" was applied to this draft."
 msgstr ""
@@ -2295,6 +2484,12 @@ msgstr ""
 
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_ecf_received.py:0
+msgid "This bill was not linked to its XML after being read."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/models/account_move.py:0
 msgid "This bill was not read from a document."
 msgstr ""
@@ -2302,7 +2497,27 @@ msgstr ""
 #. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_reading_bill.py:0
+msgid "This document cannot be attached anymore."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_reading_bill.py:0
 msgid "This document has no value %s."
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
+msgid "This document is already booked: %(documents)s"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_bill_reading_bill.py:0
+msgid ""
+"This document matches no other document, or several; attach its file by "
+"hand."
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -2347,6 +2562,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 msgid "Untaxed amount"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_document_key__touches
+msgid "Updates"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
@@ -2513,6 +2733,11 @@ msgid "e-CF XML"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text
+#: model:ir.model,name:l10n_do_bill_pdf_text.model_l10n_do_ecf_import_batch
+msgid "e-CF import"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
 #. odoo-python
 #: code:addons/l10n_do_bill_pdf_text/tools/texts.py:0
 #: model:ir.model.fields,field_description:l10n_do_bill_pdf_text.field_l10n_do_bill_settings__p1_printout
@@ -2520,6 +2745,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_do_bill_pdf_text.selection__l10n_do_bill_setting_log__setting__p1_printout
 #: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text.view_l10n_do_bill_settings_form
 msgid "e-CF printouts whose XML has not arrived"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text/models/l10n_do_ecf_received.py:0
+msgid "none"
 msgstr ""
 
 #. module: l10n_do_bill_pdf_text

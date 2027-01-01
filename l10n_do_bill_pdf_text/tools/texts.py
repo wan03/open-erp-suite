@@ -168,6 +168,51 @@ def figures(env, rows):
     )
 
 
+def bill_names(env, ids):
+    """Bills named in a check, as the reader sees them."""
+    moves = env["account.move"].sudo().browse(ids or []).exists()
+    return ", ".join(moves.mapped("display_name"))
+
+
+def documents(env, params):
+    """duplicate_found: the bills, and the received e-CF without a bill."""
+    names = [bill_names(env, params.get("bill_ids"))]
+    names += [
+        source_detail(env, "xml", {"encf": encf}) for encf in params.get("encfs") or []
+    ]
+    return ", ".join(name for name in names if name)
+
+
+def xml_fields(env, rows):
+    """pdf_differs_from_xml: each field with both values."""
+    return "; ".join(
+        env._(
+            "%(field)s (PDF %(pdf)s; XML %(xml)s)",
+            field=value_label(env, key),
+            pdf=shown_value(key, pdf),
+            xml=shown_value(key, xml),
+        )
+        for key, pdf, xml in rows
+    )
+
+
+def shown_value(key, value):
+    """A canonical value as messages show it (dates dd/mm/yyyy, amounts with
+    two decimals)."""
+    if not value:
+        return "-"
+    if key in ("invoice_date", "ncf_expiry", "due_date"):
+        return day(value)
+    if key.startswith(("taxable_", "itbis_")) or key in (
+        "exempt",
+        "tip",
+        "other_taxes",
+        "total",
+    ):
+        return amount(value)
+    return str(value)
+
+
 def layout_error(env, captured, error):
     """layout_rule_failed's %(error)s: the text a rule captured and could not
     read, or the error of the expression."""
@@ -292,6 +337,29 @@ def check_text(env, code, params=None):
             setting=setting_name(env, get("setting", "")),
         ),
         "xml_missing": lambda: env._("The XML of this e-CF has not been received."),
+        "possible_duplicate": lambda: env._(
+            "Other bills have the fiscal number %(number)s: %(bills)s",
+            number=get("number", ""),
+            bills=bill_names(env, get("bill_ids")),
+        ),
+        "duplicate_found": lambda: env._(
+            "This document is already booked: %(documents)s",
+            documents=documents(env, params),
+        ),
+        "duplicate_several": lambda: env._(
+            "Several bills already have %(number)s of this supplier: %(bills)s",
+            number=get("number", ""),
+            bills=bill_names(env, get("bill_ids")),
+        ),
+        "pdf_differs_from_xml": lambda: env._(
+            "The PDF and the received XML differ: %(fields)s. The XML's data are used.",
+            fields=xml_fields(env, get("fields") or []),
+        ),
+        "security_code_differs": lambda: env._(
+            "The security code of the PDF (%(pdf)s) differs from the XML's (%(xml)s).",
+            pdf=get("pdf", ""),
+            xml=get("xml", ""),
+        ),
         "consumer_refused": lambda: env._(
             "The company chose not to book consumer invoices (B02 or type 32)."
         ),

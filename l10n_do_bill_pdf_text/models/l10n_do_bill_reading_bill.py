@@ -1,11 +1,16 @@
 """The draft bill built from a reading, its checks, confirmation and the
-posting gate (spec R11, R36, R39-R54)."""
+posting gate (spec R11, R36, R39-R54); duplicates: the document key, the lock,
+the outcomes at intake and the late detection (section K, R55-R60), and the
+XML values of section L."""
 
 import pytz
 
-from odoo import Command, fields, models
-from odoo.exceptions import UserError
+from odoo import Command, api, fields, models
+from odoo.exceptions import AccessError, UserError
 from odoo.tools import SQL
+
+from odoo.addons.l10n_do_ecf_receiver.const import DGII_TO_ISO_CURRENCY
+from odoo.addons.l10n_do_ecf_receiver.tools.xmlcheck import text as xml_text
 
 from ..const import (
     BUYER_ISSUED_TYPES,
@@ -13,9 +18,11 @@ from ..const import (
     CREDIT_FISCAL_TYPES,
     ITBIS_TOLERANCE,
     KEY_TYPES,
+    READ_BILL_STATES,
     TOTAL_TOLERANCE,
 )
 from ..tools import textrules, texts, values
+from .l10n_do_bill_document_key import lock_number, touch_key
 
 GOODS_PRODUCT = "l10n_do_ecf_receiver.product_goods_received"
 COST_TAXES = {"goods": "tax_18_property_cost", "services": "tax_18_serv_cost"}
@@ -24,6 +31,11 @@ EXEMPT_INDICATOR = "4"
 # Values a person need not confirm: they are not used by the bill (R18).
 NOT_USED_BY_THE_BILL = ("supplier_name",)
 TIMEZONE = "America/Santo_Domingo"
+PURCHASE_TYPES = ("in_invoice", "in_refund", "in_receipt")
+# R56.2: verdicts of a received e-CF that count (not_received is ignored).
+RECEIVED_VERDICTS = ("received", "imported", "unanswered")
+# The lock row of a file's bytes (R56.1) uses this in place of an RNC.
+FILE_KEY = "file"
 
 
 class L10nDoBillReading(models.Model):
@@ -351,6 +363,9 @@ class L10nDoBillReading(models.Model):
         self._l10n_do_bill_amount_checks(add)
         if self.bill_id:
             self._l10n_do_bill_bill_checks(add)
+        if self.state in ("to_review", "confirmed"):
+            # R58: late detection, each time a value or the bill is saved.
+            self._l10n_do_bill_duplicate_checks(add)
         return wanted
 
     def _l10n_do_bill_value_checks(self, add):
@@ -601,6 +616,7 @@ class L10nDoBillReading(models.Model):
     def _l10n_do_bill_sync_checks(self):
         """R44: raise what holds, close what no longer holds (by the current
         user when a person made the change)."""
+        self._l10n_do_bill_claim_key()
         for reading in self:
             wanted = reading._l10n_do_bill_wanted_checks()
             Check = self.env["l10n_do_bill.reading.check"].sudo()
@@ -609,7 +625,7 @@ class L10nDoBillReading(models.Model):
                 key = (check.code, check.check_key or "")
                 if key in wanted and key not in existing:
                     existing[key] = check
-                elif check.code not in INFO_ONLY:
+                elif check.code not in INFO_ONLY + STICKY:
                     check.write(reading._l10n_do_bill_closing_values())
             for key, (severity, params) in wanted.items():
                 check = existing.get(key)
@@ -934,5 +950,632 @@ class L10nDoBillReading(models.Model):
                 )
             reading._l10n_do_bill_refresh()
 
+    # R55, R59: the key this reading holds. Empty while the key is incomplete,
+    # and when another reading to review or confirmed holds it (R58).
+    key_rnc = fields.Char(string="Key: supplier RNC", readonly=True, index=True)
+    key_fiscal = fields.Char(string="Key: fiscal number", readonly=True)
+    # R56.1
+    earlier_reading_id = fields.Many2one(
+        "l10n_do_bill.reading", string="Earlier reading", readonly=True
+    )
+    earlier_bill_id = fields.Many2one(
+        related="earlier_reading_id.bill_id", string="Bill of the earlier reading"
+    )
+    # R56.2-R56.4, R58: the documents the file was attached to or that hold
+    # the same key.
+    existing_bill_ids = fields.Many2many(
+        "account.move",
+        "l10n_do_bill_reading_existing_move_rel",
+        "reading_id",
+        "move_id",
+        string="Existing documents",
+        readonly=True,
+    )
+    received_id = fields.Many2one(
+        "l10n_do_ecf.received",
+        string="Received e-CF",
+        readonly=True,
+        index="btree_not_null",
+    )
+
+    # R58: the reading offers "Attach to the existing bill and discard this
+    # draft".
+    has_duplicate = fields.Boolean(
+        string="Already booked", compute="_compute_has_duplicate"
+    )
+
+    # R59: two read drafts of one document cannot exist.
+    _key_unique = models.UniqueIndex(
+        "(company_id, key_rnc, key_fiscal) WHERE state IN ('to_review', 'confirmed')",
+        "Another read document to review already has this supplier and fiscal number.",
+    )
+
+    @api.depends("state", "check_ids.is_open", "check_ids.code")
+    def _compute_has_duplicate(self):
+        for reading in self:
+            reading.has_duplicate = bool(
+                reading.state in READ_BILL_STATES
+                and reading.check_ids.filtered(
+                    lambda c: c.is_open and c.code == "duplicate_found"
+                )
+            )
+
+    # ------------------------------------------------------------------
+    # R55, R57: the key and its lock
+    # ------------------------------------------------------------------
+
+    def _l10n_do_bill_key(self):
+        """R55: (supplier RNC digits, normalised fiscal number) when both are
+        known, else None. Values are stored normalised (R18)."""
+        self.ensure_one()
+        rnc = self._l10n_do_bill_get("supplier_rnc")
+        fiscal = self._l10n_do_bill_fiscal()
+        return (rnc, fiscal) if rnc and fiscal else None
+
+    @api.model
+    def _l10n_do_bill_lock(self, company, rnc, fiscal, environment=None):
+        """R57: for an e-NCF the receiver's own lock of (company, environment,
+        supplier RNC, e-NCF) (import R20); otherwise this module's lock. Then
+        the key's row (see l10n_do_bill_document_key)."""
+        if fiscal.startswith("E"):
+            self.env["l10n_do_ecf.received"]._lock_document(
+                company,
+                environment or company.l10n_do_ecf_environment,
+                rnc,
+                fiscal,
+            )
+        else:
+            self.env.cr.execute(
+                SQL(
+                    "SELECT pg_advisory_xact_lock(%s)",
+                    lock_number(company.id, rnc, fiscal),
+                )
+            )
+        touch_key(self.env.cr, company.id, rnc, fiscal)
+
+    def _l10n_do_bill_claim_key(self):
+        """R55, R59: the reading holds its key unless another reading to
+        review or confirmed holds it; that one's bill is then a duplicate
+        (R58)."""
+        for reading in self.sudo():
+            key = (False, False)
+            if reading.state in READ_BILL_STATES:
+                key = reading._l10n_do_bill_key() or key
+            if key[0] and reading._l10n_do_bill_key_holders(*key):
+                key = (False, False)
+            if (reading.key_rnc or False, reading.key_fiscal or False) != key:
+                reading.write({"key_rnc": key[0], "key_fiscal": key[1]})
+
+    def _l10n_do_bill_key_holders(self, rnc, fiscal):
+        self.ensure_one()
+        return self.sudo().search(
+            [
+                ("company_id", "=", self.company_id.id),
+                ("key_rnc", "=", rnc),
+                ("key_fiscal", "=", fiscal),
+                ("state", "in", READ_BILL_STATES),
+                ("id", "!=", self.id),
+            ]
+        )
+
+    # ------------------------------------------------------------------
+    # R56.1: the same file
+    # ------------------------------------------------------------------
+
+    def _l10n_do_bill_same_file(self):
+        """R56.1: a reading of the company with the same bytes, not discarded
+        (nor itself repeated, nor still waiting to be read), makes this one
+        repeated. Returns True when it did."""
+        self.ensure_one()
+        company = self.company_id
+        self.env.cr.execute(
+            SQL(
+                "SELECT pg_advisory_xact_lock(%s)",
+                lock_number(company.id, FILE_KEY, self.sha256),
+            )
+        )
+        touch_key(self.env.cr, company.id, FILE_KEY, self.sha256)
+        earlier = self.sudo().search(
+            [
+                ("company_id", "=", company.id),
+                ("sha256", "=", self.sha256),
+                ("id", "!=", self.id),
+                ("state", "not in", ("queued", "discarded", "repeated")),
+            ],
+            order="id",
+            limit=1,
+        )
+        if not earlier:
+            return False
+        self.sudo().write(
+            {
+                "state": "repeated",
+                "earlier_reading_id": earlier.id,
+                "bill_id": False,
+                "read_at": fields.Datetime.now(),
+            }
+        )
+        return True
+
+    # ------------------------------------------------------------------
+    # R56.2-R56.5: the key at intake
+    # ------------------------------------------------------------------
+
+    def _l10n_do_bill_received(self, rnc, fiscal):
+        """R56.2: the received e-CF record of the company and its current
+        environment with this supplier RNC and e-NCF."""
+        self.ensure_one()
+        if not fiscal.startswith("E"):
+            return self.env["l10n_do_ecf.received"]
+        company = self.company_id
+        return (
+            self.env["l10n_do_ecf.received"]
+            .sudo()
+            .search(
+                [
+                    ("company_id", "=", company.id),
+                    ("environment", "=", company.l10n_do_ecf_environment),
+                    ("supplier_rnc", "=", rnc),
+                    ("encf", "=", fiscal),
+                    ("receipt_state", "in", RECEIVED_VERDICTS),
+                ],
+                order="id",
+            )
+        )
+
+    def _l10n_do_bill_matching_bills(self, rnc, fiscal):
+        """R56.3: vendor bills, credit notes and receipts of the company, draft
+        or posted, whose fiscal number (else ref), normalised, is `fiscal` and
+        whose commercial partner's vat digits are `rnc` (as import R21 and 606
+        R17); and the bills of readings that hold the key. Not the reading's
+        own bill, nor the bill of a read draft that is itself the duplicate
+        (it does not hold its key, R58)."""
+        self.ensure_one()
+        self.env.flush_all()
+        self.env.cr.execute(
+            SQL(
+                """
+                SELECT m.id FROM account_move m
+                  JOIN res_partner p ON p.id = m.commercial_partner_id
+                  LEFT JOIN l10n_do_bill_reading r
+                         ON r.id = m.l10n_do_bill_reading_id
+                 WHERE m.company_id = %(company)s
+                   AND m.move_type IN %(types)s
+                   AND m.state IN ('draft', 'posted')
+                   AND m.id != %(own)s
+                   AND regexp_replace(coalesce(p.vat, ''), '[^0-9]', '', 'g')
+                       = %(rnc)s
+                   AND CASE WHEN coalesce(m.l10n_do_dgii_fiscal_number, '') != ''
+                       THEN upper(regexp_replace(m.l10n_do_dgii_fiscal_number,
+                                                 '[[:space:]-]', '', 'g'))
+                       ELSE upper(regexp_replace(coalesce(m.ref, ''),
+                                                 '[[:space:]-]', '', 'g'))
+                       END = %(fiscal)s
+                   AND NOT (r.id IS NOT NULL AND r.id != %(reading)s
+                            AND r.state IN %(read_states)s AND r.key_rnc IS NULL)
+                UNION
+                SELECT m.id FROM l10n_do_bill_reading r
+                  JOIN account_move m ON m.id = r.bill_id
+                 WHERE r.company_id = %(company)s
+                   AND r.key_rnc = %(rnc)s
+                   AND r.key_fiscal = %(fiscal)s
+                   AND r.state IN %(read_states)s
+                   AND r.id != %(reading)s
+                   AND m.id != %(own)s
+                   AND m.state != 'cancel'
+                """,
+                company=self.company_id.id,
+                types=PURCHASE_TYPES,
+                own=self.bill_id.id or 0,
+                reading=self.id,
+                rnc=rnc,
+                fiscal=fiscal,
+                read_states=READ_BILL_STATES,
+            )
+        )
+        ids = sorted({row[0] for row in self.env.cr.fetchall()})
+        return self.env["account.move"].sudo().browse(ids)
+
+    def _l10n_do_bill_place(self):
+        """R56.2-R56.5 under the lock of R57. Returns True when a new draft is
+        to be built (R56.5)."""
+        self.ensure_one()
+        key = self._l10n_do_bill_key()
+        if not key:
+            return True
+        self._l10n_do_bill_lock(self.company_id, *key)
+        record = self._l10n_do_bill_received(*key)[:1]
+        if record:
+            self._l10n_do_bill_attach_to_received(record)
+            return False
+        bills = self._l10n_do_bill_matching_bills(*key)
+        if len(bills) == 1:
+            self._l10n_do_bill_attach_to_bill(bills)
+            return False
+        if bills:
+            self.sudo().write(
+                {
+                    "state": "refused",
+                    "reason_code": "duplicate_several",
+                    "reason_params": {"number": key[1], "bill_ids": bills.ids},
+                    "existing_bill_ids": [Command.set(bills.ids)],
+                    "bill_id": False,
+                    "read_at": fields.Datetime.now(),
+                }
+            )
+            return False
+        return True
+
+    def _l10n_do_bill_attach_to_bill(self, bill):
+        """R56.3: the file is attached (once), nothing on the bill changes, and
+        the note attached_differs lists amounts that differ."""
+        self.ensure_one()
+        self._l10n_do_bill_attach(bill, main=False)
+        self.sudo().write(
+            {
+                "state": "attached",
+                "existing_bill_ids": [Command.set(bill.ids)],
+                "bill_id": False,
+                "read_at": fields.Datetime.now(),
+            }
+        )
+        rows = self._l10n_do_bill_amounts_differ(bill)
+        if rows:
+            env = self._l10n_do_bill_env()
+            bill.sudo()._message_log(
+                body=env._(
+                    "%(file)s was attached to this bill; its amounts differ: "
+                    "%(figures)s",
+                    file=self.name,
+                    figures=texts.figures(env, rows),
+                )
+            )
+
+    def _l10n_do_bill_amounts_differ(self, bill):
+        """R56.3: untaxed, tax and total of the bill against the values read,
+        beyond 0.05."""
+        found = []
+
+        def add(code, _severity, params=None, key=""):
+            found.extend((params or {}).get("figures") or [])
+
+        self._l10n_do_bill_differs(bill.sudo(), add)
+        return [row for row in found if abs(row[1] - row[2]) > TOTAL_TOLERANCE]
+
+    def _l10n_do_bill_attach_to_received(self, record):
+        """R56.2, R61: the file goes to the received record's bill, or is
+        linked to the record until the receiver builds it; the values are
+        compared with the XML's."""
+        self.ensure_one()
+        bill = record.bill_id
+        values = {
+            "state": "attached",
+            "received_id": record.id,
+            "bill_id": False,
+            "read_at": fields.Datetime.now(),
+        }
+        if bill:
+            self._l10n_do_bill_attach(bill, main=False)
+            values["existing_bill_ids"] = [Command.set(bill.ids)]
+        elif self.attachment_id:
+            record.sudo().l10n_do_bill_attachment_ids = [
+                Command.link(self.attachment_id.id)
+            ]
+        self.sudo().write(values)
+        self._l10n_do_bill_compare_with_xml(record)
+        if bill:
+            self._l10n_do_bill_xml_note(record, bill)
+
+    # ------------------------------------------------------------------
+    # R61, R65: the values against the XML
+    # ------------------------------------------------------------------
+
+    def _l10n_do_bill_xml_values(self, record):
+        """Section L: the values of R18 the received e-CF gives, canonical."""
+        self.ensure_one()
+        record = record.sudo()
+        result = {
+            "supplier_rnc": record.supplier_rnc,
+            "supplier_name": record.supplier_name,
+            "buyer_rnc": record.buyer_rnc,
+            "fiscal_number": record.encf,
+            "invoice_date": record.issue_date.isoformat()
+            if record.issue_date
+            else False,
+            "total": f"{record.total_amount:.2f}" if record.total_text else False,
+            "currency": DGII_TO_ISO_CURRENCY.get(
+                record.currency_code, record.currency_code
+            ),
+            "security_code": record.security_code,
+            "signature_time": record.signed_at_text,
+        }
+        try:
+            root = record._xml_root()
+        except Exception:  # pylint: disable=broad-except
+            root = None
+        if root is not None:
+
+            def amount(path):
+                value = xml_text(root, path)
+                try:
+                    return f"{float(value):.2f}" if value else False
+                except ValueError:
+                    return False
+
+            def day(path):
+                value = xml_text(root, path)
+                parts = value.split("-")
+                if len(parts) == 3 and len(parts[2]) == 4:
+                    return f"{parts[2]}-{parts[1]}-{parts[0]}"
+                return False
+
+            for rate, indicator in self._l10n_do_bill_rate_rows():
+                result[f"taxable_{rate}"] = amount(
+                    f"Encabezado/Totales/MontoGravadoI{indicator}"
+                )
+                result[f"itbis_{rate}"] = amount(
+                    f"Encabezado/Totales/TotalITBIS{indicator}"
+                )
+            result["exempt"] = amount("Encabezado/Totales/MontoExento")
+            result["due_date"] = day("Encabezado/IdDoc/FechaLimitePago")
+            result["ncf_expiry"] = day("Encabezado/IdDoc/FechaVencimientoSecuencia")
+            result["modified_fiscal_number"] = (
+                xml_text(root, "InformacionReferencia/NCFModificado") or False
+            )
+        return {key: value for key, value in result.items() if value}
+
+    def _l10n_do_bill_compare_with_xml(self, record):
+        """R61, R65: MontoTotal, FechaEmision, RNCComprador and the security
+        code against the values read: warnings pdf_differs_from_xml and
+        security_code_differs. Returns the checks' (code, params)."""
+        self.ensure_one()
+        xml = self._l10n_do_bill_xml_values(record)
+        found = []
+        fields_ = []
+        for key in ("total", "invoice_date", "buyer_rnc"):
+            read = self._l10n_do_bill_value_records().get(key)
+            if read and read.value and xml.get(key) and read.value != xml[key]:
+                fields_.append([key, read.value, xml[key]])
+        if fields_:
+            found.append(("pdf_differs_from_xml", {"fields": fields_}))
+        code = self._l10n_do_bill_get("security_code")
+        if code and xml.get("security_code") and code != xml["security_code"]:
+            found.append(
+                ("security_code_differs", {"pdf": code, "xml": xml["security_code"]})
+            )
+        for check_code, params in found:
+            self._l10n_do_bill_add_check(check_code, "warning", params)
+        return found
+
+    def _l10n_do_bill_xml_note(self, record, bill):
+        """R61: the differences in a note on the XML-backed bill."""
+        self.ensure_one()
+        env = self._l10n_do_bill_env()
+        messages = [
+            texts.check_text(env, check.code, check.params or {})
+            for check in self.sudo().check_ids.filtered(
+                lambda c: c.is_open
+                and c.code in ("pdf_differs_from_xml", "security_code_differs")
+            )
+        ]
+        if messages:
+            bill.sudo()._message_log(body="\n".join(messages))
+
+    def _l10n_do_bill_add_check(self, code, severity, params=None, key=""):
+        """A check that stays open until a person acts (R44: codes that do not
+        close by themselves)."""
+        self.ensure_one()
+        existing = self.sudo().check_ids.filtered(
+            lambda c: c.is_open and c.code == code and (c.check_key or "") == key
+        )
+        if existing:
+            existing.write({"severity": severity, "params": params or {}})
+            return existing
+        return (
+            self.env["l10n_do_bill.reading.check"]
+            .sudo()
+            .create(
+                {
+                    "reading_id": self.id,
+                    "code": code,
+                    "check_key": key or False,
+                    "severity": severity,
+                    "params": params or {},
+                }
+            )
+        )
+
+    # ------------------------------------------------------------------
+    # R58: late detection
+    # ------------------------------------------------------------------
+
+    def _l10n_do_bill_duplicates(self):
+        """R58: R56.2-R56.3 again, without the reading's own bill: (bills,
+        received records without a bill)."""
+        self.ensure_one()
+        Move = self.env["account.move"].sudo()
+        key = self._l10n_do_bill_key()
+        if not key:
+            return Move, self.env["l10n_do_ecf.received"]
+        records = self._l10n_do_bill_received(*key).filtered(
+            lambda r: r.bill_id != self.bill_id
+        )
+        bills = self._l10n_do_bill_matching_bills(*key) | records.bill_id
+        return bills, records.filtered(lambda r: not r.bill_id)
+
+    def _l10n_do_bill_duplicate_checks(self, add):
+        """R58: error duplicate_found while the key matches another document;
+        R60: warning possible_duplicate when only the fiscal number is
+        known."""
+        bills, records = self._l10n_do_bill_duplicates()
+        if bills or records:
+            add(
+                "duplicate_found",
+                "error",
+                {"bill_ids": bills.ids, "encfs": records.mapped("encf")},
+            )
+
+    def _l10n_do_bill_possible_duplicates(self):
+        """R60: bills of the company with the fiscal number (else ref) and any
+        partner, when the supplier RNC is not known."""
+        self.ensure_one()
+        fiscal = self._l10n_do_bill_fiscal()
+        if not fiscal or self._l10n_do_bill_get("supplier_rnc"):
+            return self.env["account.move"]
+        self.env.flush_all()
+        self.env.cr.execute(
+            SQL(
+                """
+                SELECT m.id FROM account_move m
+                 WHERE m.company_id = %(company)s
+                   AND m.move_type IN %(types)s
+                   AND m.state IN ('draft', 'posted')
+                   AND m.id != %(own)s
+                   AND CASE WHEN coalesce(m.l10n_do_dgii_fiscal_number, '') != ''
+                       THEN upper(regexp_replace(m.l10n_do_dgii_fiscal_number,
+                                                 '[[:space:]-]', '', 'g'))
+                       ELSE upper(regexp_replace(coalesce(m.ref, ''),
+                                                 '[[:space:]-]', '', 'g'))
+                       END = %(fiscal)s
+                 ORDER BY m.id
+                """,
+                company=self.company_id.id,
+                types=PURCHASE_TYPES,
+                own=self.bill_id.id or 0,
+                fiscal=fiscal,
+            )
+        )
+        return (
+            self.env["account.move"]
+            .sudo()
+            .browse([row[0] for row in self.env.cr.fetchall()])
+        )
+
+    def action_l10n_do_bill_attach_existing(self):
+        """R58: "Attach to the existing bill and discard this draft": the file
+        goes to the one document the key matches, the draft is deleted
+        (Community's rules, with the user's rights) and the reading is
+        discarded."""
+        self.ensure_one()
+        if not self.env.user.has_group("account.group_account_invoice"):
+            raise AccessError(self.env._("Only invoicing users can attach a document."))
+        self.check_access("read")
+        if self.state not in READ_BILL_STATES:
+            raise UserError(self.env._("This document cannot be attached anymore."))
+        key = self._l10n_do_bill_key()
+        if key:
+            self._l10n_do_bill_lock(self.company_id, *key)
+        bills, records = self._l10n_do_bill_duplicates()
+        if len(bills) + len(records) != 1:
+            raise UserError(
+                self.env._(
+                    "This document matches no other document, or several; attach "
+                    "its file by hand."
+                )
+            )
+        draft = self.bill_id
+        if draft and draft.state != "draft":
+            raise UserError(self.env._("Only a draft can be discarded."))
+        if bills:
+            self._l10n_do_bill_attach(bills, main=False)
+        elif self.attachment_id:
+            records.sudo().l10n_do_bill_attachment_ids = [
+                Command.link(self.attachment_id.id)
+            ]
+        closing = self._l10n_do_bill_closing_values()
+        self.sudo().check_ids.filtered("is_open").write(closing)
+        if draft:
+            draft.with_env(self.env).unlink()
+        self.sudo().write(
+            {
+                "state": "discarded",
+                "bill_id": False,
+                "key_rnc": False,
+                "key_fiscal": False,
+                "existing_bill_ids": [Command.set(bills.ids)],
+                "received_id": records.id or self.received_id.id,
+            }
+        )
+        if not bills:
+            return True
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "account.move",
+            "res_id": bills.id,
+            "view_mode": "form",
+            "views": [[False, "form"]],
+        }
+
+    # ------------------------------------------------------------------
+    # R62.2, R62.3: the XML wins
+    # ------------------------------------------------------------------
+
+    def _l10n_do_bill_person_changes(self, record, move):
+        """R62.3: ([key, value, XML value] of the values a person confirmed or
+        edited that differ from the XML, [label, account, amount] of the lines
+        a person changed)."""
+        self.ensure_one()
+        xml = self._l10n_do_bill_xml_values(record)
+        values_ = [
+            [value.key, value.value, xml[value.key]]
+            for value in self.sudo().value_ids
+            if value.state in ("confirmed", "edited")
+            and value.value
+            and xml.get(value.key)
+            and value.value != xml[value.key]
+        ]
+        lines = [
+            [
+                line.name or "",
+                line.account_id.display_name or "",
+                line.price_subtotal,
+            ]
+            for line in move.sudo().invoice_line_ids.sorted("sequence")
+            if line.display_type == "product"
+            and (line.l10n_do_bill_line_changed or not line.l10n_do_bill_line_key)
+        ]
+        return values_, lines
+
+    def _l10n_do_bill_replace_by_xml(self, record):
+        """R62.2: every value becomes replaced_by_xml; the XML's value is the
+        current one (source xml) and the value read stays beside it. The
+        reading's checks no longer apply: the bill is XML-backed."""
+        self.ensure_one()
+        xml = self._l10n_do_bill_xml_values(record)
+        for value in self.sudo().value_ids:
+            new = xml.get(value.key)
+            vals = {"state": "replaced_by_xml"}
+            if new:
+                alternatives = list(value.alternatives or [])
+                if value.value:
+                    alternatives.insert(
+                        0,
+                        {
+                            "value": value.value,
+                            "source": value.source,
+                            "confidence": value.confidence,
+                            "detail_code": value.detail_code,
+                            "detail_params": value.detail_params,
+                        },
+                    )
+                vals.update(
+                    value=new,
+                    source="xml",
+                    confidence="high",
+                    detail_code="xml",
+                    detail_params={"encf": record.encf},
+                    alternatives=alternatives or False,
+                )
+            value.write(vals)
+        closing = self._l10n_do_bill_closing_values()
+        self.sudo().check_ids.filtered("is_open").write(closing)
+
 
 INFO_ONLY = ("encrypted", "no_text", "pages_cut", "text_cut", "qr_drawn_not_searched")
+# R44: checks that never close by themselves (their "closes when" is "—").
+STICKY = (
+    "possible_duplicate",
+    "pdf_differs_from_xml",
+    "security_code_differs",
+    "qr_not_dgii",
+)

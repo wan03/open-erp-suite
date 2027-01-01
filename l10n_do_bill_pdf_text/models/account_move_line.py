@@ -21,6 +21,10 @@ class AccountMoveLine(models.Model):
     l10n_do_bill_line_key = fields.Char(
         string="Line of a reading", readonly=True, copy=False
     )
+    # R62.3: this line was changed by a person.
+    l10n_do_bill_line_changed = fields.Boolean(
+        string="Changed by a person", readonly=True, copy=False
+    )
 
     def _l10n_do_bill_person_lines(self):
         """Product lines of draft read bills, outside the module's own building."""
@@ -35,17 +39,27 @@ class AccountMoveLine(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         lines = super().create(vals_list)
-        lines._l10n_do_bill_person_lines().move_id._l10n_do_bill_lines_touched()
+        person = lines._l10n_do_bill_person_lines()
+        person._l10n_do_bill_mark_changed()
+        person.move_id._l10n_do_bill_lines_touched()
         return lines
 
     def write(self, vals):
-        moves = self.env["account.move"]
+        person = self.browse()
         if PERSON_FIELDS & set(vals):
-            moves = self._l10n_do_bill_person_lines().move_id
+            person = self._l10n_do_bill_person_lines()
         res = super().write(vals)
-        if moves:
-            moves._l10n_do_bill_lines_touched()
+        if person:
+            person._l10n_do_bill_mark_changed()
+            person.move_id._l10n_do_bill_lines_touched()
         return res
+
+    def _l10n_do_bill_mark_changed(self):
+        lines = self.filtered(lambda line: not line.l10n_do_bill_line_changed)
+        if lines:
+            lines.with_context(l10n_do_bill_building=True).sudo().write(
+                {"l10n_do_bill_line_changed": True}
+            )
 
     @api.ondelete(at_uninstall=False)
     def _l10n_do_bill_unlink_lines(self):
