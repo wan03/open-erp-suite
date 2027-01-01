@@ -174,9 +174,7 @@ class PayrollPortal(CustomerPortal):
         )
         return request.render("payroll_portal.portal_my_payslip", values)
 
-    @route(
-        "/my/payslips/<int:payslip_id>/pdf", type="http", auth="user", website=True
-    )
+    @route("/my/payslips/<int:payslip_id>/pdf", type="http", auth="user", website=True)
     def portal_my_payslip_pdf(self, payslip_id, download=None, **kw):
         """R58, R63: the company's report for this one payslip, rendered with
         elevated rights, never stored, never cached."""

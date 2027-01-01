@@ -18,16 +18,25 @@
         <field name="use_default_to" eval="False" />
         <field name="auto_delete" eval="True" />
         <field name="body_html" type="html">
-<div>
-    <t t-set="start" t-value="format_date(object.date_from, 'dd/MM/yyyy') or ''" />
-    <t t-set="end" t-value="format_date(object.date_to, 'dd/MM/yyyy') or ''" />
-    <t t-set="url" t-value="object.get_base_url() + '/my/payslips/%s' % object.id" />
-    <p>
+            <div>
+                <t
+                    t-set="start"
+                    t-value="format_date(object.date_from, 'dd/MM/yyyy') or ''"
+                />
+                <t
+                    t-set="end"
+                    t-value="format_date(object.date_to, 'dd/MM/yyyy') or ''"
+                />
+                <t
+                    t-set="url"
+                    t-value="object.get_base_url() + '/my/payslips/%s' % object.id"
+                />
+                <p>
         <t t-out="object.company_id.name or ''">Company</t> published your payslip for
         the period <t t-out="start">01/03/2026</t> – <t t-out="end">31/03/2026</t>.
         You can see it here: <a t-att-href="url" t-out="url">/my/payslips</a>
     </p>
-</div>
+            </div>
         </field>
     </record>
 </odoo>

@@ -51,6 +51,7 @@ class ResCompany(models.Model):
     def _payroll_portal_report(self):
         """R58: the report chosen by the company, else OCA's payslip."""
         self.ensure_one()
-        return self.sudo().payroll_portal_report_id or self.env.ref(
-            "payroll.action_report_payslip"
-        ).sudo()
+        return (
+            self.sudo().payroll_portal_report_id
+            or self.env.ref("payroll.action_report_payslip").sudo()
+        )

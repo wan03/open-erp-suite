@@ -93,9 +93,9 @@ class TestMail(PayrollPortalData, TransactionCase):
         empty = self.env["hr.payslip"].create(values)
         for fname in sorted(template._get_dynamic_field_names()):
             with self.subTest(field=fname):
-                rendered = template._render_field(
-                    fname, empty.ids, compute_lang=True
-                )[empty.id]
+                rendered = template._render_field(fname, empty.ids, compute_lang=True)[
+                    empty.id
+                ]
                 self.assertNotIn("False", str(rendered))
         template._check_can_be_rendered()
         template.write({"body_html": template.body_html})

@@ -8,7 +8,7 @@ from unittest.mock import patch
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import HttpCase, TransactionCase, freeze_time, tagged
 
-from .common import D, ELENA, PayrollPortalData, PortalPageMixin
+from .common import ELENA, D, PayrollPortalData, PortalPageMixin
 
 ADVISER = "Abogada laboral (ficticia)"
 P_M1 = (

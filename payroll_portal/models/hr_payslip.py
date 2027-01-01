@@ -20,8 +20,7 @@ class HrPayslip(models.Model):
         string="Seen by the employee on",
         compute="_compute_payroll_portal_viewed_at",
         groups="payroll.group_payroll_user",
-        help="When the employee first opened the PDF of this payslip in the "
-        "portal.",
+        help="When the employee first opened the PDF of this payslip in the portal.",
     )
 
     def _compute_payroll_portal_viewed_at(self):
