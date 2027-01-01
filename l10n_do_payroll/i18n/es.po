@@ -2609,12 +2609,6 @@ msgstr ""
 " fecha indicada arriba."
 
 #. module: l10n_do_payroll
-#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payroll_structure__l10n_do_kind
-msgid "The structure computes Dominican payslips: monthly, or twice a month."
-msgstr ""
-"La estructura calcula nóminas dominicanas: mensuales o dos veces al mes."
-
-#. module: l10n_do_payroll
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/hr_payslip.py:0
 msgid ""
@@ -3340,3 +3334,149 @@ msgid ""
 msgstr ""
 "De dónde viene el monto, por ejemplo el registro del sistema de nómina "
 "anterior."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_advance_date_from
+msgid ""
+"An off-cycle payslip can pay the salary of days of a regular period before "
+"that period's payslip, for example with the vacation pay; that payslip then "
+"deducts it."
+msgstr ""
+"Una nómina complementaria puede pagar el salario de días de un período "
+"regular antes que la nómina de ese período, por ejemplo con el pago de "
+"vacaciones; esa nómina lo descuenta después."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_payslip_kind__christmas
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__christmas
+msgid "Christmas salary"
+msgstr "Salario de Navidad"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_payslip_kind__complement
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__complement
+msgid "Complement"
+msgstr "Complemento"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payroll_structure__l10n_do_payslip_kind
+msgid "For an off-cycle structure: the kind of the payslips it computes."
+msgstr "En una estructura complementaria: el tipo de las nóminas que calcula."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/offcycle.py:0
+msgid "Give the first and the last day of the salary paid in advance."
+msgstr "Indique el primer y el último día del salario pagado por adelantado."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payroll_structure__l10n_do_payslip_kind
+msgid "Kind of its payslips"
+msgstr "Tipo de sus nóminas"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_payslip_kind
+msgid "Kind of payslip"
+msgstr "Tipo de nómina"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_month
+msgid "Month of withholding"
+msgstr "Mes de retención"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_kind__offcycle
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_structure_kind__offcycle
+msgid "Off-cycle"
+msgstr "Complementaria"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_pay_date
+msgid "Pay date"
+msgstr "Fecha de pago"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__regular
+msgid "Regular"
+msgstr "Regular"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_payslip_kind
+msgid ""
+"Regular: the month's or the fortnight's payslip. The other kinds are off-"
+"cycle payslips, paid between regular ones."
+msgstr ""
+"Regular: la nómina del mes o de la quincena. Los demás tipos son nóminas "
+"complementarias, pagadas entre las regulares."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_advance_date_from
+msgid "Salary in advance from"
+msgstr "Salario adelantado desde"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_advance_date_to
+msgid "Salary in advance to"
+msgstr "Salario adelantado hasta"
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_sal_adel
+msgid "Salary paid in advance"
+msgstr "Salario pagado por adelantado"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_payslip_kind__settlement
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__settlement
+msgid "Settlement"
+msgstr "Liquidación"
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_pay_date
+msgid ""
+"The day an off-cycle payslip is paid: it shares the withholding of that "
+"month with the month's other payslips."
+msgstr ""
+"El día en que se paga una nómina complementaria: comparte la retención de "
+"ese mes con las demás nóminas del mes."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_month
+msgid ""
+"The month whose contributions and ISR the payslip shares: the month of the "
+"period of a regular payslip, of the pay date of an off-cycle one, and of the"
+" end of a settlement."
+msgstr ""
+"El mes cuyos aportes e ISR comparte la nómina: el mes del período de una "
+"nómina regular, el de la fecha de pago de una complementaria y el del fin de"
+" una liquidación."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/offcycle.py:0
+msgid "The off-cycle payslip of %(employee)s needs its pay date."
+msgstr "La nómina complementaria de %(employee)s necesita su fecha de pago."
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/offcycle.py:0
+msgid ""
+"The salary paid in advance must lie in a single regular period, from "
+"%(start)s to %(end)s."
+msgstr ""
+"El salario pagado por adelantado debe estar en un mismo período regular, del"
+" %(start)s al %(end)s."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payroll_structure__l10n_do_kind
+msgid ""
+"The structure computes Dominican payslips: monthly, twice a month, or off-"
+"cycle (paid between regular payslips)."
+msgstr ""
+"La estructura calcula nóminas dominicanas: mensuales, quincenales o "
+"complementarias (pagadas entre las nóminas regulares)."
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_payslip_kind__vacation
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__vacation
+msgid "Vacation pay"
+msgstr "Pago de vacaciones"

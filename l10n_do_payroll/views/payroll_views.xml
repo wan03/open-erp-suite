@@ -10,6 +10,32 @@
             <xpath expr="//sheet" position="before">
                 <field name="l10n_do_structure_kind" invisible="1" />
             </xpath>
+            <!-- R8, R9 of the statutory pay spec: the kind, the pay date and the
+                 month of withholding; the salary an off-cycle payslip pays in
+                 advance. -->
+            <field name="credit_note" position="after">
+                <field
+                    name="l10n_do_payslip_kind"
+                    invisible="not l10n_do_structure_kind"
+                    readonly="state != 'draft' or l10n_do_structure_kind != 'offcycle'"
+                />
+                <field
+                    name="l10n_do_pay_date"
+                    invisible="l10n_do_structure_kind != 'offcycle'"
+                    readonly="state != 'draft'"
+                />
+                <field name="l10n_do_month" invisible="not l10n_do_structure_kind" />
+                <field
+                    name="l10n_do_advance_date_from"
+                    invisible="l10n_do_structure_kind != 'offcycle'"
+                    readonly="state != 'draft'"
+                />
+                <field
+                    name="l10n_do_advance_date_to"
+                    invisible="l10n_do_structure_kind != 'offcycle'"
+                    readonly="state != 'draft'"
+                />
+            </field>
             <xpath expr="//notebook" position="inside">
                 <page
                     name="l10n_do_checks"
@@ -147,6 +173,10 @@
         <field name="arch" type="xml">
             <field name="parent_id" position="after">
                 <field name="l10n_do_kind" />
+                <field
+                    name="l10n_do_payslip_kind"
+                    invisible="l10n_do_kind != 'offcycle'"
+                />
             </field>
         </field>
     </record>

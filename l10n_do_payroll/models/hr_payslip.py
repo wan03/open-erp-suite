@@ -49,7 +49,11 @@ class HrPayslip(models.Model):
         readonly=True,
     )
     l10n_do_structure_kind = fields.Selection(
-        [("monthly", "Monthly"), ("fortnightly", "Fortnightly")],
+        [
+            ("monthly", "Monthly"),
+            ("fortnightly", "Fortnightly"),
+            ("offcycle", "Off-cycle"),
+        ],
         string="Dominican structure",
         compute="_compute_l10n_do_structure_kind",
     )
@@ -137,8 +141,12 @@ class HrPayslip(models.Model):
     def _l10n_do_check_period(self):
         """R56: the monthly structure pays monthly versions for a calendar month;
         the fortnightly one pays versions paid twice a month, from the 1st to
-        the 15th or from the 16th to the last day of a month (D-E5)."""
+        the 15th or from the 16th to the last day of a month (D-E5). An off-cycle
+        payslip needs its pay date (R8 of the statutory pay spec)."""
         self.ensure_one()
+        if self._l10n_do_offcycle():
+            self._l10n_do_check_offcycle()
+            return
         start, end = self.date_from, self.date_to
         last = calendar.monthrange(start.year, start.month)[1]
         fortnightly = self.struct_id._l10n_do_kind() == "fortnightly"
@@ -341,6 +349,14 @@ class HrPayslip(models.Model):
                 # R59: after an exit in the first fortnight, the second still
                 # settles the month, on the month's last version.
                 found = payslip._l10n_do_month_versions(payslip.contract_id)
+            if not found and payslip._l10n_do_applies():
+                if payslip._l10n_do_offcycle():
+                    # R8: an off-cycle payslip paid after the contract ended
+                    # (a leaver's Christmas salary) uses its last version.
+                    found = (
+                        payslip.employee_id.l10n_do_version_on(payslip.date_to)
+                        or found
+                    )
             if found and payslip._l10n_do_applies():
                 found = (payslip.contract_id & found) or found.sorted("date_version")[
                     -1:

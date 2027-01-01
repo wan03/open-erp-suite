@@ -34,7 +34,11 @@ This first part covers:
   and from a salary history of the months before this payroll was used, service in
   years, months and days, the average daily wage of the last year, daily and hourly
   rates, and the proportional parts of the Christmas salary, vacation, severance and
-  economic assistance.
+  economic assistance;
+- off-cycle payslips, with the structure "Nómina complementaria RD": each one has its
+  kind and pay date, shares the TSS and ISR of its month with the month's other
+  payslips, and can pay in advance the salary of days of a regular period, which that
+  period's payslip then deducts.
 
 The TSS and IR-3 files, the payment of net pay and the employee's own access to their
 payslips come in later modules.
@@ -55,6 +59,12 @@ The Christmas salary, overtime, vacation and termination modules use these, by n
   version in force on the day ÷ 23.83, and ÷ the hours of the normal working day;
 - `hr.employee.l10n_do_christmas_proportional(year, date_to=None, payslip=None)`: the
   year's ordinary salary ÷ 12;
+- off-cycle payslips: a structure with the Dominican kind `offcycle` and the kind of its
+  payslips (`l10n_do_payslip_kind`: vacation pay, Christmas salary, settlement,
+  complement); the payslip's pay date, `l10n_do_advance_date_from` and
+  `l10n_do_advance_date_to` (the salary it pays in advance), `_l10n_do_pay_month()` (the
+  month whose withholding it shares; the end of a settlement) and
+  `_l10n_do_month_payslips()` (the month's other confirmed payslips);
 - in `models/statutory.py`: `service`, `anniversary`, `vacation_proportional_days`,
   `severance_fraction_days` and `assistance_fraction_days` (they ask decisions D21 and
   D23 through a function only when needed), `amount` (days × a daily value, rounded to

@@ -751,3 +751,40 @@ registry.category("web_tour.tours").add("l10n_do_payroll_salary_history_tour", {
         },
     ],
 });
+
+/* R8 of specs/l10n_do_payroll_statutory_pay.md: the payroll officer gives an
+ * off-cycle payslip its pay date and computes it; the payslip shares the
+ * withholding of the month of its pay date. */
+registry.category("web_tour.tours").add("l10n_do_payroll_offcycle_tour", {
+    steps: () => [
+        {
+            content: "Una nómina complementaria",
+            trigger:
+                ".o_field_widget[name=l10n_do_payslip_kind]:contains(Complemento), " +
+                ".o_field_widget[name=l10n_do_payslip_kind] input:value(Complemento)",
+        },
+        {
+            content: "Los campos están en español",
+            trigger: ".o_form_view label:contains(Salario adelantado desde)",
+        },
+        ...editDate(
+            ".o_form_view .o_field_widget[name=l10n_do_pay_date]",
+            "10/03/2026",
+            "Fecha de pago"
+        ),
+        {
+            content: "El mes de retención es el de la fecha de pago",
+            trigger: ".o_form_view .o_field_widget[name=l10n_do_month]:contains(mar de 2026)",
+        },
+        ...stepUtils.saveForm(),
+        {
+            content: "Calcular",
+            trigger: ".o_form_view button[name=compute_sheet]",
+            run: "click",
+        },
+        {
+            content: "Calculada",
+            trigger: ".o_statusbar_status .o_arrow_button_current[data-value=verify]",
+        },
+    ],
+});

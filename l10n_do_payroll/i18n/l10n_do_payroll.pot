@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 02:42+0000\n"
-"PO-Revision-Date: 2027-01-01 02:42+0000\n"
+"POT-Creation-Date: 2027-01-01 03:06+0000\n"
+"PO-Revision-Date: 2027-01-01 03:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -298,6 +298,14 @@ msgid "Amount"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_advance_date_from
+msgid ""
+"An off-cycle payslip can pay the salary of days of a regular period before "
+"that period's payslip, for example with the vacation pay; that payslip then "
+"deducts it."
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d10_proporcional
 #: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d10_segunda_quincena
 msgid "An operating choice, not a legal one (our design)."
@@ -469,6 +477,12 @@ msgid "Choose the working schedules."
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_payslip_kind__christmas
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__christmas
+msgid "Christmas salary"
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:ir.model.fields,help:l10n_do_payroll.field_hr_employee__l10n_do_contributes
 msgid ""
 "Clear it only for a foreign worker without legal residence: such a worker is"
@@ -514,6 +528,12 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__size
 msgid "Company size (CNS)"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_payslip_kind__complement
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__complement
+msgid "Complement"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -989,6 +1009,11 @@ msgid "Fixed amount"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payroll_structure__l10n_do_payslip_kind
+msgid "For an off-cycle structure: the kind of the payslips it computes."
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:ir.model.fields,help:l10n_do_payroll.field_l10n_do_payroll_decision_answer__adviser_role
 msgid "For example: external accountant."
 msgstr ""
@@ -1033,6 +1058,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_do_payroll/models/employee_data.py:0
 msgid "Give the RNC of the employer that withholds the ISR."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/offcycle.py:0
+msgid "Give the first and the last day of the salary paid in advance."
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -1245,6 +1276,16 @@ msgid "Journal Entry"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payroll_structure__l10n_do_payslip_kind
+msgid "Kind of its payslips"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_payslip_kind
+msgid "Kind of payslip"
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d1_horas
 msgid ""
 "Labour Code art. 192: the salary pays the work done; public holidays are "
@@ -1450,6 +1491,11 @@ msgid "Month"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_month
+msgid "Month of withholding"
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_kind__monthly
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_structure_kind__monthly
 msgid "Monthly"
@@ -1565,6 +1611,12 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll.figure_view_search
 msgid "Of the company"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_kind__offcycle
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_structure_kind__offcycle
+msgid "Off-cycle"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -1794,6 +1846,11 @@ msgstr ""
 #: code:addons/l10n_do_payroll/models/document.py:0
 #: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_id_type__pasaporte
 msgid "Passport"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_pay_date
+msgid "Pay date"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -2032,6 +2089,18 @@ msgid "Refunded"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__regular
+msgid "Regular"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_payslip_kind
+msgid ""
+"Regular: the month's or the fortnight's payslip. The other kinds are off-"
+"cycle payslips, paid between regular ones."
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d6_anualizar_todo
 msgid ""
 "Regulation 139-98 art. 65 and its paragraph: other payments are added to the"
@@ -2185,6 +2254,21 @@ msgid "Salary during maternity leave (50 %)"
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_advance_date_from
+msgid "Salary in advance from"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields,field_description:l10n_do_payroll.field_hr_payslip__l10n_do_advance_date_to
+msgid "Salary in advance to"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:hr.salary.rule,name:l10n_do_payroll.rule_do_sal_adel
+msgid "Salary paid in advance"
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_setup__sector
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_res_company__l10n_do_payroll_sector
 msgid "Salary sector"
@@ -2236,6 +2320,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_decision_option__sequence
 #: model:ir.model.fields,field_description:l10n_do_payroll.field_l10n_do_payroll_isr_bracket__sequence
 msgid "Sequence"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_payslip_kind__settlement
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__settlement
+msgid "Settlement"
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -2501,6 +2591,13 @@ msgid ""
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_pay_date
+msgid ""
+"The day an off-cycle payslip is paid: it shares the withholding of that "
+"month with the month's other payslips."
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d5
 msgid "The employee has additional dependants in the month."
 msgstr ""
@@ -2626,6 +2723,14 @@ msgid ""
 msgstr ""
 
 #. module: l10n_do_payroll
+#: model:ir.model.fields,help:l10n_do_payroll.field_hr_payslip__l10n_do_month
+msgid ""
+"The month whose contributions and ISR the payslip shares: the month of the "
+"period of a regular payslip, of the pay date of an off-cycle one, and of the"
+" end of a settlement."
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision,condition:l10n_do_payroll.decision_d2
 msgid ""
 "The month's TSS base is above zero and below the company's minimum wage."
@@ -2644,6 +2749,12 @@ msgstr ""
 #: code:addons/l10n_do_payroll/models/payslip_control.py:0
 msgid ""
 "The net pay of %(employee)s is negative (%(amount)s). Reduce the deductions."
+msgstr ""
+
+#. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/offcycle.py:0
+msgid "The off-cycle payslip of %(employee)s needs its pay date."
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -2779,6 +2890,14 @@ msgid ""
 msgstr ""
 
 #. module: l10n_do_payroll
+#. odoo-python
+#: code:addons/l10n_do_payroll/models/offcycle.py:0
+msgid ""
+"The salary paid in advance must lie in a single regular period, from "
+"%(start)s to %(end)s."
+msgstr ""
+
+#. module: l10n_do_payroll
 #: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll.decision_d6_marginal
 msgid "The same article, read as taxing the one-off amount once."
 msgstr ""
@@ -2802,7 +2921,9 @@ msgstr ""
 
 #. module: l10n_do_payroll
 #: model:ir.model.fields,help:l10n_do_payroll.field_hr_payroll_structure__l10n_do_kind
-msgid "The structure computes Dominican payslips: monthly, or twice a month."
+msgid ""
+"The structure computes Dominican payslips: monthly, twice a month, or off-"
+"cycle (paid between regular payslips)."
 msgstr ""
 
 #. module: l10n_do_payroll
@@ -2952,6 +3073,12 @@ msgstr ""
 #. module: l10n_do_payroll
 #: model:hr.salary.rule,name:l10n_do_payroll.rule_do_bvac
 msgid "Vacation bonus"
+msgstr ""
+
+#. module: l10n_do_payroll
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payroll_structure__l10n_do_payslip_kind__vacation
+#: model:ir.model.fields.selection,name:l10n_do_payroll.selection__hr_payslip__l10n_do_payslip_kind__vacation
+msgid "Vacation pay"
 msgstr ""
 
 #. module: l10n_do_payroll

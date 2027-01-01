@@ -267,6 +267,51 @@ class TestTours(DoPayrollData, HttpCase):
             (D(2025, 12, 1), 300000.0, "Registro del sistema anterior", self.manager),
         )
 
+    def test_offcycle_journey(self):
+        """R8 of the statutory pay spec: the payroll officer gives Ana's
+        off-cycle payslip with a commission of 10,000.00 its pay date,
+        10 March 2026, and computes it: it withholds the TSS of its own pay
+        only (test A6)."""
+        self._setup_people()
+        self._officer_manages_ventas()
+        self._answer("D2", "ninguno")
+        version = self.ana.version_id
+        slip = self.env["hr.payslip"].create(
+            {
+                "employee_id": self.ana.id,
+                "company_id": self.company.id,
+                "date_from": D(2026, 3, 10),
+                "date_to": D(2026, 3, 10),
+                "contract_id": version.id,
+                "struct_id": self.company.l10n_do_payroll_structure("offcycle").id,
+                "journal_id": self.journal.id,
+                "input_line_ids": [
+                    Command.create(
+                        {
+                            "code": "DO_COM",
+                            "name": "Comisión",
+                            "contract_id": version.id,
+                            "amount": 10000.0,
+                        }
+                    )
+                ],
+            }
+        )
+        self.start_tour(
+            f"/odoo/action-payroll.hr_payslip_action/{slip.id}",
+            "l10n_do_payroll_offcycle_tour",
+            login="nomina_oficial",
+        )
+        self.assertEqual(slip.state, "verify")
+        self.assertEqual(
+            (slip.l10n_do_pay_date, slip.l10n_do_month),
+            (D(2026, 3, 10), D(2026, 3, 1)),
+        )
+        totals = {line.code: line.total for line in slip.line_ids}
+        self.assertAlmostEqual(totals["DO_SFS"], 304.00, places=2)
+        self.assertAlmostEqual(totals["DO_AFP"], 287.00, places=2)
+        self.assertNotIn("DO_SAL", totals)
+
     def _answer(self, code, option):
         decision = self.env["l10n_do.payroll.decision"].search([("code", "=", code)])
         self.env["l10n_do.payroll.decision.answer"].create(

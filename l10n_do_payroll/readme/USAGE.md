@@ -31,3 +31,11 @@
     of each earlier month, with its source. A month with a confirmed payslip uses the
     payslip; a month of service with neither stops the computations that need it
     (Christmas salary, average daily wage) and names the month.
+12. To pay something between two regular payslips (a commission, or the vacation pay
+    with the salary of the coming days), create a payslip with the structure "Nómina
+    complementaria RD" and give it its **Fecha de pago**. It shares the TSS and ISR of
+    the month of that date with the month's other payslips: each one withholds what
+    the month owes so far less what the confirmed ones withheld, so that the month adds
+    up to a single payslip. When it pays the salary of days of a coming regular period,
+    give those days in **Salario adelantado desde** and **hasta**; that period's payslip
+    then deducts it.

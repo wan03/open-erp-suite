@@ -12,3 +12,4 @@ from . import payslip_control
 from . import accounting
 from . import document
 from . import ordinary_salary
+from . import offcycle
