@@ -39,6 +39,10 @@ odoo-addon-currency_rate_update==19.0.*
 odoo-addon-date_range==19.0.*
 odoo-addon-dms==19.0.*
 odoo-addon-fieldservice==19.0.*
+odoo-addon-fieldservice_project==19.0.*
+odoo-addon-fieldservice_route==19.0.*
+odoo-addon-fieldservice_sign==19.0.*
+odoo-addon-fieldservice_timesheet==19.0.*
 odoo-addon-helpdesk_mgmt==19.0.*
 odoo-addon-hr_timesheet_sheet==19.0.*
 odoo-addon-mail_gateway==19.0.*

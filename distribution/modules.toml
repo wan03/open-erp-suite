@@ -880,6 +880,34 @@ repo = "OCA/field-service"
 licence = "AGPL-3"
 dependency_only = true
 
+# For fieldservice_worker_day (specs/fieldservice_worksheet.md).
+[module.fieldservice_project]
+source = "oca"
+repo = "OCA/field-service"
+licence = "AGPL-3"
+dependency_only = true
+
+# For fieldservice_worker_day (specs/fieldservice_worksheet.md).
+[module.fieldservice_route]
+source = "oca"
+repo = "OCA/field-service"
+licence = "AGPL-3"
+dependency_only = true
+
+# For fieldservice_worker_day (specs/fieldservice_worksheet.md).
+[module.fieldservice_sign]
+source = "oca"
+repo = "OCA/field-service"
+licence = "AGPL-3"
+dependency_only = true
+
+# For fieldservice_worker_day (specs/fieldservice_worksheet.md).
+[module.fieldservice_timesheet]
+source = "oca"
+repo = "OCA/field-service"
+licence = "AGPL-3"
+dependency_only = true
+
 # Territories, a dependency of fieldservice.
 [module.base_territory]
 source = "oca"
