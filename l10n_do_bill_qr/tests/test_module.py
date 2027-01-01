@@ -3,6 +3,7 @@
 """R1 (dependencies) and the issue's rule that every user-visible string has its
 Spanish translation."""
 
+import ast
 import importlib
 import os
 import sys
@@ -28,6 +29,23 @@ class TestDependencies(NoNetworkCase):
         self.assertIn("zxing-cpp", python)
         self.assertIn("pypdf", python)
         self.assertNotIn("pypdfium2", [name.split("=")[0].strip() for name in python])
+
+    def test_r14_finder_imports_no_odoo(self):
+        """R14: the reading's child process runs the finder and never imports
+        Odoo, so tools/qr.py imports nothing from it."""
+        with open(qr.__file__, encoding="utf-8") as source:
+            tree = ast.parse(source.read())
+        imported = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                imported.update(alias.name for alias in node.names)
+            elif isinstance(node, ast.ImportFrom):
+                imported.add("." * node.level + (node.module or ""))
+        self.assertEqual(
+            sorted(name for name in imported if name.split(".")[0] in ("odoo", "")),
+            [],
+        )
+        self.assertIn("zxingcpp", imported)
 
     def test_r1_optional_renderer(self):
         """R1, R31.3: the finder imports pypdfium2 only when it is present; the
