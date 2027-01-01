@@ -65,9 +65,7 @@ class TestFolderFollowsRecordName(RecordFolderCase):
                 "group_ids": [(6, 0, self.group_ventas.ids)],
             }
         )
-        self.Directory.create(
-            {"name": "Cliente Movido SRL", "parent_id": antiguos.id}
-        )
+        self.Directory.create({"name": "Cliente Movido SRL", "parent_id": antiguos.id})
         self.folder.with_user(self.ana).write(
             {"is_root_directory": False, "parent_id": antiguos.id}
         )
