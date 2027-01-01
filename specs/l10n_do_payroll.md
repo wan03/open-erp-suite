@@ -304,7 +304,10 @@ the same flags; this spec reserves their codes `DO_NAV`, `DO_BONIF`, `DO_PREAV` 
   before the rule can be used in a structure (our design: no item without a known tax
   treatment).
 - **R42.** A typed input whose code is not in the payslip's structure is refused when
-  the payslip is computed, naming the code (our design).
+  the payslip is computed, naming the code (our design). Its test uses a code that no
+  module of the suite defines: a reserved code of R101 is accepted once the module that
+  defines it is installed, so a test with it fails when the modules run together (issue
+  #347).
 
 ### F. Monthly computation
 
@@ -782,7 +785,7 @@ Ana, monthly, March 2026 (192 scheduled hours, no holiday) unless stated.
 
 30. (R70) An employee with no cédula, NSS or passport: confirming fails with D-C1. With
     cédula `99900000012` (wrong check digit) and no NSS: warnings D-C10 and D-C3,
-    confirm succeeds. With cédula `9990000001`, `999000000111` or `999000000AB`:
+    confirm succeeds. With cédula `9990000001`, `999000000111` or `9990000AB01`:
     confirming fails with D-C2. With a valid cédula and no NSS: warning D-C3, confirm
     succeeds.
 31. (R71, survey example I) A version from 2026-03-01 with wage 27,000.00 at the medium

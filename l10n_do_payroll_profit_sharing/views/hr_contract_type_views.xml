@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R62: which contract types are for an indefinite time. -->
+    <record id="hr_contract_type_view_list" model="ir.ui.view">
+        <field name="name">hr.contract.type.list.l10n_do_profit_sharing</field>
+        <field name="model">hr.contract.type</field>
+        <field name="inherit_id" ref="hr.hr_contract_type_view_tree" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="l10n_do_indefinite" groups="payroll.group_payroll_user" />
+            </field>
+        </field>
+    </record>
+    <record id="hr_contract_type_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.type.form.l10n_do_profit_sharing</field>
+        <field name="model">hr.contract.type</field>
+        <field name="inherit_id" ref="hr.hr_contract_type_view_form" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="l10n_do_indefinite" groups="payroll.group_payroll_user" />
+            </field>
+        </field>
+    </record>
+
+    <record id="action_contract_types" model="ir.actions.act_window">
+        <field name="name">Contract types</field>
+        <field name="res_model">hr.contract.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_contract_types"
+        name="Contract types"
+        parent="payroll.payroll_menu_configuration"
+        action="action_contract_types"
+        sequence="43"
+        groups="payroll.group_payroll_manager"
+    />
+</odoo>

@@ -903,7 +903,7 @@ loaded.
 
   | Customer         | Tax id          | Email             | Phone           | Country |
   | ---------------- | --------------- | ----------------- | --------------- | ------- |
-  | Hotel Brisa SRL  | RNC `199000080` | pagos@brisa.test  | +1 809 555 0101 | DO      |
+  | Hotel Brisa SRL  | RNC `199000082` | pagos@brisa.test  | +1 809 555 0101 | DO      |
   | Coral Client Inc | none            | ap@client.test    | none            | US      |
   | Juan Pérez       | none            | juan@cliente.test | +1 829 555 0102 | DO      |
   | Lucía Gómez      | none            | none              | none            | DO      |
@@ -1197,7 +1197,7 @@ Company A with `l10n_do_ecf` configured as in that module's tests (test certific
 at test time, fake DGII server).
 
 80. **(R57.1, `l10n_do_ecf`)** Policy `auto_post`. Charge without order for Hotel Brisa
-    (RNC `199000080`), 5,900.00, paid: the invoice is posted as e-CF type 31 with one
+    (RNC `199000082`), 5,900.00, paid: the invoice is posted as e-CF type 31 with one
     item "Pago anticipado de cliente", `MontoGravadoTotal` 5,000.00, `TotalITBIS`
     900.00, `MontoTotal` 5,900.00, and its XML validates against DGII's XSD.
 81. **(R57.2, `l10n_do_ecf` D3)** Policy `auto_post`, `S00010` paid 11,800.00 by a

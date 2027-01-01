@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R81: what the Ministry of Labour's lists need, set by payroll managers. -->
+    <record id="hr_contract_type_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.type.form.l10n_do_dgt</field>
+        <field name="model">hr.contract.type</field>
+        <field name="inherit_id" ref="hr.hr_contract_type_view_form" />
+        <field name="arch" type="xml">
+            <field name="country_id" position="after">
+                <field
+                    name="l10n_do_dgt_class"
+                    groups="payroll.group_payroll_manager"
+                />
+            </field>
+        </field>
+    </record>
+    <record id="hr_contract_type_view_tree" model="ir.ui.view">
+        <field name="name">hr.contract.type.list.l10n_do_dgt</field>
+        <field name="model">hr.contract.type</field>
+        <field name="inherit_id" ref="hr.hr_contract_type_view_tree" />
+        <field name="arch" type="xml">
+            <field name="country_id" position="after">
+                <field
+                    name="l10n_do_dgt_class"
+                    groups="payroll.group_payroll_manager"
+                    optional="show"
+                />
+            </field>
+        </field>
+    </record>
+    <record id="view_hr_job_form" model="ir.ui.view">
+        <field name="name">hr.job.form.l10n_do_dgt</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="after">
+                <group name="l10n_do_dgt" groups="payroll.group_payroll_manager">
+                    <field name="l10n_do_occupation_code" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="resource_calendar_form" model="ir.ui.view">
+        <field name="name">resource.calendar.form.l10n_do_dgt</field>
+        <field name="model">resource.calendar</field>
+        <field name="inherit_id" ref="resource.resource_calendar_form" />
+        <field name="arch" type="xml">
+            <field name="schedule_type" position="before">
+                <field name="l10n_do_shift_id" groups="payroll.group_payroll_manager" />
+            </field>
+        </field>
+    </record>
+    <record id="hr_work_location_form_view" model="ir.ui.view">
+        <field name="name">hr.work.location.form.l10n_do_dgt</field>
+        <field name="model">hr.work.location</field>
+        <field name="inherit_id" ref="hr.hr_work_location_form_view" />
+        <field name="arch" type="xml">
+            <field name="address_id" position="after">
+                <field
+                    name="l10n_do_establishment_id"
+                    groups="payroll.group_payroll_manager"
+                />
+            </field>
+        </field>
+    </record>
+    <record id="view_employee_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.l10n_do_dgt</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form" />
+        <field name="arch" type="xml">
+            <field name="study_field" position="after">
+                <field
+                    name="l10n_do_disability"
+                    groups="payroll.group_payroll_manager"
+                />
+            </field>
+        </field>
+    </record>
+    <record id="setup_view_form" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.setup.form.dgt</field>
+        <field name="model">l10n_do.payroll.setup</field>
+        <field name="inherit_id" ref="l10n_do_payroll.setup_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group name="dgt_lists" string="Ministry of Labour lists">
+                    <group>
+                        <field
+                            name="dgt_vacation_leave_type_ids"
+                            widget="many2many_tags"
+                            options="{'no_create': True}"
+                        />
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

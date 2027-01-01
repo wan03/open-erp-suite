@@ -88,9 +88,15 @@ class Part:
         self.reduced = False
 
     def measure(self, leaves, d3, d4):
+        # Days inside a leave that it does not take from the pay: none for the
+        # leave types of R64; a module's own type can keep some (the public
+        # holidays inside a vacation, R53 of the statutory pay spec).
+        kept = {
+            leave.id: leave._l10n_do_days_kept(self.start, self.end) for leave in leaves
+        }
         for day in days(self.start, self.end):
             scheduled = self.schedule.hours(day)
-            reduced, maternity = self._taken(day, scheduled, leaves, d3, d4)
+            reduced, maternity = self._taken(day, scheduled, leaves, d3, d4, kept)
             paid = ONE - reduced
             weight = DAY_WEIGHTS[day.weekday()]
             self.hours += scheduled * paid
@@ -102,12 +108,15 @@ class Part:
             self.reduced = self.reduced or reduced > ZERO
         return self
 
-    def _taken(self, day, scheduled, leaves, d3, d4):
+    def _taken(self, day, scheduled, leaves, d3, d4, kept=None):
         """The part of ``day`` (0 to 1) that leave takes away from the pay, and
         the part paid at half as maternity leave (R63, R65, R66)."""
         reduced = maternity = ZERO
+        kept = kept or {}
         for leave in leaves:
             if not leave.request_date_from <= day <= leave.request_date_to:
+                continue
+            if day in kept.get(leave.id, ()):
                 continue
             code = leave.holiday_status_id.l10n_do_work_entry_code
             if code == SICK:
@@ -176,7 +185,9 @@ def parts(employee, start, end):
 
 def leaves(employee, start, end):
     """The employee's approved leave of the types of R64 that touches the
-    period."""
+    period, and of the types other modules add
+    (``hr.leave.type._l10n_do_paid_time_codes``)."""
+    codes = employee.env["hr.leave.type"]._l10n_do_paid_time_codes()
     return (
         employee.env["hr.leave"]
         .sudo()
@@ -184,7 +195,7 @@ def leaves(employee, start, end):
             [
                 ("employee_id", "=", employee.id),
                 ("state", "=", "validate"),
-                ("holiday_status_id.l10n_do_work_entry_code", "in", LEAVE_CODES),
+                ("holiday_status_id.l10n_do_work_entry_code", "in", codes),
                 ("request_date_from", "<=", end),
                 ("request_date_to", ">=", start),
             ]

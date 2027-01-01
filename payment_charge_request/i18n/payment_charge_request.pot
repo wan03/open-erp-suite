@@ -718,10 +718,14 @@ msgid "Days cannot be negative."
 msgstr ""
 
 #. module: payment_charge_request
-#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__charge_default_validity_days
-#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_default_validity_days
 #: model_terms:ir.ui.view,arch_db:payment_charge_request.res_config_settings_view_form_charge
 msgid "Default validity (days)"
+msgstr ""
+
+#. module: payment_charge_request
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_company__charge_default_validity_days
+#: model:ir.model.fields,field_description:payment_charge_request.field_res_config_settings__charge_default_validity_days
+msgid "Charge validity (days)"
 msgstr ""
 
 #. module: payment_charge_request

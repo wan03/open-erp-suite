@@ -23,6 +23,7 @@
         "security/security.xml",
         "data/figures.xml",
         "data/decisions.xml",
+        "data/statutory.xml",
         "data/calendar.xml",
         "data/holidays.xml",
         "data/leave_types.xml",
@@ -36,6 +37,7 @@
         "views/setup_views.xml",
         "views/hr_employee_views.xml",
         "views/payslip_control_views.xml",
+        "views/salary_history_views.xml",
     ],
     "assets": {
         "web.assets_tests": [

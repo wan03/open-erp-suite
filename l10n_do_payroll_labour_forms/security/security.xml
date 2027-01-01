@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R13: the rows of the lists follow the company's rules. -->
+<odoo noupdate="1">
+    <record id="rule_dgt_line_company" model="ir.rule">
+        <field name="name">Rows of Ministry of Labour lists: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_dgt_line" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

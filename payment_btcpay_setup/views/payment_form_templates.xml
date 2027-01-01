@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <template id="payment_form" inherit_id="payment.form">
+        <!-- R71: why the coins are not offered to this customer. -->
+        <xpath expr="//form[@id='o_payment_form']" position="before">
+            <t
+                t-set="btcpay_identification"
+                t-value="(availability_report or {}).get('btcpay_identification') or {}"
+            />
+            <div
+                t-foreach="btcpay_identification.values()"
+                t-as="btcpay_id_message"
+                class="alert alert-warning o_btcpay_identification"
+                role="status"
+            >
+                <span t-out="btcpay_id_message" />
+                <a
+                    t-if="not request.env.user._is_public()"
+                    href="/my/account"
+                >You can fill them in under My account.</a>
+                <span t-else="">You can fill them in under My account.</span>
+            </div>
+        </xpath>
+        <!-- R72, R78: the notice and the test-mode banner under the coins. -->
+        <xpath expr="//div[@id='o_payment_methods']/ul" position="after">
+            <t
+                t-set="btcpay_notes"
+                t-value="providers_sudo._btcpay_form_notes(payment_methods_sudo)"
+            />
+            <div
+                t-if="btcpay_notes['test_banner']"
+                class="alert alert-warning mt-3 mb-0 o_btcpay_test_banner"
+                role="status"
+            >Test mode: configuration choices are missing</div>
+            <p
+                t-foreach="btcpay_notes['notices']"
+                t-as="btcpay_notice"
+                class="small text-muted mt-2 mb-0 o_btcpay_notice"
+                t-out="btcpay_notice"
+            />
+        </xpath>
+    </template>
+</odoo>

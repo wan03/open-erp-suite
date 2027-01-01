@@ -1,0 +1,159 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_sign_oca_workflow
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model,name:sale_sign_oca_workflow.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model,name:sale_sign_oca_workflow.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_res_company__sign_workflow_sale_confirm
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_res_config_settings__sign_workflow_sale_confirm
+msgid "Confirm the order when signing is complete"
+msgstr "Confirmar el pedido al completarse la firma"
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_res_company__display_name
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_sale_order__display_name
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_sign_oca_request__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_sale_order__sign_workflow_status
+msgid "Electronic signature"
+msgstr "Firma electrónica"
+
+#. module: sale_sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sale_sign_oca_workflow.res_config_settings_view_form
+msgid "Electronic signature: quotations"
+msgstr "Firma electrónica: presupuestos"
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_res_company__id
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_sale_order__id
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_sale_order_line__id
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_sign_oca_request__id
+msgid "ID"
+msgstr "ID"
+
+#. module: sale_sign_oca_workflow
+#. odoo-python
+#: code:addons/sale_sign_oca_workflow/models/sale_order.py:0
+msgid "Only quotations in draft or sent can be sent to sign."
+msgstr "Solo se pueden enviar a firmar los presupuestos en borrador o enviados."
+
+#. module: sale_sign_oca_workflow
+#. odoo-python
+#: code:addons/sale_sign_oca_workflow/models/sale_order.py:0
+msgid "Quotation %(name)s"
+msgstr "Presupuesto %(name)s"
+
+#. module: sale_sign_oca_workflow
+#. odoo-python
+#: code:addons/sale_sign_oca_workflow/models/sale_order.py:0
+msgid "Quotation signed electronically (%(ref)s)."
+msgstr "Presupuesto firmado electrónicamente (%(ref)s)."
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model,name:sale_sign_oca_workflow.model_sale_order
+msgid "Sales Order"
+msgstr "Pedido de venta"
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model,name:sale_sign_oca_workflow.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Línea de pedido de venta"
+
+#. module: sale_sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sale_sign_oca_workflow.view_order_form
+msgid "Send to sign"
+msgstr "Enviar a firmar"
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model,name:sale_sign_oca_workflow.model_sign_oca_request
+msgid "Sign Request"
+msgstr "Solicitud de firma"
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_sale_order__sign_workflow_can_send
+msgid "Sign Workflow Can Send"
+msgstr "Se puede enviar a firmar"
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_sale_order__sign_workflow_request_ids
+msgid "Signature requests"
+msgstr "Solicitudes de firma"
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_sale_order__sign_workflow_request_count
+#: model_terms:ir.ui.view,arch_db:sale_sign_oca_workflow.view_order_form
+msgid "Signatures"
+msgstr "Firmas"
+
+#. module: sale_sign_oca_workflow
+#. odoo-python
+#: code:addons/sale_sign_oca_workflow/models/sale_order.py:0
+msgid "Signing was completed after the quotation's expiration date"
+msgstr "La firma se completó después de la validez del presupuesto"
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_res_company__sign_workflow_sale_company_signs
+#: model:ir.model.fields,field_description:sale_sign_oca_workflow.field_res_config_settings__sign_workflow_sale_company_signs
+msgid "The company also signs quotations"
+msgstr "La empresa también firma los presupuestos"
+
+#. module: sale_sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sale_sign_oca_workflow.res_config_settings_view_form
+msgid "The salesperson signs for the company after the customer."
+msgstr "El vendedor firma por la empresa después del cliente."
+
+#. module: sale_sign_oca_workflow
+#. odoo-python
+#: code:addons/sale_sign_oca_workflow/models/sale_order.py:0
+msgid ""
+"This quotation already has a signature request waiting for signatures: "
+"%(ref)s."
+msgstr "Este presupuesto ya tiene una solicitud de firma pendiente: %(ref)s."
+
+#. module: sale_sign_oca_workflow
+#: model_terms:ir.ui.view,arch_db:sale_sign_oca_workflow.res_config_settings_view_form
+msgid ""
+"Unless the quotation is past its expiration date or must be paid first."
+msgstr "Salvo que el presupuesto haya pasado su fecha de validez o deba pagarse antes."
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model.fields,help:sale_sign_oca_workflow.field_res_company__sign_workflow_sale_company_signs
+#: model:ir.model.fields,help:sale_sign_oca_workflow.field_res_config_settings__sign_workflow_sale_company_signs
+msgid ""
+"When sending a quotation to sign, the salesperson signs for the company "
+"after the customer."
+msgstr "Al enviar un presupuesto a firmar, el vendedor firma por la empresa después del cliente."
+
+#. module: sale_sign_oca_workflow
+#: model:ir.model.fields,help:sale_sign_oca_workflow.field_res_company__sign_workflow_sale_confirm
+#: model:ir.model.fields,help:sale_sign_oca_workflow.field_res_config_settings__sign_workflow_sale_confirm
+msgid ""
+"When the last signer signs, the quotation is confirmed, unless it is past "
+"its expiration date or it must be paid first."
+msgstr "Cuando firma el último firmante, el presupuesto se confirma, salvo que haya pasado su fecha de validez o deba pagarse antes."

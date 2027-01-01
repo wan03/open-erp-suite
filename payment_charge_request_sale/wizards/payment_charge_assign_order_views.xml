@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R64: assign a payment on account to an order. -->
+    <record id="payment_charge_assign_order_view_form" model="ir.ui.view">
+        <field name="name">payment.charge.assign.order.form</field>
+        <field name="model">payment.charge.assign.order</field>
+        <field name="arch" type="xml">
+            <form string="Assign to an order">
+                <field name="charge_id" invisible="1" />
+                <field name="allowed_order_ids" invisible="1" />
+                <p class="text-muted">
+                    The payment counts on the order and stays on account: it is
+                    offered on the order's invoices. Nothing is confirmed or invoiced.
+                </p>
+                <group>
+                    <field
+                        name="sale_order_id"
+                        required="1"
+                        options="{'no_create': True}"
+                    />
+                </group>
+                <footer>
+                    <button
+                        name="action_assign"
+                        type="object"
+                        string="Assign"
+                        class="btn-primary"
+                    />
+                    <button string="Discard" special="cancel" class="btn-secondary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

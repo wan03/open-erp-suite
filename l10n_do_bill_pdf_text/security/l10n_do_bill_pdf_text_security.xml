@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R70: readings, values, checks and DGII check records of the user's
+         companies only. -->
+    <record id="rule_l10n_do_bill_reading_company" model="ir.rule">
+        <field name="name">Read documents: own companies</field>
+        <field name="model_id" ref="model_l10n_do_bill_reading" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_l10n_do_bill_reading_check_company" model="ir.rule">
+        <field name="name">Checks of read documents: own companies</field>
+        <field name="model_id" ref="model_l10n_do_bill_reading_check" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_l10n_do_bill_reading_value_company" model="ir.rule">
+        <field name="name">Values of read documents: own companies</field>
+        <field name="model_id" ref="model_l10n_do_bill_reading_value" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <!-- R28: a layout of one company, or of all companies. -->
+    <record id="rule_l10n_do_bill_layout_company" model="ir.rule">
+        <field name="name">Supplier layouts: own companies or all</field>
+        <field name="model_id" ref="model_l10n_do_bill_layout" />
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_l10n_do_bill_layout_rule_company" model="ir.rule">
+        <field name="name">Rules of supplier layouts: own companies or all</field>
+        <field name="model_id" ref="model_l10n_do_bill_layout_rule" />
+        <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
+    </record>
+    <record id="rule_l10n_do_bill_dgii_check_company" model="ir.rule">
+        <field name="name">DGII checks of bills: own companies</field>
+        <field name="model_id" ref="model_l10n_do_bill_dgii_check" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_l10n_do_bill_itbis_rate_company" model="ir.rule">
+        <field name="name">ITBIS rates: own companies</field>
+        <field name="model_id" ref="model_l10n_do_bill_itbis_rate" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_l10n_do_bill_setting_log_company" model="ir.rule">
+        <field name="name">Bill reading settings history: own companies</field>
+        <field name="model_id" ref="model_l10n_do_bill_setting_log" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

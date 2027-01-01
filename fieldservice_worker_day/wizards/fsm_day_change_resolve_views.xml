@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="fsm_day_change_resolve_form" model="ir.ui.view">
+        <field name="name">fsm.day.change.resolve.form</field>
+        <field name="model">fsm.day.change.resolve</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="change_ids" invisible="1" />
+                <group>
+                    <field name="note" />
+                </group>
+                <footer>
+                    <button
+                        name="action_resolve"
+                        type="object"
+                        string="Mark as resolved"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

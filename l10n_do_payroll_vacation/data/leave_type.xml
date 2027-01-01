@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R50: the leave type "Vacaciones", in days, with allocations, TSS change code
+     VC. Its days come out of the paid time of the regular payslips (R57). -->
+<odoo noupdate="1">
+    <record id="leave_type_vacation" model="hr.leave.type">
+        <field name="name">Vacation</field>
+        <field name="l10n_do_vacation" eval="True" />
+        <field name="l10n_do_work_entry_code">DO_VC</field>
+        <field name="l10n_do_tss_change_code">VC</field>
+        <field name="requires_allocation" eval="True" />
+        <field name="employee_requests" eval="False" />
+        <field name="allocation_validation_type">no_validation</field>
+        <field name="request_unit">day</field>
+        <field name="company_id" eval="False" />
+        <field name="country_id" ref="base.do" />
+        <field name="sequence">199</field>
+    </record>
+</odoo>

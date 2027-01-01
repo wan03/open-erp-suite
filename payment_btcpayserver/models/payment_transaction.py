@@ -6,7 +6,7 @@ import pprint
 
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
-from odoo.tools import float_round
+from odoo.tools import float_round, urls
 
 from odoo.addons.payment import utils as payment_utils
 from odoo.addons.payment.const import CURRENCY_MINOR_UNITS
@@ -15,6 +15,8 @@ from odoo.addons.payment.logging import get_payment_logger
 from .libs.greenfield_client import GreenfieldError
 
 _logger = get_payment_logger(__name__)
+
+_RETURN_PATH = "/payment/btcpay/return"
 
 
 class PaymentTransaction(models.Model):
@@ -60,6 +62,41 @@ class PaymentTransaction(models.Model):
             "reference": self.reference,
             "access_token": self._btcpay_checkout_access_token(),
         }
+
+    def _btcpay_invoice_request_values(self):
+        """Return the body of the create-invoice request of this transaction.
+
+        The checkout route sends it as is; modules extend it (payment methods,
+        expiration, metadata). Amount and currency always come from the
+        transaction, never from the browser.
+
+        :return: The keyword arguments of ``GreenfieldClient.create_invoice``:
+                 ``amount``, ``currency``, ``metadata`` and ``checkout``.
+        :rtype: dict
+        """
+        self.ensure_one()
+        return {
+            "amount": self.amount,
+            "currency": self.currency_id.name,
+            "metadata": {"orderId": self.reference},
+            "checkout": {
+                "redirectURL": urls.urljoin(
+                    self.provider_id.get_base_url(), _RETURN_PATH
+                ),
+                "redirectAutomatically": True,
+            },
+        }
+
+    def _btcpay_invoice_reusable(self, invoice):
+        """Tell whether the checkout may send the customer back to the stored
+        BTCPay invoice, which is still payable. Modules refuse it when the
+        invoice no longer matches what they would create now.
+
+        :param dict invoice: The stored invoice, as fetched from BTCPay.
+        :rtype: bool
+        """
+        self.ensure_one()
+        return True
 
     def _btcpay_checkout_access_token(self):
         """Return the token that allows the checkout of this transaction."""

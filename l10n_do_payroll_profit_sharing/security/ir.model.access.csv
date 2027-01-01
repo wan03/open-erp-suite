@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_profit_sharing_user,profit sharing user,model_l10n_do_payroll_profit_sharing,payroll.group_payroll_user,1,1,1,0
+access_profit_sharing_manager,profit sharing manager,model_l10n_do_payroll_profit_sharing,payroll.group_payroll_manager,1,1,1,1
+access_profit_sharing_line_user,profit sharing line user,model_l10n_do_payroll_profit_sharing_line,payroll.group_payroll_user,1,1,1,1
+access_profit_sharing_check_user,profit sharing check user,model_l10n_do_payroll_profit_sharing_check,payroll.group_payroll_user,1,1,1,1
+access_profit_sharing_decision_user,profit sharing decision user,model_l10n_do_payroll_profit_sharing_decision,payroll.group_payroll_user,1,1,1,1

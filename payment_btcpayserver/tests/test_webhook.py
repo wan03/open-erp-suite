@@ -17,8 +17,7 @@ _PROVIDER_MODEL = "odoo.addons.payment_btcpayserver.models.payment_provider"
 _ALL_LOGGERS = (_CONTROLLER, _TX_MODEL, _PAYMENT_TX, _PROVIDER_MODEL)
 
 
-@tagged("post_install", "-at_install")
-class TestBTCPayWebhook(BTCPayCommon, PaymentHttpCommon):
+class BTCPayWebhookCase(BTCPayCommon, PaymentHttpCommon):
     def setUp(self):
         super().setUp()
         self.tx = self._create_transaction("redirect")
@@ -46,6 +45,162 @@ class TestBTCPayWebhook(BTCPayCommon, PaymentHttpCommon):
         )
         self.assertEqual(response.status_code, 200)
         return response
+
+
+@tagged("post_install", "-at_install")
+class TestBTCPayWebhook(BTCPayWebhookCase):
+    # === amount and currency === #
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_amount_mismatch_sets_error(self):
+        """#222 (5): an invoice for another amount never confirms the
+        transaction."""
+        self.fake.set_invoice(self.invoice["id"], amount="1.00")
+        self._notify("Settled")
+        self.assertEqual(self.tx.state, "error")
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_currency_mismatch_sets_error(self):
+        """#222 (5): an invoice in another currency never confirms the
+        transaction."""
+        self.fake.set_invoice(self.invoice["id"], currency="USD")
+        self._notify("Settled")
+        self.assertEqual(self.tx.state, "error")
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_amount_mismatch_stays_in_error(self):
+        """#222 (5, 6): after a mismatching notification put the transaction in
+        error, the next notification of the same invoice (Settled) does not
+        confirm it. Bug found in the port: the generic validation only sets
+        the error from draft, pending or authorized, and "done" is allowed from
+        "error"."""
+        self.fake.set_invoice(self.invoice["id"], amount="1.00")
+        self._notify("Processing", event="InvoiceProcessing")
+        self.assertEqual(self.tx.state, "error")
+        self._notify("Settled")
+        self.assertEqual(self.tx.state, "error")
+
+    # === signatures === #
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_missing_signature_is_rejected(self):
+        """#222 (5, 6): a webhook without signature changes nothing."""
+        self.fake.set_invoice(self.invoice["id"], status="Settled")
+        response = self._post_webhook(
+            self._webhook_body(self.invoice["id"]), signature=None
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(self.tx.state, "draft")
+        self.assertFalse(self.fake.calls_to("GET", "/invoices/"))
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_wrong_signature_is_rejected(self):
+        """#222 (5, 6): a webhook signed with another secret, or whose body was
+        changed after signing, changes nothing."""
+        self.fake.set_invoice(self.invoice["id"], status="Settled")
+        body = self._webhook_body(self.invoice["id"])
+        response = self._post_webhook(body, secret="not-the-secret")
+        self.assertEqual(response.status_code, 400)
+        tampered = body.replace(b"InvoiceSettled", b"InvoiceSettleD")
+        response = self._post_webhook(
+            tampered, signature=sign(body, self.btcpay.btcpay_webhook_secret)
+        )
+        self.assertEqual(response.status_code, 400)
+        response = self._post_webhook(body, signature="sha256=")
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(self.tx.state, "draft")
+        self.assertFalse(self.fake.calls_to("GET", "/invoices/"))
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_replayed_webhook_of_a_replaced_invoice(self):
+        """#222 (5, 6): once a new checkout replaced an expired invoice, a
+        replayed webhook of the old invoice no longer selects the
+        transaction."""
+        old_body = self._webhook_body(self.invoice["id"])
+        self.fake.set_invoice(self.invoice["id"], status="Settled")
+        self._create_btcpay_invoice(self.tx)  # the replacement
+        self._post_webhook(old_body)
+        self.assertEqual(self.tx.state, "draft")
+
+    # === unknown data === #
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_unknown_invoice(self):
+        """#222 (5): a signed webhook for an invoice of no transaction is
+        acknowledged and changes nothing; BTCPay is not asked for it."""
+        response = self._post_webhook(self._webhook_body("InvUnknown"))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.tx.state, "draft")
+        self.assertFalse(self.fake.calls_to("GET", "/invoices/"))
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_unknown_store(self):
+        """#222 (5): a webhook of a store no provider is connected to is
+        refused."""
+        body = self._webhook_body(self.invoice["id"], storeId="StoreUnknown")
+        self.assertEqual(self._post_webhook(body).status_code, 400)
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_malformed_body(self):
+        """#222 (6): a body that is not a JSON object is refused."""
+        self.assertEqual(self._post_webhook(b"not json").status_code, 400)
+        self.assertEqual(self._post_webhook(b"[1, 2]").status_code, 400)
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_invoice_of_another_order(self):
+        """#222 (6): an invoice whose order reference is not the transaction's
+        does not change the transaction."""
+        self.fake.set_invoice(
+            self.invoice["id"], status="Settled", metadata={"orderId": "Other-1"}
+        )
+        self._post_webhook(self._webhook_body(self.invoice["id"]))
+        self.assertEqual(self.tx.state, "draft")
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_event_without_invoice(self):
+        """#222 (3): a test delivery without invoice is acknowledged."""
+        body = self._webhook_body(None, event="WebhookTest")
+        self.assertEqual(self._post_webhook(body).status_code, 200)
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_btcpay_unavailable(self):
+        """#222 (3): when the invoice cannot be read from BTCPay, the webhook is
+        answered with an error so that BTCPay delivers it again."""
+        self.fake.unreachable = True
+        response = self._post_webhook(self._webhook_body(self.invoice["id"]))
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(self.tx.state, "draft")
+
+    # === multi-company === #
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_webhook_of_another_provider_cannot_touch_this_transaction(self):
+        """#222 (6): a webhook signed for another provider (another company,
+        with a BTCPay server its administrator controls) cannot confirm a
+        transaction of this provider, even when it names its invoice. Bug found
+        in the port: the transaction was searched among all providers."""
+        company_b = self._create_company_with_bank("Compañía B")
+        provider_b = self._btcpay_provider_for(company_b, "StoreFakeB2", "key-b")
+        # The fake server of company B answers whatever its owner wants.
+        self.fake.invoices[self.invoice["id"]].update(
+            status="Settled", storeId="StoreFakeB2"
+        )
+        body = self._webhook_body(self.invoice["id"], provider=provider_b)
+        response = self._post_webhook(body, secret=provider_b.btcpay_webhook_secret)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.tx.state, "draft")
+
+
+@tagged("at_install", "-post_install")
+class TestBTCPayWebhookOwnStates(BTCPayWebhookCase):
+    """This module's mapping of BTCPay invoice states to transaction states,
+    which a module built on it may replace on purpose (payment_btcpay_coins
+    replaces it for every BTCPay transaction, its spec's A5 and R31 to R39,
+    reads the facts of each notification from BTCPay, R45 and R50, and
+    answers a delivery it already processed without processing it again,
+    R62). These tests run at install, which Odoo does right after loading
+    this module and before any module that depends on it: they check this
+    module's behaviour whatever else is installed (#295)."""
 
     # === states === #
 
@@ -147,68 +302,6 @@ class TestBTCPayWebhook(BTCPayCommon, PaymentHttpCommon):
         self.assertEqual(self.tx.state, "error")
         self.assertIn("Refunded", self.tx.state_message)
 
-    # === amount and currency === #
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_amount_mismatch_sets_error(self):
-        """#222 (5): an invoice for another amount never confirms the
-        transaction."""
-        self.fake.set_invoice(self.invoice["id"], amount="1.00")
-        self._notify("Settled")
-        self.assertEqual(self.tx.state, "error")
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_currency_mismatch_sets_error(self):
-        """#222 (5): an invoice in another currency never confirms the
-        transaction."""
-        self.fake.set_invoice(self.invoice["id"], currency="USD")
-        self._notify("Settled")
-        self.assertEqual(self.tx.state, "error")
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_amount_mismatch_stays_in_error(self):
-        """#222 (5, 6): after a mismatching notification put the transaction in
-        error, the next notification of the same invoice (Settled) does not
-        confirm it. Bug found in the port: the generic validation only sets
-        the error from draft, pending or authorized, and "done" is allowed from
-        "error"."""
-        self.fake.set_invoice(self.invoice["id"], amount="1.00")
-        self._notify("Processing", event="InvoiceProcessing")
-        self.assertEqual(self.tx.state, "error")
-        self._notify("Settled")
-        self.assertEqual(self.tx.state, "error")
-
-    # === signatures === #
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_missing_signature_is_rejected(self):
-        """#222 (5, 6): a webhook without signature changes nothing."""
-        self.fake.set_invoice(self.invoice["id"], status="Settled")
-        response = self._post_webhook(
-            self._webhook_body(self.invoice["id"]), signature=None
-        )
-        self.assertEqual(response.status_code, 400)
-        self.assertEqual(self.tx.state, "draft")
-        self.assertFalse(self.fake.calls_to("GET", "/invoices/"))
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_wrong_signature_is_rejected(self):
-        """#222 (5, 6): a webhook signed with another secret, or whose body was
-        changed after signing, changes nothing."""
-        self.fake.set_invoice(self.invoice["id"], status="Settled")
-        body = self._webhook_body(self.invoice["id"])
-        response = self._post_webhook(body, secret="not-the-secret")
-        self.assertEqual(response.status_code, 400)
-        tampered = body.replace(b"InvoiceSettled", b"InvoiceSettleD")
-        response = self._post_webhook(
-            tampered, signature=sign(body, self.btcpay.btcpay_webhook_secret)
-        )
-        self.assertEqual(response.status_code, 400)
-        response = self._post_webhook(body, signature="sha256=")
-        self.assertEqual(response.status_code, 400)
-        self.assertEqual(self.tx.state, "draft")
-        self.assertFalse(self.fake.calls_to("GET", "/invoices/"))
-
     @mute_logger(*_ALL_LOGGERS)
     def test_replayed_webhook_reads_the_current_state(self):
         """#222 (5, 6): a replayed webhook (same body, same signature) carries
@@ -228,85 +321,6 @@ class TestBTCPayWebhook(BTCPayCommon, PaymentHttpCommon):
         self._post_webhook(body)
         self.assertEqual(self.tx.state, "done")
         self.assertEqual(self.tx.last_state_change, last_change)
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_replayed_webhook_of_a_replaced_invoice(self):
-        """#222 (5, 6): once a new checkout replaced an expired invoice, a
-        replayed webhook of the old invoice no longer selects the
-        transaction."""
-        old_body = self._webhook_body(self.invoice["id"])
-        self.fake.set_invoice(self.invoice["id"], status="Settled")
-        self._create_btcpay_invoice(self.tx)  # the replacement
-        self._post_webhook(old_body)
-        self.assertEqual(self.tx.state, "draft")
-
-    # === unknown data === #
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_unknown_invoice(self):
-        """#222 (5): a signed webhook for an invoice of no transaction is
-        acknowledged and changes nothing; BTCPay is not asked for it."""
-        response = self._post_webhook(self._webhook_body("InvUnknown"))
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(self.tx.state, "draft")
-        self.assertFalse(self.fake.calls_to("GET", "/invoices/"))
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_unknown_store(self):
-        """#222 (5): a webhook of a store no provider is connected to is
-        refused."""
-        body = self._webhook_body(self.invoice["id"], storeId="StoreUnknown")
-        self.assertEqual(self._post_webhook(body).status_code, 400)
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_malformed_body(self):
-        """#222 (6): a body that is not a JSON object is refused."""
-        self.assertEqual(self._post_webhook(b"not json").status_code, 400)
-        self.assertEqual(self._post_webhook(b"[1, 2]").status_code, 400)
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_invoice_of_another_order(self):
-        """#222 (6): an invoice whose order reference is not the transaction's
-        does not change the transaction."""
-        self.fake.set_invoice(
-            self.invoice["id"], status="Settled", metadata={"orderId": "Other-1"}
-        )
-        self._post_webhook(self._webhook_body(self.invoice["id"]))
-        self.assertEqual(self.tx.state, "draft")
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_event_without_invoice(self):
-        """#222 (3): a test delivery without invoice is acknowledged."""
-        body = self._webhook_body(None, event="WebhookTest")
-        self.assertEqual(self._post_webhook(body).status_code, 200)
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_btcpay_unavailable(self):
-        """#222 (3): when the invoice cannot be read from BTCPay, the webhook is
-        answered with an error so that BTCPay delivers it again."""
-        self.fake.unreachable = True
-        response = self._post_webhook(self._webhook_body(self.invoice["id"]))
-        self.assertEqual(response.status_code, 503)
-        self.assertEqual(self.tx.state, "draft")
-
-    # === multi-company === #
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_webhook_of_another_provider_cannot_touch_this_transaction(self):
-        """#222 (6): a webhook signed for another provider (another company,
-        with a BTCPay server its administrator controls) cannot confirm a
-        transaction of this provider, even when it names its invoice. Bug found
-        in the port: the transaction was searched among all providers."""
-        company_b = self._create_company_with_bank("Compañía B")
-        provider_b = self._btcpay_provider_for(company_b, "StoreFakeB2", "key-b")
-        # The fake server of company B answers whatever its owner wants.
-        self.fake.invoices[self.invoice["id"]].update(
-            status="Settled", storeId="StoreFakeB2"
-        )
-        body = self._webhook_body(self.invoice["id"], provider=provider_b)
-        response = self._post_webhook(body, secret=provider_b.btcpay_webhook_secret)
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(self.tx.state, "draft")
 
     @mute_logger(*_ALL_LOGGERS)
     def test_two_providers_on_the_same_store(self):
