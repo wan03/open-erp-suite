@@ -28,9 +28,9 @@
   wrote the R28, R70, test 30 and Appendix D changes to the spec that the issue asked
   for, from the issue and `specs/l10n_do_payroll_filings.md` R48 and Q2 only, without
   reading any source), and eb21c5e9-fa6d-4d09-883a-bbe24b443ba1, 2027-01-01 (issue #346:
-  the speed of computing and confirming a pay run, and the confirmation of large runs
-  in the background; no spec section covers this, the issue is the specification, and
-  R75's behaviour for a run within the limit is unchanged)
+  the speed of computing and confirming a pay run, and the confirmation of large runs in
+  the background; no spec section covers this, the issue is the specification, and R75's
+  behaviour for a run within the limit is unchanged)
 - Reused code: none copied. The module inherits OCA `payroll` and `payroll_account` 19.0
   (LGPL-3, read from their released wheels; the entry of a payslip is built with
   `payroll_account`'s own line helpers), this repository's `base_time_parameter`,

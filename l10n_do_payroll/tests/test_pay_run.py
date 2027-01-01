@@ -143,9 +143,7 @@ class TestPayRun(DoPayrollCase):
         self.assertEqual(result["tag"], "display_notification")
         self.assertEqual(result["params"]["type"], "success")
         self.assertEqual(run.l10n_do_confirm_state, "queued")
-        self.assertEqual(
-            (run.l10n_do_confirm_done, run.l10n_do_confirm_total), (0, 4)
-        )
+        self.assertEqual((run.l10n_do_confirm_done, run.l10n_do_confirm_total), (0, 4))
         self.assertEqual(set(run.slip_ids.mapped("state")), {"draft"})
         # Asking again while it is queued queues nothing more.
         again = run.action_l10n_do_confirm()
@@ -159,9 +157,7 @@ class TestPayRun(DoPayrollCase):
             self.assertEqual(run.l10n_do_confirm_done, 2)
             self.Run._cron_l10n_do_confirm_runs()
         self.assertEqual(run.l10n_do_confirm_state, "done")
-        self.assertEqual(
-            (run.l10n_do_confirm_done, run.l10n_do_confirm_total), (4, 4)
-        )
+        self.assertEqual((run.l10n_do_confirm_done, run.l10n_do_confirm_total), (4, 4))
         carla = self.slip(run, self.carla)
         others = run.slip_ids - carla
         self.assertEqual(set(others.mapped("state")), {"done"})
