@@ -6,12 +6,16 @@
         <field name="inherit_id" ref="payment.payment_provider_form" />
         <field name="arch" type="xml">
             <group name="provider_credentials" position='inside'>
+                <!-- The key and the webhook secret are readable by Settings
+                     administrators only: so is the whole connection block, for
+                     the users other modules let read providers (#310). -->
                 <group
                     colspan="2"
                     col="2"
                     class="btcpay_provider_config"
                     invisible="code != 'btcpayserver'"
                     string="BTCPay Server (Greenfield API)"
+                    groups="base.group_system"
                 >
                     <field name="btcpay_location" />
                     <field
