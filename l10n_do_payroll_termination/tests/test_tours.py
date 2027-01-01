@@ -5,6 +5,7 @@ R77 with test E9's payee), in Spanish."""
 
 from odoo import Command
 from odoo.tests import HttpCase, tagged
+from odoo.tools import mute_logger
 
 from .common import TERMINATION, DoTerminationData
 
@@ -47,9 +48,13 @@ class TestTours(DoTerminationData, HttpCase):
     def test_r77_officer_enters_the_payee(self):
         """R77, E9: the officer records Tomás's death, is stopped by T-E5, adds
         Lucía Vidal Ejemplo with 100 % and confirms."""
-        self.start_tour(
-            "/odoo", "l10n_do_payroll_termination_payee_tour", login="nomina_oficial"
-        )
+        # The journey provokes T-E5 on purpose; the server logs that user error.
+        with mute_logger("odoo.http"):
+            self.start_tour(
+                "/odoo",
+                "l10n_do_payroll_termination_payee_tour",
+                login="nomina_oficial",
+            )
         record = self.env[TERMINATION].search([("employee_id", "=", self.tomas.id)])
         self.assertEqual(
             (record.reason, record.art82_ordinal, record.state),
