@@ -15,6 +15,8 @@ from .salary_rule import EARNINGS
 ACCOUNTS = {
     "rule_do_sal": ("61010100", None),
     "rule_do_sal_lm": ("61010100", None),
+    # Appendix B of the statutory pay spec: a negative debit, i.e. a credit.
+    "rule_do_sal_adel": ("61010100", None),
     "rule_do_com": ("61010600", None),
     "rule_do_inc": ("61011200", None),
     "rule_do_otr": ("61011200", None),
@@ -68,6 +70,7 @@ class ResCompany(models.Model):
             self.env["l10n_do.payroll.setup"]._ensure_partners(company)
             company.l10n_do_payroll_structure("monthly")
             company.l10n_do_payroll_structure("fortnightly")
+            company.l10n_do_payroll_structure("offcycle")
             company._l10n_do_payroll_ensure_sequence()
             company._l10n_do_payroll_map_accounts()
 

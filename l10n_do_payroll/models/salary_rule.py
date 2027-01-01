@@ -10,6 +10,14 @@ from odoo.exceptions import ValidationError
 # under it counts too.
 EARNINGS = "DO_DEV"
 YES_NO = [("yes", "Yes"), ("no", "No")]
+# R8 of specs/l10n_do_payroll_statutory_pay.md: the kinds of payslips.
+PAYSLIP_KINDS = [
+    ("regular", "Regular"),
+    ("vacation", "Vacation pay"),
+    ("christmas", "Christmas salary"),
+    ("settlement", "Settlement"),
+    ("complement", "Complement"),
+]
 FLAGS = (
     "l10n_do_tss_base",
     "l10n_do_infotep_base",
@@ -133,9 +141,14 @@ class HrPayrollStructure(models.Model):
     _inherit = "hr.payroll.structure"
 
     l10n_do_kind = fields.Selection(
-        [("monthly", "Monthly"), ("fortnightly", "Fortnightly")],
+        [
+            ("monthly", "Monthly"),
+            ("fortnightly", "Fortnightly"),
+            ("offcycle", "Off-cycle"),
+        ],
         string="Dominican payroll",
-        help="The structure computes Dominican payslips: monthly, or twice a month.",
+        help="The structure computes Dominican payslips: monthly, twice a month, "
+        "or off-cycle (paid between regular payslips).",
     )
 
     @api.constrains("rule_ids", "l10n_do_kind")
