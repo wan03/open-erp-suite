@@ -1129,3 +1129,11 @@ source = "suite"
 licence = "LGPL-3"
 covers = "Find and check the e-CF QR code in suppliers' PDF files and photos"
 python = ["pypdf", "zxing-cpp"]
+
+# Reading Dominican vendor bills with the DGII taxpayer list
+# (specs/l10n_do_bill_pdf_text.md, step I7, issue #337). Installs by itself with both
+# modules. In no profile.
+[module.l10n_do_bill_pdf_text_rnc_registry]
+source = "suite"
+licence = "LGPL-3"
+covers = "Supplier names from the DGII taxpayer list on vendor bills read from PDF files"

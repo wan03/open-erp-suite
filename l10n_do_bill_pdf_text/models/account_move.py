@@ -464,6 +464,14 @@ class AccountMove(models.Model):
     def action_l10n_do_bill_create_supplier(self):
         """R40: "Create supplier from document"; never done automatically."""
         reading = self._l10n_do_bill_reading()
+        return self._l10n_do_bill_create_supplier(
+            reading._l10n_do_bill_get("supplier_name")
+        )
+
+    def _l10n_do_bill_create_supplier(self, name):
+        """R40, R30.3: a company partner named `name` with the document's
+        supplier RNC, set on the draft."""
+        reading = self._l10n_do_bill_reading()
         rnc = reading._l10n_do_bill_get("supplier_rnc")
         if not rnc:
             raise UserError(self.env._("The document gives no supplier RNC."))
@@ -471,13 +479,13 @@ class AccountMove(models.Model):
             raise UserError(self.env._("The bill already has a supplier."))
         self.check_access("write")
         # sudo: invoicing users may lack partner creation rights; the
-        # partner holds only what the document printed.
+        # partner holds only what the document printed or the registry lists.
         partner = (
             self.env["res.partner"]
             .sudo()
             .create(
                 {
-                    "name": reading._l10n_do_bill_get("supplier_name") or rnc,
+                    "name": name or rnc,
                     "vat": rnc,
                     "is_company": True,
                     "country_id": self.env.ref("base.do").id,

@@ -391,6 +391,11 @@ class L10nDoBillReading(models.Model):
         if latest and latest.result != "valid":
             add("dgii_check_failed", "error", {"result": latest.result})
 
+    def _l10n_do_bill_rnc_passes(self, rnc):
+        """R44 rnc_check_digit: Community's check_vat_do. The registry bridge
+        also passes the numbers DGII's taxpayer list holds (R30.2)."""
+        return textrules.valid_rnc(rnc)
+
     def _l10n_do_bill_identity_checks(self, add):
         """R44: RNCs, fiscal numbers and the buyer."""
         get = self._l10n_do_bill_get
@@ -401,7 +406,7 @@ class L10nDoBillReading(models.Model):
         fiscal_type = self._l10n_do_bill_fiscal_type()
         for key in ("supplier_rnc", "buyer_rnc"):
             rnc = get(key)
-            if rnc and not textrules.valid_rnc(rnc):
+            if rnc and not self._l10n_do_bill_rnc_passes(rnc):
                 add("rnc_check_digit", "warning", {"rnc": rnc}, key)
         if not fiscal:
             add("fiscal_number_missing", "warning")

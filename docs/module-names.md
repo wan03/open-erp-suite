@@ -76,3 +76,4 @@ Every module of this repository, with a one-line purpose (see `standards/naming.
 | `language_model_provider_ollama`               | Provider kind for language models on the business's own server, through Ollama's HTTP API.                                         |
 | `language_model_provider_openai`               | Provider kind for paid hosted language models through the OpenAI-compatible API, own key.                                          |
 | `l10n_do_bill_qr`                              | Find DGII's e-CF QR code in suppliers' PDF files and photos, on the company's server, and check it is DGII's own.                  |
+| `l10n_do_bill_pdf_text_rnc_registry`           | Supplier names from the local DGII taxpayer list on read vendor bills; create a supplier from the list in one click.               |
