@@ -63,7 +63,8 @@ registry.category("web_tour.tours").add("language_model_provider_log_tour", {
         },
         {
             content: "Columns are grouped by month",
-            trigger: ".o_pivot thead th:contains('2026')",
+            // The requests are logged today
+            trigger: `.o_pivot thead th:contains('${new Date().getFullYear()}')`,
         },
     ],
 });

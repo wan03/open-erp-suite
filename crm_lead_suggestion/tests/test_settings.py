@@ -65,7 +65,9 @@ class TestSettings(SuggestionCommon):
         self.as_admin(self.c1).write({"lead_suggestion_provider_id": pa.id})
         self.assertEqual(self.c1.lead_suggestion_provider_id, pa)
 
-    @freeze_time("2026-12-31 12:00:00")
+    # Far ahead: the choices made in the set-up have the real date, and the
+    # settings show the latest one.
+    @freeze_time("2099-12-31 12:00:00")
     def test_41_disclosure_is_a_legal_choice(self):
         """R125, R32 (test 41): choosing the notice writes a legal choice row,
         with its source in English and Spanish."""
@@ -79,7 +81,7 @@ class TestSettings(SuggestionCommon):
         self.assertEqual(row.company_id, self.c1)
         self.assertEqual(row.value, "footer")
         self.assertEqual(row.user_id, self.admin)
-        self.assertEqual(str(row.date), "2026-12-31 12:00:00")
+        self.assertEqual(str(row.date), "2099-12-31 12:00:00")
         self.assertEqual(
             row.with_context(lang="en_US").source, "Decision of the business"
         )
@@ -99,7 +101,7 @@ class TestSettings(SuggestionCommon):
         self.admin.lang = "es_ES"
         self.assertEqual(
             settings.lead_suggestion_disclosure_chosen,
-            f"Elegido por {self.admin.name} el 31/12/2026",
+            f"Elegido por {self.admin.name} el 31/12/2099",
         )
 
     def test_51_provider_of_another_company(self):
