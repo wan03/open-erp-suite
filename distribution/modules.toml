@@ -85,6 +85,11 @@ source = "suite"
 licence = "LGPL-3"
 covers = "Receive suppliers' e-CF and answer DGII"
 
+[module.l10n_do_ecf_receiver_import]
+source = "suite"
+licence = "LGPL-3"
+covers = "Import suppliers' e-CF XML files into draft bills"
+
 [module.l10n_do_dgii_formats]
 source = "suite"
 licence = "LGPL-3"
@@ -117,6 +122,30 @@ source = "suite"
 licence = "AGPL-3"
 covers = "WhatsApp template steps in marketing journeys"
 
+# Signing workflow on OCA Sign (specs/sign_oca_workflow.md): in no profile
+[module.sign_oca_workflow]
+source = "suite"
+licence = "AGPL-3"
+covers = "Signing order, consent, evidence record and safer signer links on OCA Sign"
+
+# Signing codes by WhatsApp (specs/sign_oca_workflow.md section N): in no profile
+[module.sign_oca_workflow_whatsapp]
+source = "suite"
+licence = "AGPL-3"
+covers = "One-time signing codes by WhatsApp, with Meta's delivery status"
+
+# Quotations sent to sign (specs/sign_oca_workflow.md, I6): in no profile
+[module.sale_sign_oca_workflow]
+source = "suite"
+licence = "AGPL-3"
+covers = "Quotations sent to sign with the signing workflow, confirmed on completion"
+
+# OCA contracts sent to sign (specs/sign_oca_workflow.md, I7): in no profile
+[module.contract_sign_oca_workflow]
+source = "suite"
+licence = "AGPL-3"
+covers = "OCA contracts sent to sign with the signing workflow, with their signing date"
+
 [module.automation_oca_send_time]
 source = "suite"
 licence = "AGPL-3"
@@ -136,6 +165,49 @@ covers = "A/B tests of email and SMS steps in marketing journeys, with a winner 
 source = "suite"
 licence = "AGPL-3"
 covers = "Campaign templates for marketing journeys: save, share, start from one, built-in examples"
+
+# Charges with a payment link (specs/payment_charge_request.md, step 1): in no profile
+[module.payment_charge_request]
+source = "suite"
+licence = "LGPL-3"
+covers = "Charges from contacts and invoices: a payment link and QR code paid through any provider"
+
+# Charges from quotations and orders (specs/payment_charge_request.md, step 2): in no
+# profile
+[module.payment_charge_request_sale]
+source = "suite"
+licence = "LGPL-3"
+covers = "Charges from quotations and orders: confirm at the prepayment, advance invoices, payments on account assigned to an order"
+
+# Charges from opportunities (specs/payment_charge_request.md, step 3): in no profile
+[module.payment_charge_request_crm]
+source = "suite"
+licence = "LGPL-3"
+covers = "Charges from opportunities: contact from the lead, amount collected, stage on payment"
+
+# Test-only: holds the payment_charge_request tours where a customer pays, which need
+# Community's demo and wire transfer providers (step 5). It is in no profile and must
+# not be installed on a database in use. It is listed only because every installable
+# addon at the repository root needs a catalogue entry (R20).
+[module.payment_charge_request_demo_test]
+source = "suite"
+licence = "LGPL-3"
+
+# Test-only: checks that the invoices made by charges are valid e-CF of l10n_do_ecf
+# (step 6). It is in no profile and must not be installed on a database in use. It is
+# listed only because every installable addon at the repository root needs a catalogue
+# entry (R20).
+[module.payment_charge_request_ecf_test]
+source = "suite"
+licence = "LGPL-3"
+
+# OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
+
+# Charges by WhatsApp (specs/payment_charge_request.md, step 4): in no profile
+[module.payment_charge_request_whatsapp]
+source = "suite"
+licence = "AGPL-3"
+covers = "Sending a charge's payment link and its reminders by WhatsApp"
 
 # OCA modules of profile do-accounting (oca-replacements 5.1) ------------------------
 
@@ -644,6 +716,13 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Bookings sold in the web shop: the visitor picks a time before paying"
 
+# M5 of specs/payment_btcpay_coins.md (issue #248): generic for any payment provider,
+# needs no BTCPay module. In no profile.
+[module.website_sale_resource_booking_payment_hold]
+source = "suite"
+licence = "AGPL-3"
+covers = "Shop bookings held while their online payment is confirmed"
+
 # Dependencies of the modules above, named by no profile ------------------------
 
 [module.account_payment_base_oca]
@@ -759,6 +838,12 @@ source = "suite"
 licence = "AGPL-3"
 covers = "WhatsApp on leads, quotations and invoices"
 
+# Support tickets from WhatsApp (survey V1, issue #274). In no profile.
+[module.mail_gateway_whatsapp_helpdesk]
+source = "suite"
+licence = "AGPL-3"
+covers = "Support tickets from WhatsApp conversations"
+
 [module.website_seo_structured_data]
 source = "suite"
 licence = "LGPL-3"
@@ -778,6 +863,34 @@ dependency_only = true
 [module.mail_gateway_whatsapp]
 source = "oca"
 repo = "OCA/social"
+licence = "AGPL-3"
+dependency_only = true
+
+# Document folders, for dms_field and dms_file_search (specs/office-tools-survey.md T5, T6).
+[module.dms]
+source = "oca"
+repo = "OCA/dms"
+licence = "LGPL-3"
+dependency_only = true
+
+# Field service orders, for fieldservice_worksheet (specs/fieldservice_worksheet.md).
+[module.fieldservice]
+source = "oca"
+repo = "OCA/field-service"
+licence = "AGPL-3"
+dependency_only = true
+
+# Territories, a dependency of fieldservice.
+[module.base_territory]
+source = "oca"
+repo = "OCA/field-service"
+licence = "AGPL-3"
+dependency_only = true
+
+# Tickets for mail_gateway_whatsapp_helpdesk (specs/mail_gateway_whatsapp_helpdesk.md 1.1)
+[module.helpdesk_mgmt]
+source = "oca"
+repo = "OCA/helpdesk"
 licence = "AGPL-3"
 dependency_only = true
 
@@ -871,6 +984,11 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Automatic charges of contract invoices to a saved payment method"
 
+[module.contract_payment_link]
+source = "suite"
+licence = "AGPL-3"
+covers = "Contracts paid by a payment link emailed with each invoice, with reminders and the unpaid rule"
+
 # Test-only: holds the contract_payment_token tests that need Community's demo
 # payment provider. It is in no profile and must not be installed on a database in
 # use. It is listed only because every installable addon at the repository root needs
@@ -894,6 +1012,19 @@ covers = "Contract products in the web shop: contract, saved payment method and 
 # database in use. It is listed only because every installable addon at the
 # repository root needs a catalogue entry (R20).
 [module.website_sale_contract_demo_test]
+source = "suite"
+licence = "AGPL-3"
+
+[module.website_sale_contract_payment_link]
+source = "suite"
+licence = "AGPL-3"
+covers = "Contract products in the web shop paid by a link with each invoice, without a saved payment method"
+
+# Test-only: holds the website_sale_contract_payment_link tests that need Community's
+# wire transfer and demo payment providers. It is in no profile and must not be
+# installed on a database in use. It is listed only because every installable addon at
+# the repository root needs a catalogue entry (R20).
+[module.website_sale_contract_payment_link_demo_test]
 source = "suite"
 licence = "AGPL-3"
 
@@ -938,6 +1069,37 @@ source = "suite"
 licence = "AGPL-3"
 covers = "Rental prices by hour, day, week and month, with bulk prices"
 
+# Rentals: late returns and deposits, step 1 (spec issue #220, issue #229). In no
+# profile.
+[module.rental_return]
+source = "suite"
+licence = "AGPL-3"
+covers = "Rental returns: due moments, overdue list and reminders, damage, loss, charges and their invoices"
+
+# Rentals: security deposits, step 3 (spec issue #220, issue #269). In no profile.
+[module.rental_deposit]
+source = "suite"
+licence = "AGPL-3"
+covers = "Security deposits on rentals: request, collection, blocks, receipts, settlement and refund"
+
+[module.rental_deposit_demo_test]
+source = "suite"
+licence = "AGPL-3"
+
+# Rentals: late fees, step 2 (spec issue #220, issue #267). In no profile.
+[module.rental_late_fee]
+source = "suite"
+licence = "AGPL-3"
+covers = "Late-return fee policies by company, category and product, fees computed at each return, estimates and waivers"
+
+# Rentals: Dominican e-CF for charges and deposits, step 4 (spec issue #220, issue
+# #285). Installs itself with l10n_do_ecf, rental_late_fee and rental_deposit. In no
+# profile.
+[module.l10n_do_ecf_rental]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican e-CF for rental charge and deposit invoices, and deposit credit notes after 30 days"
+
 [module.sale_start_end_dates]
 source = "oca"
 repo = "OCA/sale-workflow"
@@ -950,6 +1112,144 @@ repo = "OCA/sale-workflow"
 licence = "AGPL-3"
 dependency_only = true
 
+[module.sign_oca]
+source = "oca"
+repo = "OCA/sign"
+licence = "AGPL-3"
+dependency_only = true
+
+# Crypto treasury, step 1 (issue #234, specs/payment_crypto_treasury.md M1). In no
+# profile.
+[module.account_crypto_ledger]
+source = "suite"
+licence = "LGPL-3"
+covers = "Crypto assets held by place: lots, cost, remeasurement, gains and their journal entries"
+
+# Crypto treasury, step 2c (issue #281, specs/payment_crypto_treasury.md M5). In no
+# profile.
+[module.account_crypto_reconcile]
+source = "suite"
+licence = "LGPL-3"
+covers = "Statements of crypto sources matched against crypto movements, with differences and balance checks"
+
+# Crypto treasury, step 2b (issue #273, specs/payment_crypto_treasury.md M3). In no
+# profile.
+[module.account_crypto_conversion]
+source = "suite"
+licence = "LGPL-3"
+covers = "Sales of received crypto assets on an exchange: rules, limits, safety switches, approvals, simulator"
+
+# Crypto treasury, step 3a (issue #283, specs/payment_crypto_treasury.md M4). In no
+# profile.
+[module.account_crypto_conversion_kraken]
+source = "suite"
+licence = "LGPL-3"
+covers = "Kraken connector for crypto asset conversions: markets, limit sell orders, fills, ledger"
+
+# Crypto treasury, step 2a (issue #272, specs/payment_crypto_treasury.md M2). In no
+# profile.
+[module.payment_crypto_receipt]
+source = "suite"
+licence = "LGPL-3"
+covers = "Customer payments received in crypto assets through a payment provider, booked as receipts of the crypto sub-ledger"
+
+# Binance Pay as a payment provider (spec #218, issue #231: steps S1 and S2). In no
+# profile.
+[module.payment_binance_merchant]
+source = "suite"
+licence = "LGPL-3"
+covers = "Binance Pay for businesses with a Binance merchant account: orders, webhooks, states, refunds"
+
+# Test-only: holds the payment_binance_merchant tests at every place that takes online
+# payments (spec #218, issue #264: step S4). It is in no profile and must not be
+# installed on a database in use. It is listed only because every installable addon at
+# the repository root needs a catalogue entry (R20).
+[module.payment_binance_merchant_places_test]
+source = "suite"
+licence = "AGPL-3"
+
+# Dominican setup for Binance Pay (spec #218, issue #264: step S5). Installed
+# automatically with payment_binance_merchant and l10n_do_dgii_formats. In no profile.
+[module.l10n_do_payment_binance_merchant]
+source = "suite"
+licence = "LGPL-3"
+covers = "Binance Pay in the Dominican Republic: how the provider's journal is reported to DGII, and a notice on crypto assets"
+
+# Payroll foundation (specs/hr-payroll-survey.md §5.2 and §6 H1, H2; issue #239). In no
+# profile yet: the survey's do-payroll profile is a separate issue (survey R3).
+# E1-E4, E6, E10, E12 (part)
+[module.payroll]
+source = "oca"
+repo = "OCA/payroll"
+licence = "LGPL-3"
+covers = "Salary structures and rules, payslips, payslip batches, worked days from the schedule and leaves, payslip PDF and email"
+
+# E8
+[module.payroll_account]
+source = "oca"
+repo = "OCA/payroll"
+licence = "LGPL-3"
+covers = "A journal entry for each confirmed payslip, from accounts set on the salary rules"
+
+# E5: OCA modules ported here from their 18.0 branches (survey H2); see their VENDORED.md
+[module.base_time_parameter]
+source = "suite"
+licence = "LGPL-3"
+covers = "Parameters whose value changes on dates, per company, read by date from any model"
+
+[module.payroll_rule_time_parameter]
+source = "suite"
+licence = "LGPL-3"
+covers = "Dated figures for salary rules: a rule reads the value valid on the payslip's start date"
+
+# E4, E10 (survey H1): our corrections of released payroll until OCA releases PRs #345,
+# #336 and #330; see payroll_worked_days_fix/readme/DESCRIPTION.md for when to remove it.
+[module.payroll_worked_days_fix]
+source = "suite"
+licence = "LGPL-3"
+covers = "Payslips in months with public holidays, payslip emails that reach the employee, worked days within the employment dates"
+
+# Survey H3 (issue #253): Dominican payroll, AGPL-3; in no profile yet.
+[module.l10n_do_payroll]
+source = "suite"
+licence = "AGPL-3"
+covers = "Dominican payroll: dated legal figures, legal decisions, employee TSS and ISR data, monthly and fortnightly payslips with TSS, INFOTEP and ISR, part months and leave, locked payslips with reversal and correction, entries on the l10n_do chart, payroll-only access, the pay stub"
+
+# Survey H13 (issue #315): OCA's appraisals, ported here from its 18.0 release;
+# AGPL-3; in no profile. See hr_appraisal_oca/VENDORED.md.
+[module.hr_appraisal_oca]
+source = "suite"
+licence = "AGPL-3"
+covers = "Employee appraisals: templates, a self-assessment private until the employee publishes it, manager feedback shared when the manager decides"
+
+# Language models the business chooses (specs/crm_lead_suggestion.md, step 1). In no
+# profile.
+[module.language_model_provider]
+source = "suite"
+licence = "LGPL-3"
+covers = "Language models the business chooses: providers, legal choices, masking, request log"
+
+# Suggestions on opportunities from a language model (specs/crm_lead_suggestion.md,
+# step 2c). In no profile.
+[module.crm_lead_suggestion]
+source = "suite"
+licence = "LGPL-3"
+covers = "Next step, summary and draft reply on opportunities from a language model"
+
+# Provider kind Ollama for language_model_provider (specs/crm_lead_suggestion.md,
+# step 2a). In no profile.
+[module.language_model_provider_ollama]
+source = "suite"
+licence = "LGPL-3"
+covers = "Language models on the business's own server, through Ollama"
+
+# Provider kind for OpenAI-compatible hosted services, for language_model_provider
+# (specs/crm_lead_suggestion.md, step 2b). In no profile.
+[module.language_model_provider_openai]
+source = "suite"
+licence = "LGPL-3"
+covers = "Paid hosted language models through the OpenAI-compatible API, with the business's own key"
+
 # Crypto payments (issue #222, base of #216): the BTCPay Server team's provider, ported
 # here from its 20.0 branch. GPL-3, so only GPL-3 or AGPL-3 modules may depend on it
 # (standards/licences.md). In no profile yet.
@@ -958,6 +1258,41 @@ source = "suite"
 licence = "GPL-3"
 covers = "Payments in cryptocurrencies through a BTCPay Server store, with refunds"
 
+[module.payment_btcpay_coins]
+source = "suite"
+licence = "GPL-3"
+covers = "Bitcoin, Lightning, USDT and Monero per place on a BTCPay provider, with payment reviews"
+
+[module.payment_btcpay_refund]
+source = "suite"
+licence = "GPL-3"
+covers = "Crypto refunds in the coin the customer used, by BTCPay claim link or sent by hand"
+
+[module.payment_btcpay_setup]
+source = "suite"
+licence = "GPL-3"
+covers = "Connection test, setup guide and legal and tax choices of a BTCPay provider"
+
+# Test-only: holds the payment_btcpay_coins tests for places contract and donation and
+# for sale orders, which need OCA's contract and Community's website_payment and sale.
+# It is in no profile and must not be installed on a database in use. It is listed only because every
+# installable addon at the repository root needs a catalogue entry (R20).
+[module.payment_btcpay_coins_contract_test]
+source = "suite"
+licence = "AGPL-3"
+
+# Places "quotation" and "shop" of the BTCPay coins (specs/payment_btcpay_coins.md, M4
+# and M9). Installed automatically with their dependencies; in no profile.
+[module.sale_payment_btcpay]
+source = "suite"
+licence = "GPL-3"
+covers = "Crypto payments of quotations and down payments, without a second payment while one confirms"
+
+[module.website_sale_payment_btcpay]
+source = "suite"
+licence = "GPL-3"
+covers = "Crypto payments in the web shop, with the payment's status on the confirmation page"
+
 # Test-only: holds the payment_btcpayserver tests of the shop, online quotation, portal
 # invoice and payment link flows, which need website_sale. It is in no profile and must
 # not be installed on a database in use. It is listed only because every installable
@@ -965,6 +1300,51 @@ covers = "Payments in cryptocurrencies through a BTCPay Server store, with refun
 [module.payment_btcpayserver_flow_test]
 source = "suite"
 licence = "GPL-3"
+
+# P8: OCA's module, vendored here with a fix for Community's hr_holidays demo data
+# (survey §8 finding 1); see its VENDORED.md. Drop this copy for OCA's release once it
+# has the fix.
+[module.hr_employee_calendar_planning]
+source = "suite"
+licence = "AGPL-3"
+covers = "Working times that change by date (seasonal or part-time periods)"
+
+# T4: OCA's 18.0 module, ported here; see its VENDORED.md
+[module.hr_timesheet_sheet_activity]
+source = "suite"
+licence = "AGPL-3"
+covers = "Reminders to submit and review timesheet sheets, one per person and period"
+
+# T2, T3 (services profile, survey §6.1); here only as a dependency of the above
+[module.hr_timesheet_sheet]
+source = "oca"
+repo = "OCA/timesheet"
+licence = "AGPL-3"
+dependency_only = true
+
+[module.web_widget_x2many_2d_matrix]
+source = "oca"
+repo = "OCA/web"
+licence = "AGPL-3"
+dependency_only = true
+
+# Field service worksheets (specs/fieldservice_worksheet.md, step I1, issue #307):
+# templates of checks, readings and photos copied into OCA field service orders, required
+# answers that block completion, the report and retention. AGPL-3 because it extends
+# OCA's fieldservice. In no profile yet.
+[module.fieldservice_worksheet]
+source = "suite"
+licence = "AGPL-3"
+covers = "Worksheets on field service orders: required checks, readings and photos"
+
+# The technician's day on the phone (specs/fieldservice_worksheet.md, steps I2 and I3,
+# issues #324, #325 and #335): the page /mi-dia, which keeps working without signal
+# and sends later, over OCA's field service orders. AGPL-3 because it extends OCA's
+# fieldservice. In no profile yet.
+[module.fieldservice_worker_day]
+source = "suite"
+licence = "AGPL-3"
+covers = "The technician's day on the phone, offline: orders, worksheets, time, signature"
 
 # Document storage (issue #300, specs/office-tools-survey.md T6): search DMS files by
 # their text. Needs OCA's dms and pdfminer.six, which enter the lock through
@@ -995,3 +1375,65 @@ covers = "D5: a document folder inside each invoice's form"
 source = "suite"
 licence = "AGPL-3"
 covers = "D5: a document folder inside each project's form"
+
+# Crypto treasury, step 3b (issue #291, specs/payment_crypto_treasury.md M6). GPL-3,
+# because it depends on the GPL-3 payment_btcpayserver. In no profile.
+[module.payment_btcpayserver_crypto_receipt]
+source = "suite"
+licence = "GPL-3"
+covers = "Crypto receipts and source reconciliation rows from BTCPay Server"
+
+# Crypto treasury, step 3c (issue #291, specs/payment_crypto_treasury.md M7). In no
+# profile.
+[module.payment_binance_merchant_crypto_receipt]
+source = "suite"
+licence = "LGPL-3"
+covers = "Crypto receipts and source reconciliation rows from Binance Pay"
+
+[module.pos_online_payment_btcpay]
+source = "suite"
+licence = "GPL-3"
+covers = "BTCPay coins on point of sale and self-order online payments, with waiting screens and payments without an open order"
+
+# Test-only: holds the pos_online_payment_btcpay tests of self-order (place self_order,
+# the kiosk told while a payment confirms), which need Community's
+# pos_online_payment_self_order. It is in no profile and must not be installed on a
+# database in use. It is listed only because every installable addon at the repository
+# root needs a catalogue entry (R20).
+[module.pos_online_payment_btcpay_self_order_test]
+source = "suite"
+licence = "GPL-3"
+
+# Test-only: holds the payment_btcpay_refund tests that need payment_btcpay_setup (the
+# refund basis of the legal and tax choices and the refunds agree). It is in no profile
+# and must not be installed on a database in use. It is listed only because every
+# installable addon at the repository root needs a catalogue entry (R20).
+[module.payment_btcpay_refund_setup_test]
+source = "suite"
+licence = "GPL-3"
+
+# Test-only: holds the pos_online_payment_btcpay tests that need payment_btcpay_setup
+# (the notice about crypto currencies on the point of sale pay page). It is in no
+# profile and must not be installed on a database in use. It is listed only because
+# every installable addon at the repository root needs a catalogue entry (R20).
+[module.pos_online_payment_btcpay_setup_test]
+source = "suite"
+licence = "GPL-3"
+
+# H3
+[module.website_helpdesk_mgmt]
+source = "suite"
+licence = "AGPL-3"
+covers = "Helpdesk tickets from a public website form, without signing in"
+
+# H6
+[module.helpdesk_mgmt_assign_method]
+source = "suite"
+licence = "AGPL-3"
+covers = "Automatic assignment of new tickets to available team members"
+
+# H6
+[module.helpdesk_mgmt_assign_method_hr_holidays]
+source = "suite"
+licence = "AGPL-3"
+covers = "Automatic ticket assignment skips team members on leave"

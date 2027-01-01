@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R48 -->
+    <menuitem
+        id="menu_l10n_do_ecf_import_batch"
+        name="e-CF imports"
+        parent="account.menu_finance_payables"
+        action="action_l10n_do_ecf_import_batch"
+        groups="account.group_account_invoice"
+        sequence="6"
+    />
+    <record id="action_l10n_do_ecf_import_settings" model="ir.actions.act_window">
+        <field name="name">Supplier e-CF import</field>
+        <field name="res_model">l10n_do_ecf.import.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+    <menuitem
+        id="menu_l10n_do_ecf_import_settings"
+        name="Supplier e-CF import"
+        parent="account.menu_finance_configuration"
+        action="action_l10n_do_ecf_import_settings"
+        groups="account.group_account_invoice"
+        sequence="42"
+    />
+</odoo>

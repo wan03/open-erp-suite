@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="payment_provider_form" model="ir.ui.view">
+        <field name="name">payment.provider.form.binance_merchant</field>
+        <field name="model">payment.provider</field>
+        <field name="inherit_id" ref="payment.payment_provider_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <!-- R23 (M23): test state moves real money. -->
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    name="binance_test_warning"
+                    invisible="code != 'binance_merchant' or state != 'test'"
+                >Binance has no test environment: payments made in test state are real.</div>
+                <!-- R12 (M3) -->
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    name="binance_list_changed"
+                    invisible="code != 'binance_merchant' or not binance_list_changed_warning"
+                >
+                    <field name="binance_list_changed_warning" nolabel="1" />
+                </div>
+            </xpath>
+            <group name="provider_credentials" position="inside">
+                <group
+                    name="binance_credentials"
+                    string="Binance Pay"
+                    invisible="code != 'binance_merchant'"
+                >
+                    <field
+                        name="binance_api_key"
+                        required="code == 'binance_merchant' and state != 'disabled'"
+                    />
+                    <field
+                        name="binance_secret_key"
+                        password="True"
+                        required="code == 'binance_merchant' and state != 'disabled'"
+                    />
+                    <field
+                        name="binance_trade_prefix"
+                        required="code == 'binance_merchant'"
+                    />
+                    <field
+                        name="binance_api_url"
+                        groups="base.group_no_one"
+                        required="code == 'binance_merchant'"
+                    />
+                    <field
+                        name="binance_cert_refreshed_at"
+                        groups="base.group_no_one"
+                    />
+                    <div colspan="2">
+                        <button
+                            name="action_binance_test_connection"
+                            type="object"
+                            string="Test connection"
+                            class="btn-secondary"
+                            icon="fa-plug"
+                        />
+                    </div>
+                </group>
+            </group>
+            <group name="provider_config" position="inside">
+                <group
+                    name="binance_orders"
+                    string="Binance orders"
+                    invisible="code != 'binance_merchant'"
+                >
+                    <field name="binance_pricing_mode" widget="radio" />
+                    <field
+                        name="binance_order_currency_id"
+                        invisible="binance_pricing_mode != 'local_rate'"
+                        required="code == 'binance_merchant' and binance_pricing_mode == 'local_rate'"
+                    />
+                    <field name="binance_crypto_codes" />
+                    <field name="binance_extra_fiat_codes" />
+                    <field name="binance_pay_codes" />
+                    <field name="binance_goods_type" />
+                    <field name="binance_goods_category" />
+                    <field name="binance_checkout_page" widget="radio" />
+                </group>
+            </group>
+            <notebook position="inside">
+                <!-- R10-R13: who can use Binance. -->
+                <page
+                    string="Eligibility"
+                    name="binance_eligibility"
+                    invisible="code != 'binance_merchant' or state == 'disabled'"
+                >
+                    <div
+                        class="alert alert-danger"
+                        role="alert"
+                        name="binance_country_warning"
+                        invisible="not binance_country_warning"
+                    >
+                        <field name="binance_country_warning" nolabel="1" />
+                    </div>
+                    <group>
+                        <group name="binance_prohibited_list">
+                            <field
+                                name="binance_prohibited_country_ids"
+                                widget="many2many_tags"
+                            />
+                            <field name="binance_prohibited_regions" />
+                            <field name="binance_prohibited_list_date" />
+                            <field name="binance_prohibited_checked_on" />
+                            <field name="binance_prohibited_list_url" widget="url" />
+                            <field name="binance_prohibited_pdf_url" widget="url" />
+                        </group>
+                        <group name="binance_eligibility_actions">
+                            <field name="binance_eligibility_confirmed" />
+                            <div colspan="2">
+                                <button
+                                    name="action_open_decision_form"
+                                    type="object"
+                                    string="Confirm Binance's requirements"
+                                    class="btn-primary"
+                                    context="{'decision_topic': 'binance_eligibility'}"
+                                    groups="base.group_system"
+                                />
+                                <button
+                                    name="action_binance_exclude_countries"
+                                    type="object"
+                                    string="Exclude the listed countries"
+                                    class="btn-secondary ms-2"
+                                    groups="base.group_system"
+                                />
+                            </div>
+                        </group>
+                    </group>
+                    <field name="binance_eligibility_note" />
+                </page>
+                <!-- R15 -->
+                <page
+                    string="Decisions"
+                    name="binance_decisions"
+                    invisible="code != 'binance_merchant'"
+                >
+                    <field name="binance_decision_ids">
+                        <list create="0" delete="0" edit="0">
+                            <field name="decided_at" />
+                            <field name="topic_title" />
+                            <field name="option_label" />
+                            <field name="user_id" />
+                            <field name="list_date" optional="hide" />
+                            <field name="sources" optional="hide" />
+                            <field name="is_superseded" />
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

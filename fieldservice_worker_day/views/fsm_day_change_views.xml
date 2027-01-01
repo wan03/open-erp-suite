@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R88: one change a phone sent, read-only. -->
+    <record id="fsm_day_change_form" model="ir.ui.view">
+        <field name="name">fsm.day.change.form</field>
+        <field name="model">fsm.day.change</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button
+                        name="action_fsm_day_resolve"
+                        type="object"
+                        string="Mark as resolved"
+                        class="btn-primary"
+                        groups="fieldservice.group_fsm_dispatcher"
+                        invisible="state != 'rejected' or resolved"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="user_id" />
+                            <field name="order_id" />
+                            <field name="kind" />
+                            <field name="value_text" />
+                            <field name="code" />
+                            <field name="message" />
+                        </group>
+                        <group>
+                            <field name="device_time" />
+                            <field name="received_at" />
+                            <field name="offset_seconds" />
+                            <field name="device_id" />
+                            <field name="device_seq" />
+                            <field name="client_id" />
+                        </group>
+                    </group>
+                    <group invisible="not resolved">
+                        <field name="resolved_by" />
+                        <field name="resolved_on" />
+                        <field name="resolution_note" />
+                    </group>
+                    <field name="attachment_ids" widget="many2many_binary" />
+                    <field name="payload" />
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="fsm_day_change_list" model="ir.ui.view">
+        <field name="name">fsm.day.change.list</field>
+        <field name="model">fsm.day.change</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="received_at" />
+                <field name="user_id" />
+                <field name="order_id" />
+                <field name="kind" />
+                <field name="state" />
+                <field name="message" />
+                <field name="resolved" />
+            </list>
+        </field>
+    </record>
+</odoo>

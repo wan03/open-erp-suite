@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <menuitem
+        id="menu_payment_btcpay_refund_task"
+        name="Crypto refunds"
+        parent="account.menu_finance_receivables"
+        action="action_payment_btcpay_refund_task"
+        groups="account.group_account_invoice"
+        sequence="61"
+    />
+</odoo>

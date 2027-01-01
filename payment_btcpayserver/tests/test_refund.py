@@ -18,8 +18,7 @@ _PAYMENT_TX = "odoo.addons.payment.models.payment_transaction"
 _ALL_LOGGERS = (_CONTROLLER, _TX_MODEL, _PAYMENT_TX)
 
 
-@tagged("post_install", "-at_install")
-class TestBTCPayRefund(BTCPayCommon, PaymentHttpCommon):
+class BTCPayRefundCase(BTCPayCommon, PaymentHttpCommon):
     def setUp(self):
         super().setUp()
         self.amount = 100.0
@@ -35,21 +34,9 @@ class TestBTCPayRefund(BTCPayCommon, PaymentHttpCommon):
     def _refund_requests(self):
         return self.fake.calls_to("POST", "/refund")
 
-    @mute_logger(*_ALL_LOGGERS)
-    def test_full_refund(self):
-        """#222 (3, 5): a full refund asks BTCPay for a pull payment in the
-        configured variant, offering every enabled payout method of the store
-        (any coin); the refund waits for the customer with the claim link."""
-        refund = self._refund()
-        self.assertEqual(refund.amount, -100.0)
-        (call,) = self._refund_requests()
-        self.assertIn(f"/invoices/{self.invoice['id']}/refund", call[1])
-        self.assertEqual(call[2]["refundVariant"], "Fiat")
-        self.assertEqual(call[2]["payoutMethods"], ["BTC-CHAIN", "BTC-LN", "LTC-CHAIN"])
-        self.assertEqual(refund.state, "pending")
-        pull_payment = self.fake.pull_payments[refund.provider_reference]
-        self.assertEqual(refund.btcpay_refund_link, pull_payment["viewLink"])
 
+@tagged("post_install", "-at_install")
+class TestBTCPayRefund(BTCPayRefundCase):
     @mute_logger(*_ALL_LOGGERS)
     def test_full_refund_variant(self):
         """#222 (3): the full refund uses the variant chosen on the provider."""
@@ -70,52 +57,12 @@ class TestBTCPayRefund(BTCPayCommon, PaymentHttpCommon):
         self.assertEqual(refund.state, "pending")
 
     @mute_logger(*_ALL_LOGGERS)
-    def test_refund_twice(self):
-        """#222 (5): a second full refund while the first one is pending is
-        refused without asking BTCPay; partial refunds add up to the paid
-        amount and no further."""
-        self._refund()
-        second = self._refund()
-        self.assertEqual(second.state, "error")
-        self.assertIn("refund", second.state_message)
-        self.assertEqual(len(self._refund_requests()), 1)
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_partial_refunds_up_to_the_paid_amount(self):
-        """#222 (5): partial refunds are accepted while they stay within the
-        paid amount."""
-        self.assertEqual(self._refund(60.0).state, "pending")
-        self.assertEqual(self._refund(40.0).state, "pending")
-        third = self._refund(0.01)
-        self.assertEqual(third.state, "error")
-        self.assertEqual(len(self._refund_requests()), 2)
-
-    @mute_logger(*_ALL_LOGGERS)
     def test_refund_more_than_paid(self):
         """#222 (5): a refund of more than was paid is refused without asking
         BTCPay."""
         refund = self._refund(100.01)
         self.assertEqual(refund.state, "error")
         self.assertFalse(self._refund_requests())
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_failed_refund_does_not_block_a_retry(self):
-        """#222 (3): a refund BTCPay refused is in error and does not count
-        against the refundable amount."""
-        self.fake.failures[("POST", "/refund")] = 422
-        failed = self._refund()
-        self.assertEqual(failed.state, "error")
-        del self.fake.failures[("POST", "/refund")]
-        self.assertEqual(self._refund().state, "pending")
-
-    @mute_logger(*_ALL_LOGGERS)
-    def test_refund_without_store_methods(self):
-        """#222 (3): when the store's methods cannot be listed the refund is
-        still requested, letting BTCPay choose."""
-        self.fake.failures[("GET", "/payment-methods")] = 500
-        refund = self._refund()
-        self.assertEqual(refund.state, "pending")
-        self.assertNotIn("payoutMethods", self._refund_requests()[0][2])
 
     # === payouts === #
 
@@ -168,3 +115,70 @@ class TestBTCPayRefund(BTCPayCommon, PaymentHttpCommon):
         provider_b = self._btcpay_provider_for(company_b, "StoreFakeB3", "key-b3")
         self._payout_webhook(refund, "Completed", provider=provider_b)
         self.assertEqual(refund.state, "pending")
+
+
+@tagged("at_install", "-post_install")
+class TestBTCPayRefundOwnRequests(BTCPayRefundCase):
+    """The refund this module asks BTCPay for, which a module built on it may
+    change on purpose (payment_btcpay_refund offers only the payout method of
+    the coin the customer used, its spec's R80; refuses a refund while
+    another one of the payment is in progress, R87; and refunds by hand what
+    BTCPay refuses, R92). These tests run at install, which Odoo does right
+    after loading this module and before any module that depends on it: they
+    check this module's behaviour whatever else is installed (#310, as #295
+    did for the checkout and the webhook)."""
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_full_refund(self):
+        """#222 (3, 5): a full refund asks BTCPay for a pull payment in the
+        configured variant, offering every enabled payout method of the store
+        (any coin); the refund waits for the customer with the claim link."""
+        refund = self._refund()
+        self.assertEqual(refund.amount, -100.0)
+        (call,) = self._refund_requests()
+        self.assertIn(f"/invoices/{self.invoice['id']}/refund", call[1])
+        self.assertEqual(call[2]["refundVariant"], "Fiat")
+        self.assertEqual(call[2]["payoutMethods"], ["BTC-CHAIN", "BTC-LN", "LTC-CHAIN"])
+        self.assertEqual(refund.state, "pending")
+        pull_payment = self.fake.pull_payments[refund.provider_reference]
+        self.assertEqual(refund.btcpay_refund_link, pull_payment["viewLink"])
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_refund_twice(self):
+        """#222 (5): a second full refund while the first one is pending is
+        refused without asking BTCPay; partial refunds add up to the paid
+        amount and no further."""
+        self._refund()
+        second = self._refund()
+        self.assertEqual(second.state, "error")
+        self.assertIn("refund", second.state_message)
+        self.assertEqual(len(self._refund_requests()), 1)
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_partial_refunds_up_to_the_paid_amount(self):
+        """#222 (5): partial refunds are accepted while they stay within the
+        paid amount."""
+        self.assertEqual(self._refund(60.0).state, "pending")
+        self.assertEqual(self._refund(40.0).state, "pending")
+        third = self._refund(0.01)
+        self.assertEqual(third.state, "error")
+        self.assertEqual(len(self._refund_requests()), 2)
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_failed_refund_does_not_block_a_retry(self):
+        """#222 (3): a refund BTCPay refused is in error and does not count
+        against the refundable amount."""
+        self.fake.failures[("POST", "/refund")] = 422
+        failed = self._refund()
+        self.assertEqual(failed.state, "error")
+        del self.fake.failures[("POST", "/refund")]
+        self.assertEqual(self._refund().state, "pending")
+
+    @mute_logger(*_ALL_LOGGERS)
+    def test_refund_without_store_methods(self):
+        """#222 (3): when the store's methods cannot be listed the refund is
+        still requested, letting BTCPay choose."""
+        self.fake.failures[("GET", "/payment-methods")] = 500
+        refund = self._refund()
+        self.assertEqual(refund.state, "pending")
+        self.assertNotIn("payoutMethods", self._refund_requests()[0][2])

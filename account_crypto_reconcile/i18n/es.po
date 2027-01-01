@@ -1,0 +1,1457 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_crypto_reconcile
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-31 20:00+0000\n"
+"PO-Revision-Date: 2026-12-31 20:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "%(count)s lines are «%(state)s»."
+msgstr "%(count)s líneas están en «%(state)s»."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid ""
+"%(created)s lines added, %(duplicates)s already imported, %(outside)s "
+"outside the period, %(other)s of another crypto asset, %(errors)s refused."
+msgstr ""
+"%(created)s líneas añadidas, %(duplicates)s ya importadas, %(outside)s fuera"
+" del periodo, %(other)s de otro criptoactivo, %(errors)s rechazadas."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "%(movement)s posted from line %(ref)s of %(statement)s."
+msgstr "%(movement)s registrado desde la línea %(ref)s de %(statement)s."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid ""
+"%(origin)s: %(created)s lines added, %(duplicates)s already imported, "
+"%(outside)s outside the period, %(other)s of another crypto asset, "
+"%(errors)s refused."
+msgstr ""
+"%(origin)s: %(created)s líneas añadidas, %(duplicates)s ya importadas, "
+"%(outside)s fuera del periodo, %(other)s de otro criptoactivo, %(errors)s "
+"rechazadas."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid ""
+"%(qty)s or its fee %(fee)s is not a quantity of %(coin)s (at most %(dec)s "
+"decimals)."
+msgstr ""
+"%(qty)s o su comisión %(fee)s no es una cantidad de %(coin)s (como máximo "
+"%(dec)s decimales)."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "%s is not a number."
+msgstr "%s no es un número."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "%s is not an amount."
+msgstr "%s no es un importe."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "%s movements in «Missing in the source» have no note."
+msgstr "%s movimientos de «Falta en la fuente» no tienen nota."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "A line is matched with a movement of its statement's place."
+msgstr ""
+"Una línea se concilia con un movimiento de la ubicación de su extracto."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "A movement is created only for a line missing in the books."
+msgstr "Solo se crea un movimiento para una línea que falta en libros."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid ""
+"A movement of kind «%s» is not posted again from a statement: cancel it and "
+"record it again from where it came from, or explain the difference."
+msgstr ""
+"Un movimiento de tipo «%s» no se vuelve a registrar desde un extracto: "
+"anúlelo y regístrelo de nuevo desde su origen, o explique la diferencia."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "A purchase is recorded only for an incoming line missing in the books."
+msgstr ""
+"Solo se registra una compra para una línea de entrada que falta en libros."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "A reconciled statement cannot be deleted."
+msgstr "Un extracto conciliado no se puede eliminar."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.constraint,message:account_crypto_reconcile.constraint_account_crypto_statement_money_statement_currency_unique
+msgid "A statement has one money row per currency."
+msgstr "Un extracto tiene una fila de dinero por moneda."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__quantity_text
+msgid "Amount as given"
+msgstr "Importe tal como viene"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__col_amount
+msgid "Amount column"
+msgstr "Columna del importe"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement_money__reported_text
+msgid "Amount in the currency, with a decimal point."
+msgstr "Importe en la moneda, con punto decimal."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "An explanation needs a note."
+msgstr "Una explicación necesita una nota."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__asset_display
+msgid "Asset"
+msgstr "Activo"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__col_asset
+msgid "Asset column"
+msgstr "Columna del activo"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__message_attachment_count
+msgid "Attachment Count"
+msgstr "Número de adjuntos"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement__source__btcpay
+msgid "BTCPay Server"
+msgstr "BTCPay Server"
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_form
+msgid "Back to draft"
+msgstr "Volver a borrador"
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_form
+msgid "Balance"
+msgstr "Saldo"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__balance_differs
+msgid "Balance Differs"
+msgstr "El saldo difiere"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__books_balance
+msgid "Balance in the books at the end"
+msgstr "Saldo en libros al final"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__reported_balance_text
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__reported_text
+msgid "Balance reported by the source"
+msgstr "Saldo informado por la fuente"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement__source__binance_pay
+msgid "Binance Pay"
+msgstr "Binance Pay"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__match_by__person
+msgid "By a person"
+msgstr "Por una persona"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__match_by__amount_time
+msgid "By amount and time"
+msgstr "Por cantidad y hora"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__match_by__reference
+msgid "By reference"
+msgstr "Por referencia"
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_exchange_fee_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_explain_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_import_wizard_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "Choose the movement of this line before confirming it."
+msgstr "Elija el movimiento de esta línea antes de confirmarla."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_import_wizard__template_id
+msgid "Column template"
+msgstr "Plantilla de columnas"
+
+#. module: account_crypto_reconcile
+#: model:ir.model,name:account_crypto_reconcile.model_account_crypto_statement_template
+msgid "Column template of a source file"
+msgstr "Plantilla de columnas de un archivo de la fuente"
+
+#. module: account_crypto_reconcile
+#: model:ir.actions.act_window,name:account_crypto_reconcile.account_crypto_statement_template_action
+#: model:ir.ui.menu,name:account_crypto_reconcile.menu_crypto_statement_template
+msgid "Column templates"
+msgstr "Plantillas de columnas"
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_template_view_form
+msgid "Columns"
+msgstr "Columnas"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_template__decimal_mark__,
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_template__delimiter__comma
+msgid "Comma (,)"
+msgstr "Coma (,)"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__company_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__company_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__company_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_import_wizard__company_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__company_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__company_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__company_id
+msgid "Company"
+msgstr "Empresa"
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_line_view_list
+msgid "Confirm"
+msgstr "Confirmar"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement_line__quantity
+msgid "Copy of the quantity for display, search and grouping only."
+msgstr "Copia de la cantidad solo para mostrar, buscar y agrupar."
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_line_view_list
+msgid "Correct"
+msgstr "Corregir"
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_line_view_list
+msgid "Create movement"
+msgstr "Crear movimiento"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__create_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__create_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_explain_wizard__create_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__create_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_import_wizard__create_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__create_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__create_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__create_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template_kind__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__create_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__create_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_explain_wizard__create_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__create_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_import_wizard__create_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__create_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__create_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__create_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template_kind__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__coin_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__coin_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__coin_id
+msgid "Crypto asset"
+msgstr "Criptoactivo"
+
+#. module: account_crypto_reconcile
+#: model:ir.model,name:account_crypto_reconcile.model_account_crypto_log
+msgid "Crypto asset log"
+msgstr "Registro de criptoactivos"
+
+#. module: account_crypto_reconcile
+#: model:ir.model,name:account_crypto_reconcile.model_account_crypto_movement
+msgid "Crypto movement"
+msgstr "Movimiento de criptoactivos"
+
+#. module: account_crypto_reconcile
+#: model:ir.model,name:account_crypto_reconcile.model_account_crypto_operation_mixin
+msgid "Crypto operation wizard"
+msgstr "Asistente de operación con criptoactivos"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__company_currency_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__date_format
+msgid "Date Format"
+msgstr "Formato de fecha"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__decimal_mark
+msgid "Decimal Mark"
+msgstr "Marca decimal"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__delimiter
+msgid "Delimiter"
+msgstr "Separador"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__kind__deposit
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_template_kind__kind__deposit
+msgid "Deposit"
+msgstr "Depósito"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__balance_difference_display
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__difference
+msgid "Difference (books − source)"
+msgstr "Diferencia (libros − fuente)"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__match_state__quantity_differs
+msgid "Different quantity"
+msgstr "Cantidad diferente"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__display_name
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_log__display_name
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_movement__display_name
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_operation_mixin__display_name
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__display_name
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_explain_wizard__display_name
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__display_name
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_import_wizard__display_name
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__display_name
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__display_name
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__display_name
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template_kind__display_name
+msgid "Display Name"
+msgstr "Nombre mostrado"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement__state__draft
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_search
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.constraint,message:account_crypto_reconcile.constraint_account_crypto_statement_template_kind_template_value_unique
+msgid "Each value appears once in a template."
+msgstr "Cada valor aparece una sola vez en una plantilla."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement_template__col_kind
+msgid "Empty: a positive amount is a deposit, a negative one a withdrawal."
+msgstr "Vacía: un importe positivo es un depósito y uno negativo un retiro."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement_template__col_asset
+msgid "Empty: every row is in the place's crypto asset."
+msgstr "Vacía: todas las filas son del criptoactivo de la ubicación."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement__source__exchange
+msgid "Exchange"
+msgstr "Exchange"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_exchange_fee_wizard__fee_kind__exchange_fee
+msgid "Exchange fee"
+msgstr "Comisión del exchange"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_explain_wizard_view_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_line_view_list
+msgid "Explain"
+msgstr "Explicar"
+
+#. module: account_crypto_reconcile
+#: model:ir.model,name:account_crypto_reconcile.model_account_crypto_statement_explain_wizard
+msgid "Explain a statement line"
+msgstr "Explicar una línea del extracto"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__match_state__explained
+msgid "Explained"
+msgstr "Explicado"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__note
+msgid "Explanation"
+msgstr "Explicación"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__balance_note
+msgid "Explanation of the balance difference"
+msgstr "Explicación de la diferencia de saldo"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__reference
+msgid "External reference"
+msgstr "Referencia externa"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__external_refs_text
+msgid "External references (text)"
+msgstr "Referencias externas (texto)"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__fee_text
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__kind__fee
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_template_kind__kind__fee
+msgid "Fee"
+msgstr "Comisión"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__col_fee
+msgid "Fee column"
+msgstr "Columna de la comisión"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_import_wizard__data_file
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement__source__file
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_template_view_form
+msgid "File"
+msgstr "Archivo"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_import_wizard__filename
+msgid "Filename"
+msgstr "Nombre del archivo"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__message_follower_ids
+msgid "Followers"
+msgstr "Seguidores"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Seguidores (contactos)"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__date_from
+msgid "From"
+msgstr "Desde"
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_form
+msgid "Get from the source"
+msgstr "Obtener de la fuente"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__has_message
+msgid "Has Message"
+msgstr "Tiene mensaje"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_log__id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_movement__id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_operation_mixin__id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_explain_wizard__id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_import_wizard__id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template_kind__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Si está marcado, hay mensajes nuevos que requieren su atención."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement__message_has_error
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Si está marcado, algunos mensajes tienen un error de entrega."
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_import_wizard_view_form
+msgid "Import"
+msgstr "Importar"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__import_key
+msgid "Import Key"
+msgstr "Clave de importación"
+
+#. module: account_crypto_reconcile
+#: model:ir.model,name:account_crypto_reconcile.model_account_crypto_statement_import_wizard
+msgid "Import a source file"
+msgstr "Importar un archivo de la fuente"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_form
+msgid "Import file"
+msgstr "Importar archivo"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__message_is_follower
+msgid "Is Follower"
+msgstr "Es seguidor"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__is_money
+msgid "Is Money"
+msgstr "Es dinero"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_log__kind
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__kind
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__kind
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template_kind__kind
+msgid "Kind"
+msgstr "Tipo"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__col_kind
+msgid "Kind column"
+msgstr "Columna del tipo"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__fee_kind
+msgid "Kind of fee"
+msgstr "Tipo de comisión"
+
+#. module: account_crypto_reconcile
+#: model:ir.model,name:account_crypto_reconcile.model_account_crypto_statement_template_kind
+msgid "Kind value of a column template"
+msgstr "Valor de tipo de una plantilla de columnas"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__kind_map_ids
+msgid "Kind values"
+msgstr "Valores de tipo"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__write_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__write_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_explain_wizard__write_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__write_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_import_wizard__write_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__write_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__write_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__write_uid
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template_kind__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__write_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__write_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_explain_wizard__write_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__write_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_import_wizard__write_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__write_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__write_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__write_date
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template_kind__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__template_id
+msgid "Last column template"
+msgstr "Última plantilla de columnas"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement_template__company_id
+msgid "Leave empty to share the template between companies."
+msgstr "Déjela vacía para compartir la plantilla entre empresas."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__line_ids
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_explain_wizard__line_id
+msgid "Line"
+msgstr "Línea"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "Line %(ref)s of %(statement)s confirmed with %(movement)s."
+msgstr "Línea %(ref)s de %(statement)s confirmada con %(movement)s."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "Line %(ref)s of %(statement)s explained: %(note)s"
+msgstr "Línea %(ref)s de %(statement)s explicada: %(note)s"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__line_count
+msgid "Line Count"
+msgstr "Número de líneas"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__coin_line_ids
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_form
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_list
+msgid "Lines"
+msgstr "Líneas"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__open_count
+msgid "Lines to review"
+msgstr "Líneas por revisar"
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_form
+msgid "Mark as reconciled"
+msgstr "Marcar como conciliado"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__match_state
+msgid "Match State"
+msgstr "Estado de conciliación"
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_form
+msgid "Match again"
+msgstr "Volver a conciliar"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__match_by
+msgid "Matched"
+msgstr "Conciliado"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__message_has_error
+msgid "Message Delivery error"
+msgstr "Error de entrega del mensaje"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__message_ids
+msgid "Messages"
+msgstr "Mensajes"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__match_state__missing_in_books
+msgid "Missing in the books"
+msgstr "Falta en libros"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__gap_ids
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_form
+msgid "Missing in the source"
+msgstr "Falta en la fuente"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__asset_currency_id
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_form
+msgid "Money"
+msgstr "Dinero"
+
+#. module: account_crypto_reconcile
+#: model:ir.model,name:account_crypto_reconcile.model_account_crypto_statement_money
+msgid "Money balance of a source statement"
+msgstr "Saldo de dinero de un extracto de la fuente"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__money_ids
+msgid "Money balances"
+msgstr "Saldos de dinero"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__journal_id
+msgid "Money journal"
+msgstr "Diario del dinero"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__money_line_ids
+msgid "Money lines"
+msgstr "Líneas de dinero"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "Money lines are totalled, not matched."
+msgstr "Las líneas de dinero se suman, no se concilian."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__movement_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__movement_id
+msgid "Movement"
+msgstr "Movimiento"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__match_by__created
+msgid "Movement created from the line"
+msgstr "Movimiento creado desde la línea"
+
+#. module: account_crypto_reconcile
+#: model:ir.model,name:account_crypto_reconcile.model_account_crypto_statement_gap
+msgid "Movement missing in the source"
+msgstr "Movimiento que falta en la fuente"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__gap_open_count
+msgid "Movements to note"
+msgstr "Movimientos por anotar"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_exchange_fee_wizard__fee_kind__network_fee
+msgid "Network fee"
+msgstr "Comisión de red"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid ""
+"No payment transaction has the reference %s. Record the receipt from its "
+"payment, or explain the line."
+msgstr ""
+"Ninguna transacción de pago tiene la referencia %s. Registre el cobro desde "
+"su pago o explique la línea."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_explain_wizard__note
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__note
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Número de acciones"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__message_has_error_counter
+msgid "Number of errors"
+msgstr "Número de errores"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Número de mensajes que requieren una acción"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Número de mensajes con error de entrega"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid ""
+"Only a line missing in the books or with a different quantity is explained."
+msgstr ""
+"Solo se explica una línea que falta en libros o con cantidad diferente."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "Only a line with a different quantity is corrected."
+msgstr "Solo se corrige una línea con cantidad diferente."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "Only a suggested line can be confirmed."
+msgstr "Solo se puede confirmar una línea sugerida."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "Only a suggested line can be rejected."
+msgstr "Solo se puede rechazar una línea sugerida."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid ""
+"Only a suggested line takes another movement; use the line's buttons "
+"otherwise."
+msgstr ""
+"Solo una línea sugerida admite otro movimiento; en los demás casos use los "
+"botones de la línea."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "Only crypto treasury managers reconcile statements."
+msgstr "Solo los gestores de tesorería en criptoactivos concilian extractos."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__order_ref
+msgid "Order reference"
+msgstr "Referencia de la orden"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__col_order_ref
+msgid "Order reference column"
+msgstr "Columna de la referencia de la orden"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__kind__other
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_template_kind__kind__other
+msgid "Other"
+msgstr "Otro"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "Payment transaction"
+msgstr "Transacción de pago"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__place_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__place_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__place_id
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_search
+msgid "Place"
+msgstr "Ubicación"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_template__decimal_mark___
+msgid "Point (.)"
+msgstr "Punto (.)"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__candidate_movement_ids
+msgid "Possible movements"
+msgstr "Movimientos posibles"
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_exchange_fee_wizard_view_form
+msgid "Post"
+msgstr "Registrar"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__preview_html
+msgid "Preview"
+msgstr "Vista previa"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__price_text
+msgid "Price"
+msgstr "Precio"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__price_currency_id
+msgid "Price currency"
+msgstr "Moneda del precio"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_exchange_fee_wizard__fee_kind__processor_fee
+msgid "Processor fee"
+msgstr "Comisión del procesador"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement_template__date_format
+msgid ""
+"Python format of the time column, for example %d/%m/%Y %H:%M. Add %z when "
+"the file gives the offset from UTC."
+msgstr ""
+"Formato Python de la columna de la hora, por ejemplo %d/%m/%Y %H:%M. Añada "
+"%z cuando el archivo indique el desfase respecto de UTC."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__quantity_text
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__quantity_display
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__quantity_display
+msgid "Quantity"
+msgstr "Cantidad"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__quantity_atomic
+msgid "Quantity (atomic units)"
+msgstr "Cantidad (unidades mínimas)"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__quantity
+msgid "Quantity (display)"
+msgstr "Cantidad (visualización)"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__movement_quantity_display
+msgid "Quantity in the books"
+msgstr "Cantidad en libros"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement__reported_balance_text
+msgid ""
+"Quantity of the crypto asset the source reports at the end of the period, in"
+" units (for example 0.00050000)."
+msgstr ""
+"Cantidad del criptoactivo que la fuente informa al final del periodo, en "
+"unidades (por ejemplo 0.00050000)."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__kind__receipt
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_template_kind__kind__receipt
+msgid "Receipt"
+msgstr "Cobro"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement__state__done
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__match_state__matched
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_search
+msgid "Reconciled"
+msgstr "Conciliado"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_movement__crypto_statement_id
+msgid "Reconciled in"
+msgstr "Conciliado en"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_log__kind__reconciliation
+msgid "Reconciliation with a source"
+msgstr "Conciliación con una fuente"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+#: model:ir.model,name:account_crypto_reconcile.model_account_crypto_exchange_fee_wizard
+msgid "Record exchange fee"
+msgstr "Registrar comisión del exchange"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "Record manual sale"
+msgstr "Registrar venta manual"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "Record other out"
+msgstr "Registrar salida"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_line_view_list
+msgid "Record purchase"
+msgstr "Registrar compra"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "Record transfer"
+msgstr "Registrar traslado"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__price_id
+msgid "Recorded price"
+msgstr "Precio registrado"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__name
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__col_reference
+msgid "Reference column"
+msgstr "Columna de la referencia"
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_line_view_list
+msgid "Reject"
+msgstr "Rechazar"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__rejected_movement_ids
+msgid "Rejected movements"
+msgstr "Movimientos rechazados"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "Row %(row)s: %(error)s"
+msgstr "Fila %(row)s: %(error)s"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__raw
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_line_view_form
+msgid "Row as received"
+msgstr "Fila tal como se recibió"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "Error de entrega del SMS"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_template__delimiter__semicolon
+msgid "Semicolon (;)"
+msgstr "Punto y coma (;)"
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_view_form
+msgid ""
+"Set this statement back to draft? Its movements stop showing as reconciled "
+"with the source."
+msgstr ""
+"¿Volver este extracto a borrador? Sus movimientos dejarán de mostrarse como "
+"conciliados con la fuente."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement_line__quantity_atomic
+msgid "Signed whole number of the crypto asset's smallest units."
+msgstr "Número entero con signo de unidades mínimas del criptoactivo."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__source
+msgid "Source"
+msgstr "Fuente"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__reported_balance_display
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__reported_balance
+msgid "Source balance"
+msgstr "Saldo de la fuente"
+
+#. module: account_crypto_reconcile
+#: model:ir.actions.act_window,name:account_crypto_reconcile.account_crypto_statement_action
+#: model:ir.ui.menu,name:account_crypto_reconcile.menu_crypto_statement
+msgid "Source reconciliation"
+msgstr "Conciliación con la fuente"
+
+#. module: account_crypto_reconcile
+#: model:ir.model,name:account_crypto_reconcile.model_account_crypto_statement
+msgid "Source statement"
+msgstr "Extracto de la fuente"
+
+#. module: account_crypto_reconcile
+#: model:ir.model,name:account_crypto_reconcile.model_account_crypto_statement_line
+msgid "Source statement line"
+msgstr "Línea del extracto de la fuente"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__state
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__statement_state
+msgid "State"
+msgstr "Estado"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__statement_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_import_wizard__statement_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__statement_id
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__statement_id
+msgid "Statement"
+msgstr "Extracto"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "Statement %s"
+msgstr "Extracto %s"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "Statement %s marked as reconciled."
+msgstr "Extracto %s marcado como conciliado."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "Statement %s set back to draft."
+msgstr "Extracto %s vuelto a borrador."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_movement__crypto_statement_line_ids
+msgid "Statement lines"
+msgstr "Líneas de extracto"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__books_balance_display
+msgid "Sub-ledger quantity at the end"
+msgstr "Cantidad del submayor al final"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__match_state__suggested
+msgid "Suggested"
+msgstr "Sugerido"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "Suggestion for line %(ref)s of %(statement)s rejected."
+msgstr "Sugerencia para la línea %(ref)s de %(statement)s rechazada."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_template__delimiter__tab
+msgid "Tab"
+msgstr "Tabulador"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template_kind__template_id
+msgid "Template"
+msgstr "Plantilla"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "The balance difference in %s is not explained."
+msgstr "La diferencia de saldo en %s no está explicada."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "The balance difference of %(coin)s (%(diff)s) is not explained."
+msgstr "La diferencia de saldo de %(coin)s (%(diff)s) no está explicada."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_template.py:0
+msgid "The file cannot be read as CSV after row %(row)s: %(error)s"
+msgstr ""
+"El archivo no se puede leer como CSV después de la fila %(row)s: %(error)s"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_template.py:0
+msgid "The file cannot be read as CSV: %s"
+msgstr "El archivo no se puede leer como CSV: %s"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_template.py:0
+msgid ""
+"The file has no column %(columns)s, which the template %(template)s names. "
+"Columns in the file: %(found)s."
+msgstr ""
+"El archivo no tiene la columna %(columns)s que nombra la plantilla "
+"%(template)s. Columnas del archivo: %(found)s."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_template.py:0
+msgid "The file is empty."
+msgstr "El archivo está vacío."
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_import_wizard_view_form
+msgid ""
+"The first row of the file names the columns. Rows already imported for this "
+"place are skipped; refused rows are listed with their number."
+msgstr ""
+"La primera fila del archivo nombra las columnas. Las filas ya importadas "
+"para esta ubicación se omiten; las filas rechazadas se listan con su número."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/wizards/account_crypto_operation.py:0
+msgid "The movement to correct is not the line's."
+msgstr "El movimiento que se corrige no es el de la línea."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "The period of a statement ends after it starts."
+msgstr "El periodo de un extracto termina después de empezar."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "The place %s has no source to get rows from; import a file instead."
+msgstr ""
+"La ubicación %s no tiene una fuente de la que obtener líneas; importe un "
+"archivo."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "The place of a statement with lines cannot change."
+msgstr "La ubicación de un extracto con líneas no puede cambiar."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/wizards/account_crypto_operation.py:0
+msgid "The quantity must be positive."
+msgstr "La cantidad debe ser positiva."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_movement__crypto_statement_id
+msgid "The reconciled statement whose line matches this movement."
+msgstr "El extracto conciliado cuya línea corresponde a este movimiento."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "The reference %(ref)s is on several movements: %(names)s."
+msgstr "La referencia %(ref)s está en varios movimientos: %(names)s."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid ""
+"The reference %(ref)s is on several movements: choose one of %(names)s."
+msgstr ""
+"La referencia %(ref)s está en varios movimientos: elija uno de %(names)s."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement_line__quantity_text
+msgid "The signed amount as the source gives it, with a decimal point."
+msgstr "El importe con signo tal como lo da la fuente, con punto decimal."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_line.py:0
+msgid "The statement %s is reconciled; set it back to draft first."
+msgstr "El extracto %s está conciliado; vuélvalo primero a borrador."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "The statement cannot be marked as reconciled:"
+msgstr "El extracto no se puede marcar como conciliado:"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/wizards/account_crypto_operation.py:0
+msgid "The statement line already has its movement."
+msgstr "La línea del extracto ya tiene su movimiento."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__time
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_gap__time
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_line__time
+msgid "Time"
+msgstr "Hora"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__col_time
+msgid "Time column"
+msgstr "Columna de la hora"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template__tz
+msgid "Time zone"
+msgstr "Zona horaria"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement_template__tz
+msgid ""
+"Time zone of the times in the file, unless a time carries its own offset."
+msgstr ""
+"Zona horaria de las horas del archivo, salvo cuando una hora lleva su propio"
+" desfase."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__date_to
+msgid "To"
+msgstr "Hasta"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_money__lines_total
+msgid "Total of the money lines"
+msgstr "Total de las líneas de dinero"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__kind__trade
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_template_kind__kind__trade
+msgid "Trade"
+msgstr "Operación"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__kind__transfer
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_template_kind__kind__transfer
+msgid "Transfer"
+msgstr "Traslado"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_exchange_fee_wizard__price_text
+msgid "Typed price per unit; recorded as a manual price."
+msgstr "Precio por unidad escrito a mano; se registra como precio manual."
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement_template_kind__value
+msgid "Value in the file"
+msgstr "Valor en el archivo"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_template__delimiter__pipe
+msgid "Vertical bar (|)"
+msgstr "Barra vertical (|)"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,field_description:account_crypto_reconcile.field_account_crypto_statement__website_message_ids
+msgid "Website Messages"
+msgstr "Mensajes del sitio web"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement__website_message_ids
+msgid "Website communication history"
+msgstr "Historial de comunicación del sitio web"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields,help:account_crypto_reconcile.field_account_crypto_statement_line__import_key
+msgid "What recognises the row when the same file or source is read again."
+msgstr ""
+"Lo que reconoce la fila cuando se vuelve a leer el mismo archivo o la misma "
+"fuente."
+
+#. module: account_crypto_reconcile
+#: model_terms:ir.ui.view,arch_db:account_crypto_reconcile.account_crypto_statement_explain_wizard_view_form
+msgid "Why the line differs from the books"
+msgstr "Por qué la línea difiere de los libros"
+
+#. module: account_crypto_reconcile
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_line__kind__withdrawal
+#: model:ir.model.fields.selection,name:account_crypto_reconcile.selection__account_crypto_statement_template_kind__kind__withdrawal
+msgid "Withdrawal"
+msgstr "Retiro"
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "balance %s is not valid."
+msgstr "el saldo %s no es válido."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid ""
+"the asset «%(asset)s» is neither %(coin)s, another crypto asset nor a "
+"currency."
+msgstr ""
+"el activo «%(asset)s» no es %(coin)s, ni otro criptoactivo, ni una moneda."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_template.py:0
+msgid "the column «%s» is empty."
+msgstr "la columna «%s» está vacía."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_template.py:0
+msgid ""
+"the kind «%(value)s» is not in the template's list of kinds (%(known)s)."
+msgstr ""
+"el tipo «%(value)s» no está en la lista de tipos de la plantilla "
+"(%(known)s)."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "the kind «%s» is not known."
+msgstr "el tipo «%s» no es conocido."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "the row %(ref)s has no valid time (%(value)s)."
+msgstr "la fila %(ref)s no tiene una hora válida (%(value)s)."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "the row %s has no quantity."
+msgstr "la fila %s no tiene cantidad."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_template.py:0
+msgid "the row has %(found)s columns and the header %(expected)s."
+msgstr "la fila tiene %(found)s columnas y el encabezado %(expected)s."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement.py:0
+msgid "the row is not a set of named values."
+msgstr "la fila no es un conjunto de valores con nombre."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_template.py:0
+msgid ""
+"the time «%(value)s» does not exist or happens twice in the time zone %(tz)s"
+" (change of daylight-saving time)."
+msgstr ""
+"la hora «%(value)s» no existe o se repite en la zona horaria %(tz)s (cambio "
+"de horario de verano)."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_template.py:0
+msgid "the time «%(value)s» does not follow the format %(format)s."
+msgstr "la hora «%(value)s» no sigue el formato %(format)s."
+
+#. module: account_crypto_reconcile
+#. odoo-python
+#: code:addons/account_crypto_reconcile/models/account_crypto_statement_template.py:0
+msgid "«%(value)s» is not a number written with the decimal mark «%(mark)s»."
+msgstr "«%(value)s» no es un número escrito con la marca decimal «%(mark)s»."

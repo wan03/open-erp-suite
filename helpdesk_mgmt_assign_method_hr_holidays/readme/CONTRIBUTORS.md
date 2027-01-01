@@ -1,0 +1,3 @@
+- [Tecnativa](https://www.tecnativa.com):
+  - David Bañón Gil
+- open-erp-suite contributors

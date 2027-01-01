@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R116, R122, R128: «Enviar a firmar», the smart button «Firmas» and the
+         state of the latest request on the order form. -->
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form (in sale_sign_oca_workflow)</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@id='quotation_send']" position="after">
+                <field name="sign_workflow_can_send" invisible="1" />
+                <button
+                    name="action_sign_workflow_send"
+                    type="object"
+                    string="Send to sign"
+                    invisible="state not in ('draft', 'sent') or not sign_workflow_can_send"
+                    groups="sign_oca.sign_oca_group_user"
+                />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_sign_workflow_requests"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-pencil"
+                    invisible="sign_workflow_request_count == 0"
+                    groups="sign_oca.sign_oca_group_user"
+                >
+                    <field
+                        name="sign_workflow_request_count"
+                        widget="statinfo"
+                        string="Signatures"
+                    />
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='require_signature']" position="after">
+                <field
+                    name="sign_workflow_status"
+                    invisible="not sign_workflow_status"
+                    groups="sign_oca.sign_oca_group_user"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

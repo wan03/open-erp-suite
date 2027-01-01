@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t t-inherit="sign_oca.SignOcaPdfPortal" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o_sign_workflow_send_code')]" position="after">
+            <div t-if="workflowWhatsapp" class="o_sign_workflow_whatsapp mb-2">
+                <p
+                    t-if="workflowWhatsapp.status_text"
+                    class="o_sign_workflow_whatsapp_status small mb-2"
+                    t-att-class="{'text-danger': workflowWhatsapp.failed}"
+                    role="status"
+                    t-esc="workflowWhatsapp.status_text"
+                />
+                <button
+                    t-if="workflowWhatsapp.fallback"
+                    type="button"
+                    class="btn btn-outline-primary o_sign_workflow_email_fallback mb-2"
+                    t-att-disabled="wf.busy"
+                    t-on-click="onWorkflowEmailFallback"
+                    t-esc="workflowWhatsapp.fallback_label"
+                />
+            </div>
+        </xpath>
+    </t>
+</templates>
