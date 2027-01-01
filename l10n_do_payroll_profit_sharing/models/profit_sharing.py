@@ -230,6 +230,15 @@ class ProfitSharing(models.Model):
     report_attachment_id = fields.Many2one(
         "ir.attachment", string="Calculation", readonly=True, copy=False
     )
+    payslip_ids = fields.Many2many(
+        "hr.payslip",
+        "l10n_do_profit_sharing_payslip_rel",
+        "run_id",
+        "payslip_id",
+        string="Payslips",
+        readonly=True,
+        copy=False,
+    )
 
     # Defaults and computed fields ----------------------------------------------------
 
@@ -755,6 +764,153 @@ class ProfitSharing(models.Model):
         }
 
 
+    # Crear pagos (R66) ----------------------------------------------------------------
+
+    def action_create_payments(self):
+        """R66: each share above zero goes as input ``DO_BONIF`` on the
+        worker's payslip of the payment month: their regular Dominican payslip
+        when they still work for the company (a draft one, made when missing),
+        otherwise a payslip «Pago de participación RD» on their last
+        indefinite version. Lines already paid are left alone, so a second
+        click pays nobody twice."""
+        self.ensure_one()
+        self._l10n_do_check_manager()
+        if self.state != "confirmed":
+            raise UserError(
+                self.env._("Payments are created from a confirmed calculation.")
+            )
+        start = self.payment_date.replace(day=1)
+        end = start.replace(day=calendar.monthrange(start.year, start.month)[1])
+        plans = []
+        for line in self.line_ids:
+            if line.share <= 0 or (
+                line.payslip_id and line.payslip_id.state != "cancel"
+            ):
+                continue
+            version = self._l10n_do_version_in_force(line.employee_id)
+            if version:
+                first = start
+                if version.schedule_pay == "bi-monthly":
+                    first = start.replace(day=16)
+                plans.append((line, version, first, end))
+            else:
+                plans.append((line, False, start, end))
+        blocked = self.env["hr.employee"]
+        for line, version, first, last in plans:
+            if version and self._l10n_do_regular_payslips(
+                line.employee_id, first, last, ("done",)
+            ):
+                blocked |= line.employee_id
+        if blocked:
+            raise UserError(
+                self.env._(
+                    "These people already have a confirmed payslip for the payment "
+                    "month and cannot receive the profit sharing on it: "
+                    "%(employees)s.",
+                    employees=", ".join(blocked.sorted("name").mapped("name")),
+                )
+            )
+        for line, version, first, last in plans:
+            if version:
+                slip = self._l10n_do_regular_payslips(
+                    line.employee_id, first, last, ("draft", "verify")
+                )[:1] or self._l10n_do_new_payslip(line, version, first, last)
+            else:
+                slip = self._l10n_do_new_payslip(line, line.version_id, first, last)
+            slip._l10n_do_set_profit_sharing(line.share)
+            with internal(self.env):
+                line.payslip_id = slip
+                self.payslip_ids = [Command.link(slip.id)]
+        if plans:
+            self.message_post(
+                body=self.env._(
+                    "Profit sharing added to %(count)s payslips.", count=len(plans)
+                ),
+                message_type="comment",
+                subtype_xmlid="mail.mt_note",
+            )
+        return True
+
+    def _l10n_do_version_in_force(self, employee):
+        """The employee's version in force on the payment date; None once
+        their contract has ended."""
+        version = employee.l10n_do_version_on(self.payment_date)
+        if version and (not version.date_end or version.date_end >= self.payment_date):
+            return version
+        return None
+
+    def _l10n_do_regular_payslips(self, employee, start, end, states):
+        """The employee's monthly or fortnightly payslips of the period that
+        are not refunds."""
+        return (
+            self.env["hr.payslip"]
+            .search(
+                [
+                    ("employee_id", "=", employee.id),
+                    ("company_id", "=", self.company_id.id),
+                    ("date_from", "=", start),
+                    ("date_to", "=", end),
+                    ("state", "in", states),
+                    ("credit_note", "=", False),
+                ],
+                order="id",
+            )
+            .filtered(
+                lambda p: p.struct_id
+                and p.struct_id._l10n_do_kind() in ("monthly", "fortnightly")
+            )
+        )
+
+    def _l10n_do_new_payslip(self, line, version, start, end):
+        """A draft payslip of the period: the regular one of ``version``, or
+        a payslip «Pago de participación RD» when the worker has left."""
+        company = self.company_id
+        Payslip = self.env["hr.payslip"]
+        if self._l10n_do_version_in_force(line.employee_id):
+            values = Payslip.get_payslip_vals(start, end, line.employee_id.id)["value"]
+            version = self.env["hr.version"].browse(values["contract_id"]) or version
+            kind = "fortnightly" if start.day == 16 else "monthly"
+            structure = (
+                values.get("struct_id")
+                or version.struct_id.id
+                or company.l10n_do_payroll_structure(kind).id
+            )
+            worked_days = values.get("worked_days_line_ids") or []
+            inputs = values.get("input_line_ids") or []
+        else:
+            structure = company.l10n_do_payroll_structure("bonus").id
+            worked_days, inputs = [], []
+        values = {
+            "employee_id": line.employee_id.id,
+            "company_id": company.id,
+            "date_from": start,
+            "date_to": end,
+            "contract_id": version.id,
+            "struct_id": structure,
+            "worked_days_line_ids": [Command.create(v) for v in worked_days],
+            "input_line_ids": [Command.create(v) for v in inputs],
+        }
+        if company.l10n_do_payroll_journal_id:
+            values["journal_id"] = company.l10n_do_payroll_journal_id.id
+        slip = Payslip.create(values)
+        if structure == company.l10n_do_payroll_structure("bonus").id:
+            slip.name = self.env._("Profit sharing payment %(year)s", year=self.name)
+        return slip
+
+    def _l10n_do_check_paid(self):
+        """R66: a run is paid when every payslip it touched is confirmed."""
+        for run in self:
+            if run.state != "confirmed" or not run.payslip_ids:
+                continue
+            if all(slip.state == "done" for slip in run.payslip_ids):
+                run._l10n_do_write({"state": "paid"})
+                run.message_post(
+                    body=self.env._("Every payslip of the profit sharing is confirmed."),
+                    message_type="comment",
+                    subtype_xmlid="mail.mt_note",
+                )
+
+
 class ProfitSharingPart(models.AbstractModel):
     """What belongs to a run changes only while it is not confirmed (R65)."""
 
@@ -821,6 +977,9 @@ class ProfitSharingLine(models.Model):
     cap = fields.Float(digits=(16, 2))
     share = fields.Float(digits=(16, 2))
     infotep = fields.Float(string="INFOTEP withholding 0.5 %", digits=(16, 2))
+    payslip_id = fields.Many2one(
+        "hr.payslip", string="Paid on", readonly=True, ondelete="set null", copy=False
+    )
 
 
 class ProfitSharingCheck(models.Model):

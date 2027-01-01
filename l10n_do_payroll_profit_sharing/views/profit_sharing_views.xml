@@ -66,6 +66,14 @@
                         groups="payroll.group_payroll_manager"
                     />
                     <button
+                        name="action_create_payments"
+                        type="object"
+                        string="Create payments"
+                        class="btn-primary"
+                        invisible="state != 'confirmed' or no_sharing"
+                        groups="payroll.group_payroll_manager"
+                    />
+                    <button
                         name="action_create_correction"
                         type="object"
                         string="Create correction"
@@ -138,6 +146,7 @@
                                     <field name="share" sum="1" />
                                     <field name="infotep" sum="1" />
                                     <field name="service_date" optional="hide" />
+                                    <field name="payslip_id" optional="show" />
                                 </list>
                             </field>
                         </page>
@@ -162,6 +171,22 @@
                                     <field name="date_from" />
                                     <field name="user_id" />
                                     <field name="adviser" />
+                                </list>
+                            </field>
+                        </page>
+                        <page
+                            name="payslips"
+                            string="Payslips"
+                            invisible="not payslip_ids"
+                        >
+                            <field name="payslip_ids">
+                                <list>
+                                    <field name="number" />
+                                    <field name="employee_id" />
+                                    <field name="date_from" />
+                                    <field name="date_to" />
+                                    <field name="struct_id" />
+                                    <field name="state" />
                                 </list>
                             </field>
                         </page>

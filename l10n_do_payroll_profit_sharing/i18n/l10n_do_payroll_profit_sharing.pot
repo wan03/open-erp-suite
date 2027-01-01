@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 05:22+0000\n"
-"PO-Revision-Date: 2027-01-01 05:22+0000\n"
+"POT-Creation-Date: 2027-01-01 05:32+0000\n"
+"PO-Revision-Date: 2027-01-01 05:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -18,6 +18,14 @@ msgstr ""
 #. module: l10n_do_payroll_profit_sharing
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.report_profit_sharing
 msgid "(RNC"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/hr_payslip.py:0
+msgid ""
+"A payment of profit sharing covers one calendar month, from its first day to"
+" its last."
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing
@@ -107,6 +115,11 @@ msgid "Code"
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing
+#: model:ir.model,name:l10n_do_payroll_profit_sharing.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__company_id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__company_id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__company_id
@@ -180,6 +193,11 @@ msgid "Create correction"
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.profit_sharing_view_form
+msgid "Create payments"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__create_uid
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__create_uid
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__create_uid
@@ -236,17 +254,30 @@ msgstr ""
 #. module: l10n_do_payroll_profit_sharing
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_base_time_parameter__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_contract_type__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_payroll_structure__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_payslip__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_part__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_res_company__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__profit_attachment_ids
 msgid "Documents of the profit"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_payroll_structure__l10n_do_kind
+msgid "Dominican payroll"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_payslip__l10n_do_structure_kind
+msgid "Dominican structure"
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing
@@ -269,6 +300,12 @@ msgstr ""
 #. module: l10n_do_payroll_profit_sharing
 #: model:ir.model.fields.selection,name:l10n_do_payroll_profit_sharing.selection__l10n_do_payroll_profit_sharing_check__severity__error
 msgid "Error"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid "Every payslip of the profit sharing is confirmed."
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing
@@ -329,11 +366,14 @@ msgstr ""
 #. module: l10n_do_payroll_profit_sharing
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_base_time_parameter__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_contract_type__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_payroll_structure__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_payslip__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_check__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_decision__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_part__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_res_company__id
 msgid "ID"
 msgstr ""
 
@@ -343,6 +383,7 @@ msgid "INFOTEP 0.5 %"
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing
+#: model:hr.salary.rule,name:l10n_do_payroll_profit_sharing.rule_do_infotep_bonif
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__infotep
 msgid "INFOTEP withholding 0.5 %"
 msgstr ""
@@ -568,6 +609,11 @@ msgid "Paid"
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing_line__payslip_id
+msgid "Paid on"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
 #: model:ir.model,name:l10n_do_payroll_profit_sharing.model_l10n_do_payroll_profit_sharing_part
 msgid "Part of a profit sharing calculation"
 msgstr ""
@@ -583,11 +629,29 @@ msgid "Payment date"
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid "Payments are created from a confirmed calculation."
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model,name:l10n_do_payroll_profit_sharing.model_hr_payslip
+msgid "Payslip"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__payslip_ids
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_profit_sharing.profit_sharing_view_form
+msgid "Payslips"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__percentage
 msgid "Percentage of the profit"
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing
+#: model:hr.salary.rule,name:l10n_do_payroll_profit_sharing.rule_do_bonif
 #: model:ir.actions.act_window,name:l10n_do_payroll_profit_sharing.action_profit_sharing
 #: model:ir.ui.menu,name:l10n_do_payroll_profit_sharing.menu_profit_sharing
 msgid "Profit sharing"
@@ -597,6 +661,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
 msgid "Profit sharing %(year)s"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid "Profit sharing added to %(count)s payslips."
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing
@@ -635,6 +705,23 @@ msgid "Profit sharing only"
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_hr_payslip__l10n_do_profit_sharing_line_ids
+msgid "Profit sharing paid"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields.selection,name:l10n_do_payroll_profit_sharing.selection__hr_payroll_structure__l10n_do_kind__bonus
+#: model:ir.model.fields.selection,name:l10n_do_payroll_profit_sharing.selection__hr_payslip__l10n_do_structure_kind__bonus
+msgid "Profit sharing payment"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid "Profit sharing payment %(year)s"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
 #: model:ir.model,name:l10n_do_payroll_profit_sharing.model_l10n_do_payroll_profit_sharing
 msgid "Profit sharing run"
 msgstr ""
@@ -668,6 +755,11 @@ msgstr ""
 #. module: l10n_do_payroll_profit_sharing
 #: model:ir.model.fields,field_description:l10n_do_payroll_profit_sharing.field_l10n_do_payroll_profit_sharing__message_has_sms_error
 msgid "SMS Delivery error"
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model,name:l10n_do_payroll_profit_sharing.model_hr_payroll_structure
+msgid "Salary Structure"
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing
@@ -740,6 +832,21 @@ msgstr ""
 msgid ""
 "The payment date %(date)s is past the time of 120 days after the close of "
 "the fiscal year (%(limit)s), CT art. 224."
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
+#: model:ir.model.fields,help:l10n_do_payroll_profit_sharing.field_hr_payroll_structure__l10n_do_kind
+msgid ""
+"The structure computes Dominican payslips: monthly, twice a month, or off-"
+"cycle (paid between regular payslips)."
+msgstr ""
+
+#. module: l10n_do_payroll_profit_sharing
+#. odoo-python
+#: code:addons/l10n_do_payroll_profit_sharing/models/profit_sharing.py:0
+msgid ""
+"These people already have a confirmed payslip for the payment month and "
+"cannot receive the profit sharing on it: %(employees)s."
 msgstr ""
 
 #. module: l10n_do_payroll_profit_sharing

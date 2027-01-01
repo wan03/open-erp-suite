@@ -18,6 +18,7 @@
         "security/security.xml",
         "data/figures.xml",
         "data/decisions.xml",
+        "data/salary_rules.xml",
         "report/profit_sharing_report.xml",
         "views/profit_sharing_views.xml",
         "views/hr_contract_type_views.xml",
