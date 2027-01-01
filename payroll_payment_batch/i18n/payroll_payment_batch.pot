@@ -45,6 +45,39 @@ msgid ""
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__account_masked
+msgid "Account"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_change_ids
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_approve__change_ids
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_order_approve_view_form
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Account changes"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_approve_change_count
+msgid "Account changes at approval"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_approve_reviewed
+msgid "Account changes reviewed"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_order_account_change__kind__modified
+msgid "Account modified"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line__payroll_snapshot_number
+msgid "Account number when uploaded"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__order_id
 msgid "Add to order"
 msgstr ""
@@ -60,7 +93,67 @@ msgid "Answer at cancellation"
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_approval_state
+msgid "Approval"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_approve_fingerprint
+msgid "Approval fingerprint"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_order_approve_view_form
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Approve"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_payroll_order_approve
+msgid "Approve a payroll order"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:res.groups,name:payroll_payment_batch.group_payroll_payment_approver
+msgid "Approve payroll payments"
+msgstr ""
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Approve the payroll order"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__account_payment_order__payroll_approval_state__approved
+msgid "Approved"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_approve_uid
+msgid "Approved by"
+msgstr ""
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Approved by %(user)s; %(count)s account changes listed."
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_approve_date
+msgid "Approved on"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_res_company__payroll_approver_distinct
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_res_config_settings__payroll_approver_distinct
+msgid "Approver other than the preparer"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_hold_resolve_view_form
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_order_approve_view_form
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_order_cancel_view_form
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_order_generate_view_form
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_reject_view_form
@@ -73,6 +166,16 @@ msgid "Back to draft"
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__bank_name
+msgid "Bank"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_res_partner_bank
+msgid "Bank Accounts"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__journal_id
 msgid "Bank journal"
 msgstr ""
@@ -80,6 +183,16 @@ msgstr ""
 #. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip__payroll_payment_line_ids
 msgid "Bank payment lines"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line__payroll_snapshot_bank_id
+msgid "Bank when uploaded"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__previous_account
+msgid "Before"
 msgstr ""
 
 #. module: payroll_payment_batch
@@ -124,6 +237,16 @@ msgid "Cancelled on"
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_payroll_order_account_change
+msgid "Changed salary account of a payroll order"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_approve__needs_review
+msgid "Changes to review"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_order_generate_view_form
 msgid "Check that the bank did not execute an earlier file"
 msgstr ""
@@ -148,6 +271,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__company_id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__company_id
 msgid "Company"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_res_config_settings
+msgid "Config Settings"
 msgstr ""
 
 #. module: payroll_payment_batch
@@ -184,7 +312,15 @@ msgid "Confirmed paid"
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_order_account_change__edit_kind__created
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__res_partner_bank__payroll_edit_kind__created
+msgid "Created"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__create_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__create_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_approve__create_uid
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__create_uid
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__create_uid
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__create_uid
@@ -204,6 +340,8 @@ msgstr ""
 
 #. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__create_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__create_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_approve__create_date
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__create_date
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__create_date
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__create_date
@@ -211,6 +349,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__create_date
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_reject__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__edited
+msgid "Created or changed"
 msgstr ""
 
 #. module: payroll_payment_batch
@@ -230,6 +373,11 @@ msgid "Description"
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_order_account_change__kind__other
+msgid "Different account"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_partial_reconcile__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment__display_name
@@ -241,6 +389,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_salary_rule__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_approve__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__display_name
@@ -248,6 +398,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_reject__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_res_company__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_res_partner_bank__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -262,6 +414,7 @@ msgid "Draft"
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__employee_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__employee_id
 msgid "Employee"
 msgstr ""
@@ -299,6 +452,11 @@ msgid "Files generated before"
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_order_account_change__kind__first
+msgid "First time"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_pay_bank__state__form
 msgid "Form"
 msgstr ""
@@ -333,6 +491,7 @@ msgstr ""
 #. module: payroll_payment_batch
 #. odoo-python
 #: code:addons/payroll_payment_batch/models/account_payment.py:0
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
 msgid "Give the reason for the rejection."
 msgstr ""
 
@@ -394,10 +553,20 @@ msgid "Held salary payment"
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line__payroll_snapshot_holder
+msgid "Holder when uploaded"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields.selection,name:payroll_payment_batch.selection__account_payment_order__payroll_cancel_answer__unknown
 #: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_order_cancel__answer__unknown
 #: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_payment_file__cancel_answer__unknown
 msgid "I don't know"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_approve__reviewed
+msgid "I reviewed the bank account changes"
 msgstr ""
 
 #. module: payroll_payment_batch
@@ -412,6 +581,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_salary_rule__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_approve__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__id
@@ -419,6 +590,8 @@ msgstr ""
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_reject__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_res_company__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_res_config_settings__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_res_partner_bank__id
 msgid "ID"
 msgstr ""
 
@@ -428,7 +601,14 @@ msgid "Journal Item"
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__kind
+msgid "Kind"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__write_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__write_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_approve__write_uid
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__write_uid
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__write_uid
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__write_uid
@@ -440,6 +620,8 @@ msgstr ""
 
 #. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__write_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__write_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_approve__write_date
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__write_date
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__write_date
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__write_date
@@ -447,6 +629,27 @@ msgstr ""
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__write_date
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_reject__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_setup_bank_manual_config__payroll_edit_kind
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__edit_kind
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_res_partner_bank__payroll_edit_kind
+msgid "Last edit"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_setup_bank_manual_config__payroll_edit_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__edit_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_res_partner_bank__payroll_edit_uid
+msgid "Last edited by"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_setup_bank_manual_config__payroll_edit_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__edit_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_res_partner_bank__payroll_edit_date
+msgid "Last edited on"
 msgstr ""
 
 #. module: payroll_payment_batch
@@ -462,6 +665,12 @@ msgstr ""
 #. module: payroll_payment_batch
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
 msgid "Mark as uploaded"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_order_account_change__edit_kind__modified
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__res_partner_bank__payroll_edit_kind__modified
+msgid "Modified"
 msgstr ""
 
 #. module: payroll_payment_batch
@@ -535,6 +744,12 @@ msgstr ""
 #. module: payroll_payment_batch
 #. odoo-python
 #: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Only a confirmed payroll order waits for approval."
+msgstr ""
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
 msgid ""
 "Only a payroll manager can cancel a payroll order already uploaded to the "
 "bank."
@@ -558,6 +773,18 @@ msgstr ""
 msgid ""
 "Only a posted payment of an uploaded payroll order can be marked as rejected"
 " by the bank."
+msgstr ""
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Only approvers of payroll payments can do this."
+msgstr ""
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Only approvers of payroll payments can reject an order."
 msgstr ""
 
 #. module: payroll_payment_batch
@@ -597,6 +824,8 @@ msgid ""
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__order_id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_approve__order_id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__order_id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__order_id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__result_order_id
@@ -758,6 +987,8 @@ msgstr ""
 #: model:ir.actions.act_window,name:payroll_payment_batch.action_payroll_payment_order
 #: model:ir.ui.menu,name:payroll_payment_batch.menu_payroll_payment_orders
 #: model:ir.ui.menu,name:payroll_payment_batch.menu_payroll_payment_root
+#: model:res.groups.privilege,name:payroll_payment_batch.privilege_payroll_payment
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.res_config_settings_view_form
 msgid "Payroll payments"
 msgstr ""
 
@@ -824,15 +1055,57 @@ msgid "Pending payment"
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__previous_masked
+msgid "Previous account"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__previous_bank_name
+msgid "Previous bank"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__reason
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_approve__reason
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__reason
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_reject__reason
 msgid "Reason"
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_order_approve_view_form
+msgid "Reject"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__account_payment_order__payroll_approval_state__rejected
+msgid "Rejected"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_reject_uid
+msgid "Rejected by"
+msgstr ""
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Rejected by %(user)s: %(reason)s"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment__payroll_rejected
 msgid "Rejected by the bank"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_reject_date
+msgid "Rejected on"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Rejection"
 msgstr ""
 
 #. module: payroll_payment_batch
@@ -847,6 +1120,7 @@ msgstr ""
 
 #. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment__payroll_reject_reason
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_reject_reason
 msgid "Rejection reason"
 msgstr ""
 
@@ -922,6 +1196,11 @@ msgid "Sent"
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,help:payroll_payment_batch.field_account_move_line__payroll_payslip_id
 msgid ""
 "Set on the journal item that holds the net pay of this payslip: the amount "
@@ -951,6 +1230,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/payroll_payment_batch/models/account_payment_line.py:0
 msgid "The amount of a payroll line must be above zero."
+msgstr ""
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid ""
+"The approval was voided because the order's lines or bank accounts changed. "
+"The order must be approved again."
 msgstr ""
 
 #. module: payroll_payment_batch
@@ -988,6 +1275,14 @@ msgstr ""
 
 #. module: payroll_payment_batch
 #. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid ""
+"The order is not approved, or its approval was voided because its lines or "
+"accounts changed. It must be approved before the file is generated."
+msgstr ""
+
+#. module: payroll_payment_batch
+#. odoo-python
 #: code:addons/payroll_payment_batch/models/account_payment_line.py:0
 msgid ""
 "The partner of a payroll line is the employee's work contact, %(contact)s."
@@ -1000,6 +1295,13 @@ msgid ""
 "The payment method %(method)s has no outstanding payments account. A payroll"
 " payment must be posted when its order is uploaded, so that the net pay it "
 "settles cannot be paid again."
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,help:payroll_payment_batch.field_res_company__payroll_approver_distinct
+#: model:ir.model.fields,help:payroll_payment_batch.field_res_config_settings__payroll_approver_distinct
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.res_config_settings_view_form
+msgid "The person who confirmed a payroll order cannot approve it."
 msgstr ""
 
 #. module: payroll_payment_batch
@@ -1026,6 +1328,26 @@ msgid ""
 msgstr ""
 
 #. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid ""
+"This order must be approved by a person other than the one who confirmed it,"
+" with the permission “Approve payroll payments”."
+msgstr ""
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Tick “I reviewed the bank account changes” before approving."
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__account_payment_order__payroll_approval_state__to_approve
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_search
+msgid "To approve"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_hold_view_search
 msgid "To resolve"
 msgstr ""
@@ -1036,6 +1358,25 @@ msgid "Total"
 msgstr ""
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__trusted
+msgid "Trusted"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_setup_bank_manual_config__payroll_trust_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__trust_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_res_partner_bank__payroll_trust_uid
+msgid "Trusted by"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_setup_bank_manual_config__payroll_trust_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_account_change__trust_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_res_partner_bank__payroll_trust_date
+msgid "Trusted on"
+msgstr ""
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_unpaid_count
 msgid "Unpaid payslips"
 msgstr ""
@@ -1043,6 +1384,11 @@ msgstr ""
 #. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_unpaid_total
 msgid "Unpaid payslips amount"
+msgstr ""
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_upload_date
+msgid "Uploaded on (moment)"
 msgstr ""
 
 #. module: payroll_payment_batch
@@ -1095,6 +1441,12 @@ msgstr ""
 
 #. module: payroll_payment_batch
 #. odoo-python
+#: code:addons/payroll_payment_batch/models/payroll_order_account_change.py:0
+msgid "created by %(user)s on %(date)s"
+msgstr ""
+
+#. module: payroll_payment_batch
+#. odoo-python
 #: code:addons/payroll_payment_batch/models/hr_payslip.py:0
 msgid "has no linked net-pay item."
 msgstr ""
@@ -1126,6 +1478,12 @@ msgstr ""
 
 #. module: payroll_payment_batch
 #. odoo-python
+#: code:addons/payroll_payment_batch/models/payroll_order_account_change.py:0
+msgid "modified by %(user)s on %(date)s"
+msgstr ""
+
+#. module: payroll_payment_batch
+#. odoo-python
 #: code:addons/payroll_payment_batch/models/hr_payslip.py:0
 msgid ""
 "owes %(amount)s for the correction of %(original)s; it is neither paid nor "
@@ -1142,4 +1500,10 @@ msgstr ""
 #. odoo-python
 #: code:addons/payroll_payment_batch/models/hr_payslip.py:0
 msgid "the net-pay account %(account)s is not reconcilable."
+msgstr ""
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/payroll_order_account_change.py:0
+msgid "trusted by %(user)s on %(date)s"
 msgstr ""

@@ -545,6 +545,7 @@ class TestOrders(PayrollPaymentCommon):
         anyway, it is caught when the file is made (P-E1)."""
         order, _result = self._march_order()
         self._confirm(order)
+        self._approve(order)
         item = self.slip_101._net_pay_item()
         move = self.env["account.move"].create(
             {
@@ -575,7 +576,6 @@ class TestOrders(PayrollPaymentCommon):
         with self.assertRaisesRegex(UserError, "ya está comprometido"):
             to_match.reconcile()
         to_match.with_context(payroll_reconcile_checked=True).reconcile()
-        self._approve(order)
         with self.assertRaisesRegex(UserError, "ya está comprometido"):
             self._generate(order)
 

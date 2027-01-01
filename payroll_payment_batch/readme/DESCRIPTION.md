@@ -23,3 +23,9 @@ company can show later that it was paid.
 - Every file generated is recorded (number, checksum, size, count, total, user,
   moment); generating again shows the earlier ones.
 - A payment the bank rejected can be marked as such; its net pay becomes payable again.
+- A confirmed order waits for approval by a user of the group **Approve payroll
+  payments** other than the one who confirmed it (a company setting). The approver
+  sees, without amounts, every salary account that differs from what the employee was
+  last paid to, and ticks that they reviewed them. Any later change of an account or
+  line voids the approval; the file can be generated and the order marked uploaded
+  only while it is approved.

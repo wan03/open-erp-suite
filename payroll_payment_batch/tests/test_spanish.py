@@ -86,3 +86,41 @@ class TestSpanish(PayrollPaymentCommon):
         self.assertIn('string="Confirmar pagado"', form)
         self.assertIn('string="Pago rechazado por el banco"', form)
         self.assertEqual(self.label("payroll.hold.resolve", "reason"), "Motivo")
+
+    def test_step3_labels(self):
+        """Approval and changed accounts (Appendix A)."""
+        order = "account.payment.order"
+        states = dict(
+            self.env[order]
+            ._fields["payroll_approval_state"]
+            ._description_selection(self.env)
+        )
+        self.assertEqual(
+            states,
+            {
+                "to_approve": "Por aprobar",
+                "approved": "Aprobada",
+                "rejected": "Rechazada",
+            },
+        )
+        self.assertEqual(
+            self.env.ref(f"{MODULE}.group_payroll_payment_approver").name,
+            "Aprobar pagos de nómina",
+        )
+        self.assertEqual(self.label(order, "payroll_change_ids"), "Cambios de cuenta")
+        self.assertEqual(
+            self.label("payroll.order.approve", "reviewed"),
+            "Revisé los cambios de cuenta bancaria",
+        )
+        self.assertEqual(self.label("payroll.order.approve", "reason"), "Motivo")
+        self.assertEqual(
+            self.label("res.config.settings", "payroll_approver_distinct"),
+            "Aprobador distinto de quien prepara",
+        )
+        arch = (
+            self.env["payroll.order.approve"]
+            .with_user(self.approver)
+            .get_views([(False, "form")])["views"]["form"]["arch"]
+        )
+        self.assertIn('string="Aprobar"', arch)
+        self.assertIn('string="Rechazar"', arch)

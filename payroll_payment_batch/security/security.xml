@@ -14,6 +14,12 @@
         <field name="domain_force">[('payroll_order', '=', True)]</field>
         <field name="groups" eval="[(4, ref('payroll.group_payroll_user'))]" />
     </record>
+    <record id="rule_order_approver" model="ir.rule">
+        <field name="name">Payroll orders: approvers</field>
+        <field name="model_id" ref="account_payment_batch_oca.model_account_payment_order" />
+        <field name="domain_force">[('payroll_order', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('group_payroll_payment_approver'))]" />
+    </record>
     <record id="rule_order_payment_manager" model="ir.rule">
         <field name="name">Payment orders: OCA payment group</field>
         <field name="model_id" ref="account_payment_batch_oca.model_account_payment_order" />
@@ -144,6 +150,14 @@
     <record id="rule_file_company" model="ir.rule">
         <field name="name">Payroll file records: companies</field>
         <field name="model_id" ref="model_payroll_payment_file" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('order_id.company_id', 'in', company_ids)]</field>
+    </record>
+
+    <!-- Changed-account lists (R33): no amounts; payroll users and approvers. -->
+    <record id="rule_change_company" model="ir.rule">
+        <field name="name">Changed salary accounts: companies</field>
+        <field name="model_id" ref="model_payroll_order_account_change" />
         <field name="global" eval="True" />
         <field name="domain_force">[('order_id.company_id', 'in', company_ids)]</field>
     </record>

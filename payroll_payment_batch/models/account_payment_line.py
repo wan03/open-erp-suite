@@ -22,6 +22,16 @@ class AccountPaymentLine(models.Model):
         ondelete="restrict",
     )
     payroll_order = fields.Boolean(related="order_id.payroll_order", store=True)
+    # R36: the account as it was when the order was uploaded.
+    payroll_snapshot_number = fields.Char(
+        string="Account number when uploaded", readonly=True, copy=False
+    )
+    payroll_snapshot_bank_id = fields.Many2one(
+        "res.bank", string="Bank when uploaded", readonly=True, copy=False
+    )
+    payroll_snapshot_holder = fields.Char(
+        string="Holder when uploaded", readonly=True, copy=False
+    )
 
     def _payroll_not_payroll_user(self):
         return not (self.env.su or self.env.user.has_group(PAYROLL_GROUPS))

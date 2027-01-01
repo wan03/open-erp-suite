@@ -4,12 +4,18 @@ from datetime import datetime, time, timedelta
 
 import pytz
 
-from odoo import models
+from odoo import fields, models
 from odoo.tools.misc import format_date
 
 
 class ResCompany(models.Model):
     _inherit = "res.company"
+
+    payroll_approver_distinct = fields.Boolean(
+        string="Approver other than the preparer",
+        default=True,
+        help="The person who confirmed a payroll order cannot approve it.",
+    )
 
     def _payroll_date_warning(self, day):
         """R17, P-W1: a Sunday, or a global time-off day of the company's working

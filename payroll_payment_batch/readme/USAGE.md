@@ -5,8 +5,9 @@
    uploaded.
 3. Give each employee a trusted salary account of their work contact.
 4. Confirm the pay run, click **Pay by bank**, choose the method and the execution
-   date, and open the order from the summary. Confirm it, generate its file and mark it
-   uploaded from the **Payroll payments** menu.
+   date, and open the order from the summary. Confirm it; an approver opens it from the
+   **Payroll payments** menu, reviews the account changes and approves it. Then
+   generate its file and mark it uploaded.
 5. To cancel an order whose file was generated, answer whether the file was sent to
    the bank. Held amounts are listed under **Payroll payments › Held amounts**, where a
    payroll manager releases them or confirms them paid.

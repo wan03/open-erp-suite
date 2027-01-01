@@ -264,10 +264,12 @@ class PayrollPaymentCommon(AccountTestInvoicingCommon):
             "base.group_user,payroll.group_payroll_manager,"
             "account.group_validate_bank_account,base.group_partner_manager",
         )
+        # Community lets only "Contact/Creation" users create bank accounts,
+        # which HR does for employees (see the PR's questions).
         cls.hr_user = cls._user(
             "recursos_humanos",
             "Recursos Humanos",
-            "base.group_user,hr.group_hr_manager",
+            "base.group_user,hr.group_hr_manager,base.group_partner_manager",
         )
         cls.treasurer = cls._user(
             "tesorera",
@@ -276,6 +278,11 @@ class PayrollPaymentCommon(AccountTestInvoicingCommon):
         )
         cls.accountant = cls._user(
             "contador", "Contador", "base.group_user,account.group_account_user"
+        )
+        cls.approver = cls._user(
+            "aprobadora",
+            "Aprobadora",
+            "base.group_user,payroll_payment_batch.group_payroll_payment_approver",
         )
 
     # Employees
@@ -489,8 +496,9 @@ class PayrollPaymentCommon(AccountTestInvoicingCommon):
         order.with_user(user or cls.manager).draft2open()
 
     @classmethod
-    def _approve(cls, order):
-        """Approval arrives with step 3 (R29)."""
+    def _approve(cls, order, user=None):
+        """Approved by Aprobadora, who ticks the review of changed accounts."""
+        order.with_user(user or cls.approver)._payroll_approve(reviewed=True)
 
     @classmethod
     def _generate(cls, order, user=None):

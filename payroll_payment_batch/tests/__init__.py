@@ -3,3 +3,4 @@
 from . import test_orders
 from . import test_spanish
 from . import test_corrections
+from . import test_approval
