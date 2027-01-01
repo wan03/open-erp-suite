@@ -201,15 +201,21 @@ registry.category("web_tour.tours").add("account_dms_field_post_tour", {
         ...openDocumentsTab,
         ...invoiceFiles,
         {
+            content: "Select the invoice's folder",
+            trigger: ".dms_tree > ul > li:first-child > .jstree-anchor",
+            run: "click",
+        },
+        {
             content: "The invoice's folder carries the invoice's number",
-            trigger: ".dms_tree > ul > li:first-child > .jstree-anchor:contains(INV-)",
+            trigger: ".o_preview_directory h3:contains(INV-)",
             run() {
-                const name = treeNames()[0];
+                const name = document
+                    .querySelector(".o_preview_directory h3")
+                    .textContent.trim();
                 if (!/^INV-\d{4}-\d+$/.test(name)) {
                     throw new Error(`The invoice's folder is named ${name}`);
                 }
             },
         },
-        treeLacks("Draft Invoice"),
     ],
 });

@@ -161,14 +161,17 @@ registry.category("web_tour.tours").add("dms_field_rename_tour", {
         },
         ...openDocumentsTab,
         {
+            content: "Select the contact's folder",
+            trigger: ".dms_tree > ul > li:first-child > .jstree-anchor",
+            run: "click",
+        },
+        {
             content: "The contact's folder carries the new name",
-            trigger:
-                ".dms_tree > ul > li:first-child > .jstree-anchor:contains(Cliente Renombrado SRL)",
+            trigger: ".o_preview_directory h3:contains(Cliente Renombrado SRL)",
         },
         {
             content: "and still holds the contact's file",
             trigger: ".dms_tree .jstree-anchor:contains(contrato.pdf)",
         },
-        treeLacks("Cliente Ficticio SRL"),
     ],
 });

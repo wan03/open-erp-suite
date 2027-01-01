@@ -170,9 +170,13 @@ registry.category("web_tour.tours").add("project_dms_field_rename_tour", {
         },
         ...openDocumentsTab,
         {
+            content: "Select the project's folder",
+            trigger: ".dms_tree > ul > li:first-child > .jstree-anchor",
+            run: "click",
+        },
+        {
             content: "The project's folder carries the new name",
-            trigger:
-                ".dms_tree > ul > li:first-child > .jstree-anchor:contains(Obra Ficticia Norte)",
+            trigger: ".o_preview_directory h3:contains(Obra Ficticia Norte)",
         },
         {
             content: "and still holds the project's file",
