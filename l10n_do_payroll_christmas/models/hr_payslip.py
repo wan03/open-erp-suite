@@ -34,7 +34,7 @@ class HrPayslip(models.Model):
     l10n_do_christmas_complement = fields.Boolean(
         string="Christmas salary complement",
         readonly=True,
-        help="Pays the difference found after December's payslip (R30).",
+        help="Pays the difference found after December's payslip.",
     )
     l10n_do_christmas_origin_id = fields.Many2one(
         "hr.payslip",
@@ -153,6 +153,11 @@ class HrPayslip(models.Model):
         version = employee.l10n_do_version_on(min(pay_date, date(year, 12, 31)))
         journal = journal or (source.journal_id if source else None)
         values = {
+            "name": self.env._(
+                "Christmas salary of %(employee)s for %(year)s",
+                employee=employee.name,
+                year=year,
+            ),
             "employee_id": employee.id,
             "company_id": company.id,
             "contract_id": version.id if version else False,
@@ -186,17 +191,33 @@ class HrPayslip(models.Model):
         return localdict
 
     def get_lines_dict(self):
-        # SKELETON
-        return super().get_lines_dict()
+        lines = super().get_lines_dict()
+        christmas = self.filtered(
+            lambda p: p._l10n_do_applies() and p._l10n_do_is_christmas()
+        )
+        if not christmas or christmas != self:
+            return lines
+        return {
+            key: line
+            for key, line in lines.items()
+            if line["code"] in KEPT_LINES or money(line.get("total") or 0)
+        }
 
     def _l10n_do_store(self, computation):
-        # SKELETON
-        return super()._l10n_do_store(computation)
+        super()._l10n_do_store(computation)
+        if isinstance(computation, ChristmasComputation):
+            values = computation.christmas_values()
+            if not self.l10n_do_christmas_year:
+                values["l10n_do_christmas_year"] = computation.salary.year
+            self.sudo().write(values)
 
     @api.model
     def _l10n_do_confirmed_payslips(self, employee, date_from, date_to):
-        # SKELETON
-        return super()._l10n_do_confirmed_payslips(employee, date_from, date_to)
+        """R1: the Christmas salary is not ordinary salary, and a Christmas
+        payslip covers no month of it: the month of its pay date keeps its
+        salary history (R2)."""
+        payslips = super()._l10n_do_confirmed_payslips(employee, date_from, date_to)
+        return payslips.filtered(lambda p: not p._l10n_do_is_christmas())
 
     @api.model
     def _l10n_do_regular_paid(self, employee, month):
@@ -244,8 +265,11 @@ class HrPayslip(models.Model):
         )
 
     def _l10n_do_payslip_checks(self):
-        # SKELETON
-        return super()._l10n_do_payslip_checks()
+        checks = super()._l10n_do_payslip_checks()
+        message = self._l10n_do_christmas_duplicate()
+        if message:
+            checks.append(("N-E1", message))
+        return checks
 
     def _l10n_do_check_christmas_once(self):
         """R27, R29: just before payslips become confirmed, none pays again a
@@ -297,11 +321,29 @@ class HrPayslip(models.Model):
             seen[key] = payslip
 
     def write(self, vals):
-        # SKELETON
+        if vals.get("state") == "done":
+            self.filtered(
+                lambda p: p._l10n_do_applies() and not p.credit_note
+            )._l10n_do_check_christmas_once()
         return super().write(vals)
 
     # R30: the differences after December -------------------------------------------
 
     def action_payslip_done(self):
-        # SKELETON
-        return super().action_payslip_done()
+        res = super().action_payslip_done()
+        pairs = set()
+        for payslip in self.filtered(
+            lambda p: p.state == "done" and not p.credit_note and p._l10n_do_applies()
+        ):
+            if payslip._l10n_do_is_christmas():
+                pairs.add((payslip.employee_id, payslip.l10n_do_christmas_year))
+            elif (
+                payslip.l10n_do_payslip_kind == "regular"
+                and payslip.date_to.month == DECEMBER
+                and payslip.date_to == month_end(payslip.date_to)
+            ):
+                pairs.add((payslip.employee_id, payslip.date_to.year))
+        Difference = self.env["l10n_do.payroll.christmas.difference"].sudo()
+        for employee, year in pairs:
+            Difference._l10n_do_refresh(employee, year)
+        return res

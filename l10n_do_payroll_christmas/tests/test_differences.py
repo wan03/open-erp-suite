@@ -33,15 +33,16 @@ class TestChristmasDifferences(DoChristmasCase):
         of 500.00, which is accepted (B12) and closes the difference."""
         self.assertFalse(self.differences(), "nothing before December's payslip")
         december = self.payslip(self.ana, 2026, 12, inputs={"DO_COM": 6000.0})
-        december.with_context(lang="es_DO").action_payslip_done()
+        december.action_payslip_done()
         line = self.differences()
         self.assertEqual(len(line), 1)
         self.assertEqual((line.year, line.payslip_id), (2026, self.paid))
         self.assertAlmostEqual(line.paid, 60000.00, places=2)
         self.assertAlmostEqual(line.recomputed, 60500.00, places=2)
         self.assertAlmostEqual(line.difference, 500.00, places=2)
+        # N-W2 is in the language of whoever reads the list.
         self.assertEqual(
-            line.message,
+            line.with_context(lang="es_DO").message,
             "El salario de Navidad de Ana Ficticia Pérez para 2026 fue 60,000.00; "
             "con la nómina de diciembre resulta 60,500.00.",
         )
@@ -79,8 +80,14 @@ class TestChristmasDifferences(DoChristmasCase):
     def test_b08_negative_difference(self):
         """B8 (R30): with an unpaid leave in December instead (December paid
         50,000.00), the list shows 59,166.67 against 60,000.00 and offers no
-        action: a negative difference is never deducted."""
+        action: a negative difference is never deducted.
+
+        December has 200 scheduled hours on the 44-hour week and D1 pays by
+        hours: one sixth of them (33h20) unpaid leaves 50,000.00. Four whole
+        days (32 hours) of the shipped unpaid leave, and 1h20 on Friday 18
+        with a made-up unpaid leave taken by hours."""
         self.leave(self.ana, "leave_type_unpaid", D(2026, 12, 14), D(2026, 12, 17))
+        self._hourly_unpaid_leave(self.ana, D(2026, 12, 18), 8.0, 8.0 + 4 / 3)
         december = self.payslip(self.ana, 2026, 12)
         self.assertAmounts(december, {"DO_SAL": 50000.00})
         december.action_payslip_done()
@@ -91,6 +98,36 @@ class TestChristmasDifferences(DoChristmasCase):
         with self.assertRaises(UserError):
             line.action_create_complement()
         self.assertFalse(line.complement_id)
+
+    def _hourly_unpaid_leave(self, employee, day, hour_from, hour_to):
+        leave_type = self.env["hr.leave.type"].create(
+            {
+                "name": "Permiso sin sueldo por horas (prueba)",
+                "l10n_do_work_entry_code": "DO_LV",
+                "requires_allocation": False,
+                "request_unit": "hour",
+                "unpaid": True,
+            }
+        )
+        leave = (
+            self.env["hr.leave"]
+            .with_context(leave_fast_create=True)
+            .create(
+                {
+                    "name": "Permiso de prueba",
+                    "employee_id": employee.id,
+                    "holiday_status_id": leave_type.id,
+                    "request_date_from": day,
+                    "request_date_to": day,
+                    "request_hour_from": hour_from,
+                    "request_hour_to": hour_to,
+                }
+            )
+        )
+        leave.action_approve()
+        self.assertTrue(leave.request_unit_hours)
+        self.assertEqual(leave.state, "validate")
+        return leave
 
     def test_r30_no_difference(self):
         """R30: December paid as projected gives no line."""

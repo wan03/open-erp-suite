@@ -72,8 +72,38 @@ class HrPayslipRun(models.Model):
         without those who left before the pay date unless decision D13 in
         force at their exit says ``en_diciembre`` (R26, R27). An exit in the
         year that D13 sends to the settlement is left to it."""
-        # SKELETON
-        return self.env["hr.employee"]
+        self.ensure_one()
+        year, pay_date = self.l10n_do_christmas_year, self.l10n_do_pay_date
+        start, end = date(year, 1, 1), date(year, 12, 31)
+        Decision = self.env["l10n_do.payroll.decision"]
+        employees = (
+            self.env["hr.employee"]
+            .sudo()
+            .with_context(active_test=False)
+            .search([("company_id", "=", self.company_id.id)], order="name, id")
+        )
+        present = self.slip_ids.filtered(lambda p: p.state != "cancel").employee_id
+        result = self.env["hr.employee"]
+        for employee in employees - present:
+            versions = employee._l10n_do_contract_versions().filtered(
+                lambda v: v.date_start <= end
+                and (not v.date_end or v.date_end >= start)
+                and v.struct_id
+                and v.struct_id._l10n_do_kind() in REGULAR_KINDS
+            )
+            if not versions:
+                continue
+            if employee._l10n_do_christmas_payslips(year):
+                continue
+            left = employee.l10n_do_employment_end(end)
+            if left and left < pay_date:
+                option = Decision.l10n_do_get_decision(
+                    "D13", month_start(left), self.company_id
+                )
+                if option != "en_diciembre":
+                    continue
+            result |= employee
+        return result
 
     def action_l10n_do_christmas_add(self, employees=None):
         """Add a Christmas payslip for each employee due (R26), or for
@@ -120,7 +150,9 @@ class HrPayslipRun(models.Model):
         )
         ready.with_context(without_compute_sheet=True).action_payslip_done()
         self._l10n_do_post()
-        for payslip in pending - ready - failed:
+        for payslip in pending.filtered(
+            lambda p: p not in ready and p not in failed
+        ):
             failed[payslip] = "\n".join(
                 f"{check.code}: {check.message}"
                 for check in payslip.l10n_do_check_ids
@@ -142,7 +174,8 @@ class HrPayslipRun(models.Model):
                 },
             }
         lines = "\n".join(
-            f"{payslip.employee_id.name}: {reason}" for payslip, reason in failed.items()
+            f"{payslip.employee_id.name}: {reason}"
+            for payslip, reason in failed.items()
         )
         return {
             "type": "ir.actions.client",

@@ -102,8 +102,40 @@ class HrEmployee(models.Model):
 
         With a ``collector``, what is missing goes there; without one, the
         computation stops with it."""
-        # SKELETON
-        return ChristmasSalary(year, date(year, 1, 1), date(year, 12, 31), ZERO, (), ZERO, None, None, ZERO)
+        self.ensure_one()
+        own = collector is None
+        collector = Collector() if own else collector
+        employee = self.sudo()
+        start, end = date(year, 1, 1), date(year, 12, 31)
+        if date_to:
+            end = min(end, date_to)
+        else:
+            left = employee.l10n_do_employment_end(end)
+            if left:
+                end = min(end, left)
+        ordinary = ZERO
+        projected = []
+        if end >= start:
+            ordinary, projected = employee._l10n_do_christmas_ordinary(
+                start, end, pay_date, payslip, collector
+            )
+        twelfth = money(ordinary / TWELVE)
+        day = lookup_day or month_start(pay_date or max(start, end))
+        cap, option = employee._l10n_do_christmas_cap(twelfth, day, collector)
+        amount = min(twelfth, cap) if cap is not None else twelfth
+        if own:
+            collector.raise_if_errors()
+        return ChristmasSalary(
+            year,
+            start,
+            end,
+            ordinary,
+            tuple(projected),
+            twelfth,
+            cap,
+            option,
+            amount,
+        )
 
     def _l10n_do_christmas_ordinary(self, start, end, pay_date, payslip, collector):
         """R21, R22: the ordinary salary from ``start`` to ``end`` with the

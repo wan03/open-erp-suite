@@ -22,6 +22,7 @@
                             <field
                                 name="l10n_do_christmas_year"
                                 readonly="state != 'draft'"
+                                options="{'enable_formatting': false}"
                             />
                             <field
                                 name="l10n_do_christmas_uncapped"
@@ -57,7 +58,10 @@
         <field name="arch" type="xml">
             <list>
                 <field name="name" />
-                <field name="l10n_do_christmas_year" />
+                <field
+                    name="l10n_do_christmas_year"
+                    options="{'enable_formatting': false}"
+                />
                 <field name="l10n_do_pay_date" />
                 <field name="company_id" groups="base.group_multi_company" />
                 <field name="state" />
@@ -92,7 +96,11 @@
                     <div class="oe_title">
                         <label for="name" />
                         <h1>
-                            <field name="name" placeholder="Navidad 2026" />
+                            <field
+                                name="name"
+                                placeholder="Navidad 2026"
+                                readonly="state != 'draft'"
+                            />
                         </h1>
                     </div>
                     <group>
@@ -101,7 +109,7 @@
                                 name="l10n_do_christmas_year"
                                 required="1"
                                 readonly="slip_ids"
-                                options="{'format': false}"
+                                options="{'enable_formatting': false}"
                             />
                             <field
                                 name="l10n_do_pay_date"
@@ -111,7 +119,7 @@
                             <field name="l10n_do_christmas_uncapped" />
                         </group>
                         <group>
-                            <field name="journal_id" />
+                            <field name="journal_id" readonly="state != 'draft'" />
                             <field
                                 name="company_id"
                                 groups="base.group_multi_company"
@@ -174,7 +182,7 @@
                 decoration-muted="difference &lt; 0"
             >
                 <field name="employee_id" />
-                <field name="year" options="{'format': false}" />
+                <field name="year" options="{'enable_formatting': false}" />
                 <field name="payslip_id" />
                 <field name="paid" />
                 <field name="recomputed" />

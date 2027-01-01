@@ -37,7 +37,9 @@ class TestSpanish(DoChristmasCase):
         ref = self.es.ref
         self.assertEqual(ref(f"{MODULE}.menu_christmas").name, "Navidad")
         self.assertEqual(ref(f"{MODULE}.menu_christmas_runs").name, "Nómina de Navidad")
-        self.assertEqual(ref(f"{MODULE}.menu_christmas_differences").name, "Diferencias")
+        self.assertEqual(
+            ref(f"{MODULE}.menu_christmas_differences").name, "Diferencias"
+        )
         self.assertEqual(
             ref(f"{MODULE}.structure_christmas").name, "Salario de Navidad RD"
         )

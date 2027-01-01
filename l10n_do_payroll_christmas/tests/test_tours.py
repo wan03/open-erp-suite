@@ -66,7 +66,9 @@ class TestChristmasTours(DoPayrollData, HttpCase):
         ``minimo_empresa``; the payroll officer creates "Navidad 2026" for
         2026-12-18, sees Ana 60,000.00 and Gerardo 137,448.00, and confirms
         the run; all texts in Spanish."""
-        self.start_tour("/odoo", "l10n_do_payroll_christmas_d11_tour", login="nomina_admin")
+        self.start_tour(
+            "/odoo", "l10n_do_payroll_christmas_d11_tour", login="nomina_admin"
+        )
         answer = self.env["l10n_do.payroll.decision.answer"].search(
             [("company_id", "=", self.company.id), ("decision_id.code", "=", "D11")]
         )

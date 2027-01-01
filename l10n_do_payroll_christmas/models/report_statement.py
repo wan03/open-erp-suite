@@ -21,7 +21,7 @@ class ReportChristmasStatement(models.AbstractModel):
         default it is the end of the employee's last contract."""
         data = data or {}
         employees = self.env["hr.employee"].browse(docids)
-        given = fields.Date.to_date(data.get("date_to")) if data.get("date_to") else None
+        given = data.get("date_to") and fields.Date.to_date(data["date_to"])
         statements = []
         for employee in employees:
             end = given

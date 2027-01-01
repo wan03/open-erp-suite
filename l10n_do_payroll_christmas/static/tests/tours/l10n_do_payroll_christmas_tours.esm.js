@@ -110,6 +110,10 @@ registry.category("web_tour.tours").add("l10n_do_payroll_christmas_run_tour", {
             "Abrir Nómina de Navidad"
         ),
         {
+            content: "La lista de nóminas de Navidad está abierta",
+            trigger: ".o_control_panel .o_breadcrumb:contains(Nómina de Navidad)",
+        },
+        {
             content: "Nueva nómina de Navidad",
             trigger: ".o_control_panel .o_list_button_add",
             run: "click",

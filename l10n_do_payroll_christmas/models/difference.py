@@ -42,8 +42,21 @@ class ChristmasDifference(models.Model):
     paid = fields.Float(digits="Payroll", readonly=True)
     recomputed = fields.Float(digits="Payroll", readonly=True)
     difference = fields.Float(digits="Payroll", readonly=True)
-    message = fields.Text(string="Warning", readonly=True)
+    # N-W2, in the language of whoever reads it.
+    message = fields.Text(string="Warning", compute="_compute_message")
     complement_id = fields.Many2one("hr.payslip", string="Complement", readonly=True)
+
+    @api.depends("employee_id", "year", "paid", "recomputed")
+    def _compute_message(self):
+        for line in self:
+            line.message = self.env._(
+                "The Christmas salary of %(employee)s for %(year)s was %(paid)s; "
+                "with December's payslip it comes to %(recomputed)s.",
+                employee=line.employee_id.name,
+                year=line.year,
+                paid=format_amount(line.paid),
+                recomputed=format_amount(line.recomputed),
+            )
 
     @api.model
     def _l10n_do_december_paid(self, employee, year):
@@ -74,8 +87,42 @@ class ChristmasDifference(models.Model):
         the difference with what the Christmas payslips paid (R30). When the
         recomputation cannot be made (a month without ordinary salary, a
         decision without answer), nothing is listed."""
-        # SKELETON
-        return self.browse()
+        existing = self.search(
+            [("employee_id", "=", employee.id), ("year", "=", year)]
+        )
+        christmas = employee._l10n_do_christmas_payslips(year).filtered(
+            lambda p: p._l10n_do_is_christmas()
+        )
+        origin = christmas.filtered(lambda p: not p.l10n_do_christmas_complement)[:1]
+        if not origin or not self._l10n_do_december_paid(employee, year):
+            existing.unlink()
+            return existing.browse()
+        collector = Collector()
+        salary = employee.l10n_do_christmas_salary(
+            year,
+            collector=collector,
+            lookup_day=(origin.l10n_do_pay_date or origin.date_to).replace(day=1),
+        )
+        if collector.errors:
+            return existing
+        paid = employee._l10n_do_christmas_paid(year)[LEGAL]
+        difference = money(salary.amount - paid)
+        if abs(difference) < money(CENT):
+            existing.unlink()
+            return existing.browse()
+        values = {
+            "employee_id": employee.id,
+            "company_id": origin.company_id.id,
+            "year": year,
+            "payslip_id": origin.id,
+            "paid": float(paid),
+            "recomputed": float(salary.amount),
+            "difference": float(difference),
+        }
+        if existing:
+            existing.write(values)
+            return existing
+        return self.create(values)
 
     def action_create_complement(self, pay_date=None):
         """R30, "Create complement": an off-cycle Christmas payslip of the
