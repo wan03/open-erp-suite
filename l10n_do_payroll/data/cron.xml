@@ -11,4 +11,14 @@
         <field name="interval_number">1</field>
         <field name="interval_type">days</field>
     </record>
+    <!-- Issue #346: the confirmation of the pay runs too large for one request,
+         started when a run is queued; the daily interval only catches up. -->
+    <record id="cron_confirm_runs" model="ir.cron">
+        <field name="name">Dominican payroll: confirm pay runs in the background</field>
+        <field name="model_id" ref="payroll.model_hr_payslip_run" />
+        <field name="state">code</field>
+        <field name="code">model._cron_l10n_do_confirm_runs()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
 </odoo>

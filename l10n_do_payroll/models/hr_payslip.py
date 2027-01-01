@@ -11,7 +11,7 @@ from odoo.exceptions import UserError
 
 from .computation import DoComputation
 from .figure import STATES
-from .lookup import MissingItemsError
+from .lookup import MissingItemsError, SharedLookups
 
 STASH = "l10n_do_payroll_computations"
 SEVERITIES = [
@@ -126,11 +126,9 @@ class HrPayslip(models.Model):
 
     def _l10n_do_check_company(self):
         """R2, D-E1: Dominican companies in DOP only."""
-        for payslip in self:
-            company = payslip.company_id
-            if company.currency_id != self.env.ref(
-                "base.DOP"
-            ) or company.country_id != self.env.ref("base.do"):
+        peso, country = self.env.ref("base.DOP"), self.env.ref("base.do")
+        for company in self.company_id:
+            if company.currency_id != peso or company.country_id != country:
                 raise UserError(
                     self.env._(
                         "Dominican payroll is computed only for companies of the "
@@ -264,24 +262,46 @@ class HrPayslip(models.Model):
             payslip._l10n_do_check_inputs()
         dominican._l10n_do_number()
         stash = self.env.cr.cache.setdefault(STASH, {})
-        try:
-            res = super().compute_sheet()
-            for payslip in dominican:
-                payslip._l10n_do_store(stash.pop(payslip.id))
-        finally:
-            for payslip in dominican:
-                stash.pop(payslip.id, None)
+        with SharedLookups(self.env):
+            # Issue #346: what the computation replaces is deleted at once for
+            # all the payslips; each deletion empties the whole ORM cache, so
+            # that deleting payslip by payslip made every payslip read again
+            # what the previous ones had read.
+            dominican._l10n_do_clear_results()
+            try:
+                res = super().compute_sheet()
+                dominican._l10n_do_store_all(stash)
+            finally:
+                for payslip in dominican:
+                    stash.pop(payslip.id, None)
         return res
+
+    def _l10n_do_clear_results(self):
+        """Delete the lines, checks, snapshots and credit uses that computing
+        the payslips replaces."""
+        if not self:
+            return
+        self.line_ids.unlink()
+        slips = self.sudo()
+        for field in (
+            "l10n_do_check_ids",
+            "l10n_do_figure_ids",
+            "l10n_do_decision_ids",
+            "l10n_do_credit_use_ids",
+        ):
+            slips[field].unlink()
 
     def _l10n_do_number(self):
         """OCA payroll numbers a payslip with the sequence of the current
         company; a Dominican payslip takes its own company's, made when the
         company's payroll is set up."""
+        unnumbered = self.filtered(lambda p: not p.number)
+        unnumbered.company_id._l10n_do_payroll_ensure_sequence()
         Sequence = self.env["ir.sequence"].sudo()
-        for payslip in self.filtered(lambda p: not p.number):
-            company = payslip.company_id
-            company._l10n_do_payroll_ensure_sequence()
-            payslip.number = Sequence.with_company(company).next_by_code("salary.slip")
+        for payslip in unnumbered:
+            payslip.number = Sequence.with_company(payslip.company_id).next_by_code(
+                "salary.slip"
+            )
 
     def _l10n_do_computation(self, contracts):
         """The object the payslip's rules call ``do``: a module whose payslips
@@ -442,46 +462,64 @@ class HrPayslip(models.Model):
                 leave["code"] = codes[leave["name"]]
         return leaves
 
-    def _l10n_do_store(self, computation):
-        """Keep what the computation used and found (R18, R22, R74, R98)."""
-        self.ensure_one()
-        collector = computation.collector
-        checks = [
-            (5, 0, 0),
-            *(
-                (0, 0, {"severity": "error", "code": code, "message": message})
-                for code, message in collector.check_errors
-                + self._l10n_do_payslip_checks()
-            ),
-            *(
-                (0, 0, {"severity": "warning", "code": code, "message": message})
-                for code, message in collector.warnings
-            ),
-            *(
-                (0, 0, {"severity": "info", "code": code, "message": message})
-                for code, message in collector.infos
-            ),
-        ]
-        values = dict(
-            computation.values,
-            l10n_do_check_ids=checks,
-            l10n_do_figure_ids=[(5, 0, 0)]
-            + [
-                (0, 0, version._l10n_do_snapshot_values())
+    def _l10n_do_store_all(self, stash):
+        """Keep what the computations of the payslips used and found (R18,
+        R22, R74, R98): the rows of all the payslips are created together
+        (issue #346)."""
+        rows = {
+            "l10n_do.payroll.payslip.check": [],
+            "l10n_do.payroll.payslip.figure": [],
+            "l10n_do.payroll.payslip.decision": [],
+            "l10n_do.payroll.payslip.credit": [],
+        }
+        snapshots = {}
+
+        def snapshot(record):
+            key = (record._name, record.id)
+            if key not in snapshots:
+                snapshots[key] = record._l10n_do_snapshot_values()
+            return snapshots[key]
+
+        payslip_checks = self._l10n_do_payslip_checks_all()
+        for payslip in self:
+            computation = stash.pop(payslip.id)
+            collector = computation.collector
+            payslip.sudo().write(computation.values)
+            checks = rows["l10n_do.payroll.payslip.check"]
+            for severity, found in (
+                ("error", collector.check_errors + payslip_checks[payslip]),
+                ("warning", collector.warnings),
+                ("info", collector.infos),
+            ):
+                checks += [
+                    {
+                        "payslip_id": payslip.id,
+                        "severity": severity,
+                        "code": code,
+                        "message": message,
+                    }
+                    for code, message in found
+                ]
+            rows["l10n_do.payroll.payslip.figure"] += [
+                dict(snapshot(version), payslip_id=payslip.id)
                 for version in collector.figures.values()
-            ],
-            l10n_do_decision_ids=[(5, 0, 0)]
-            + [
-                (0, 0, answer._l10n_do_snapshot_values())
+            ]
+            rows["l10n_do.payroll.payslip.decision"] += [
+                dict(snapshot(answer), payslip_id=payslip.id)
                 for answer in collector.decisions.values()
-            ],
-            l10n_do_credit_use_ids=[(5, 0, 0)]
-            + [
-                (0, 0, {"credit_id": credit.id, "amount": float(amount), "use": use})
+            ]
+            rows["l10n_do.payroll.payslip.credit"] += [
+                {
+                    "payslip_id": payslip.id,
+                    "credit_id": credit.id,
+                    "amount": float(amount),
+                    "use": use,
+                }
                 for credit, amount, use in computation.credit_uses
-            ],
-        )
-        self.sudo().write(values)
+            ]
+        for model, values in rows.items():
+            if values:
+                self.env[model].sudo().create(values)
 
     # Confirmation (R2) ------------------------------------------------------------
 

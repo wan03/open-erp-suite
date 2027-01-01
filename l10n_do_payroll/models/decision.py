@@ -7,6 +7,8 @@ and no option is applied silently."""
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
+from .lookup import shared
+
 
 class PayrollDecision(models.Model):
     _name = "l10n_do.payroll.decision"
@@ -89,8 +91,7 @@ class PayrollDecision(models.Model):
         Without an answer: with a ``collector``, D-E4 is recorded and the result
         is None; without one, D-E4 is raised. No option is ever assumed."""
         company = company or self.env.company
-        decision = self.sudo().search([("code", "=", code)], limit=1)
-        answer = decision._answer_in_force(date, company) if decision else False
+        decision, answer = self._l10n_do_answer(code, date, company)
         if answer:
             if collector is not None:
                 collector.decisions[code] = answer
@@ -108,6 +109,20 @@ class PayrollDecision(models.Model):
         if code not in collector.missing_decisions:
             collector.missing_decisions.append(code)
         return None
+
+    @api.model
+    def _l10n_do_answer(self, code, date, company):
+        """The decision ``code`` and the company's answer in force on ``date``;
+        looked up once for the payslips computed together (issue #346)."""
+        lookups = shared(self.env, "decision")
+        key = (code, date, company.id)
+        if lookups is not None and key in lookups:
+            return lookups[key]
+        decision = self.sudo().search([("code", "=", code)], limit=1)
+        answer = decision._answer_in_force(date, company) if decision else False
+        if lookups is not None:
+            lookups[key] = (decision, answer)
+        return decision, answer
 
     def action_answer(self):
         self.ensure_one()

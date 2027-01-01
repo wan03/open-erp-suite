@@ -86,9 +86,11 @@ registry.category("web_tour.tours").add("payroll_portal_settings_tour", {
             run: "click",
         },
         {
+            // A page opened again is a new record: neither changed nor saved yet.
+            // Without this the tour could end before "Guardar" has finished.
             content: "La página se abre de nuevo con lo guardado",
             trigger:
-                ".o_field_widget[name=publish] .o_radio_item:contains(Al pagarlo) input:checked",
+                ".o_form_renderer:not(.o_form_dirty):not(.o_form_saved) .o_field_widget[name=publish] .o_radio_item:contains(Al pagarlo) input:checked",
         },
     ],
 });

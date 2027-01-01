@@ -789,3 +789,61 @@ registry.category("web_tour.tours").add("l10n_do_payroll_offcycle_tour", {
         },
     ],
 });
+
+/* Issue #346: the payroll manager confirms a run larger than one request
+ * takes; it is queued and the run shows the progress. */
+registry.category("web_tour.tours").add("l10n_do_payroll_background_run_tour", {
+    steps: () => [
+        {
+            content: "Confirmar las nóminas del lote",
+            trigger: ".o_form_view button[name=action_l10n_do_confirm]",
+            run: "click",
+        },
+        {
+            content: "Se confirmarán en segundo plano",
+            trigger:
+                ".o_notification:contains(Las 2 nóminas se confirmarán en segundo plano)",
+        },
+        {
+            content: "El lote muestra el avance",
+            trigger:
+                ".o_form_view .o_l10n_do_confirm_progress:contains(0 de 2 nóminas procesadas)",
+        },
+        {
+            content: "El botón de confirmar ya no está",
+            trigger:
+                ".o_form_view .o_form_statusbar:not(:has(button[name=action_l10n_do_confirm]))",
+        },
+    ],
+});
+
+/* Issue #346: after the background confirmation, the run names the payslips
+ * it left unconfirmed and lists them. */
+registry.category("web_tour.tours").add("l10n_do_payroll_background_report_tour", {
+    steps: () => [
+        {
+            content: "El lote nombra las nóminas sin confirmar",
+            trigger:
+                ".o_form_view .o_l10n_do_unconfirmed:contains(La confirmación en segundo plano dejó sin confirmar estas nóminas)",
+        },
+        {
+            content: "La de Carla, con el motivo",
+            trigger:
+                ".o_form_view .o_l10n_do_unconfirmed .o_field_widget[name=l10n_do_confirm_report]:contains(Carla Ejemplo Díaz):contains(D-C7)",
+        },
+        {
+            content: "Verlas",
+            trigger:
+                ".o_form_view .o_l10n_do_unconfirmed button[name=action_l10n_do_unconfirmed]",
+            run: "click",
+        },
+        {
+            content: "La lista de las nóminas no confirmadas",
+            trigger: ".o_breadcrumb:contains(Nóminas no confirmadas)",
+        },
+        {
+            content: "Solo la de Carla",
+            trigger: ".o_list_view .o_data_row:contains(Carla Ejemplo Díaz)",
+        },
+    ],
+});

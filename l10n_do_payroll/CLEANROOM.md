@@ -27,28 +27,15 @@
   #333: a failing cédula check digit becomes warning D-C10; this session also wrote the
   R28, R70, test 30 and Appendix D changes to the spec that the issue asked for, from
   the issue and `specs/l10n_do_payroll_filings.md` R48 and Q2 only, without reading any
-  source), and acb5389e-ae64-4b75-b0b7-9b17b354f4f1, 2027-01-01 (issue #347: the test of
-  R42 uses a code no module defines; this session also added that sentence to R42 of the
-  spec, from the issue only); #282: I5, I6 and I7), and
-  628aa038-beef-4207-8a2b-cb10a1a385f2, 2026-12-31 (issue #293: I8, I9 and I10), and
-  0116a5b1-ff87-4799-a980-0da0704b9873, 2027-01-01 (issue #334: statutory pay P1 and
-  P2); #282: I5, I6 and I7), 628aa038-beef-4207-8a2b-cb10a1a385f2, 2026-12-31 (issue
-  #293: I8, I9 and I10), and d86a110d-57a2-452b-9721-0c698f7c2626, 2027-01-01 (issue
-  #333: a failing cédula check digit becomes warning D-C10; this session also wrote the
-  R28, R70, test 30 and Appendix D changes to the spec that the issue asked for, from
-  the issue and `specs/l10n_do_payroll_filings.md` R48 and Q2 only, without reading any
-  source) ;
-- Implementation session of issue #344: 1f2b10b2-f774-4a3d-856f-2c765f2c1bcf, 2027-01-01
-  (two hooks for `l10n_do_payroll_vacation`, statutory pay V2 R57: the leave types whose
-  days leave the paid time, and the days of a leave that stay paid);;
-  #282: I5, I6 and I7), and 628aa038-beef-4207-8a2b-cb10a1a385f2, 2026-12-31 (issue
-  #293: I8, I9 and I10), and 0116a5b1-ff87-4799-a980-0da0704b9873, 2027-01-01 (issue
-  #334: statutory pay P1 and P2); #282: I5, I6 and I7),
-  628aa038-beef-4207-8a2b-cb10a1a385f2, 2026-12-31 (issue #293: I8, I9 and I10), and
-  d86a110d-57a2-452b-9721-0c698f7c2626, 2027-01-01 (issue #333: a failing cédula check
-  digit becomes warning D-C10; this session also wrote the R28, R70, test 30 and
-  Appendix D changes to the spec that the issue asked for, from the issue and
-  `specs/l10n_do_payroll_filings.md` R48 and Q2 only, without reading any source)
+  source), acb5389e-ae64-4b75-b0b7-9b17b354f4f1, 2027-01-01 (issue #347: the test of R42
+  uses a code no module defines; this session also added that sentence to R42 of the
+  spec, from the issue only), 1f2b10b2-f774-4a3d-856f-2c765f2c1bcf, 2027-01-01 (issue
+  #344: two hooks for `l10n_do_payroll_vacation`, statutory pay V2 R57: the leave types
+  whose days leave the paid time, and the days of a leave that stay paid), and
+  eb21c5e9-fa6d-4d09-883a-bbe24b443ba1, 2027-01-01 (issue #346: the speed of computing
+  and confirming a pay run, and the confirmation of large runs in the background; no
+  spec section covers this, the issue is the specification, and R75's behaviour for a
+  run within the limit is unchanged)
 - Reused code: none copied. The module inherits OCA `payroll` and `payroll_account` 19.0
   (LGPL-3, read from their released wheels; the entry of a payslip is built with
   `payroll_account`'s own line helpers), this repository's `base_time_parameter`,

@@ -36,6 +36,12 @@ CHANGEABLE = {
 SEALING = "l10n_do_payroll_sealing"
 # Months the daily integrity check looks back (R78).
 INTEGRITY_MONTHS = 13
+# Issue #346: a run with more payslips to confirm than this is confirmed in the
+# background, this many payslips per transaction; both are system parameters.
+LIMIT_PARAMETER = "l10n_do_payroll.run_confirm_limit"
+BATCH_PARAMETER = "l10n_do_payroll.run_confirm_batch"
+DEFAULT_LIMIT = 40
+DEFAULT_BATCH = 25
 
 
 def locked_error(env):
@@ -122,57 +128,73 @@ class HrPayslip(models.Model):
         """The checks that need the payslip's lines or other payslips: negative
         net pay (D-C7) and a confirmed payslip of the same period (D-C8)."""
         self.ensure_one()
-        checks = []
-        if self.credit_note:
-            return checks
-        net = money(
-            sum(self.line_ids.filtered(lambda x: x.code == "DO_NETO").mapped("total"))
+        return self._l10n_do_payslip_checks_all()[self]
+
+    def _l10n_do_payslip_checks_all(self):
+        """:meth:`_l10n_do_payslip_checks` of each payslip, with one search of
+        the confirmed payslips for all of them (issue #346)."""
+        result = {payslip: [] for payslip in self}
+        candidates = self.filtered(lambda p: not p.credit_note)
+        if not candidates:
+            return result
+        confirmed = self.sudo().search(
+            [
+                ("employee_id", "in", candidates.employee_id.ids),
+                ("state", "=", "done"),
+                ("credit_note", "=", False),
+                ("l10n_do_reversed", "=", False),
+                ("date_from", "<=", max(candidates.mapped("date_to"))),
+                ("date_to", ">=", min(candidates.mapped("date_from"))),
+            ]
         )
-        if net < 0:
-            checks.append(
-                (
-                    "D-C7",
-                    self.env._(
-                        "The net pay of %(employee)s is negative (%(amount)s). Reduce "
-                        "the deductions.",
-                        employee=self.employee_id.name,
-                        amount=f"{net:,.2f}",
-                    ),
+        for payslip in candidates:
+            checks = result[payslip]
+            net = money(
+                sum(
+                    payslip.line_ids.filtered(lambda x: x.code == "DO_NETO").mapped(
+                        "total"
+                    )
                 )
             )
-        kind = self.struct_id._l10n_do_kind()
-        if kind == "offcycle":
-            # R8, R29 of the statutory pay spec: a month can have several
-            # off-cycle payslips; their own modules check repeats.
-            return checks
-        others = (
-            self.sudo()
-            .search(
-                [
-                    ("id", "!=", self.id),
-                    ("employee_id", "=", self.employee_id.id),
-                    ("state", "=", "done"),
-                    ("credit_note", "=", False),
-                    ("l10n_do_reversed", "=", False),
-                    ("date_from", "<=", self.date_to),
-                    ("date_to", ">=", self.date_from),
-                ]
-            )
-            .filtered(lambda p: p.struct_id._l10n_do_kind() == kind)
-        )
-        if others:
-            checks.append(
-                (
-                    "D-C8",
-                    self.env._(
-                        "%(employee)s already has a confirmed payslip for this "
-                        "period: %(number)s.",
-                        employee=self.employee_id.name,
-                        number=", ".join(others.mapped(lambda p: p._l10n_do_label())),
-                    ),
+            if net < 0:
+                checks.append(
+                    (
+                        "D-C7",
+                        self.env._(
+                            "The net pay of %(employee)s is negative (%(amount)s). "
+                            "Reduce the deductions.",
+                            employee=payslip.employee_id.name,
+                            amount=f"{net:,.2f}",
+                        ),
+                    )
                 )
+            kind = payslip.struct_id._l10n_do_kind()
+            if kind == "offcycle":
+                # R8, R29 of the statutory pay spec: a month can have several
+                # off-cycle payslips; their own modules check repeats.
+                continue
+            others = confirmed.filtered(
+                lambda p, payslip=payslip, kind=kind: p.id != payslip.id
+                and p.employee_id == payslip.employee_id
+                and p.date_from <= payslip.date_to
+                and p.date_to >= payslip.date_from
+                and p.struct_id._l10n_do_kind() == kind
             )
-        return checks
+            if others:
+                checks.append(
+                    (
+                        "D-C8",
+                        self.env._(
+                            "%(employee)s already has a confirmed payslip for this "
+                            "period: %(number)s.",
+                            employee=payslip.employee_id.name,
+                            number=", ".join(
+                                others.mapped(lambda p: p._l10n_do_label())
+                            ),
+                        ),
+                    )
+                )
+        return result
 
     # Confirmation (R69, R72-R75, R78) ---------------------------------------------
 
@@ -226,6 +248,47 @@ class HrPayslip(models.Model):
                 }
             )
         return res
+
+    def _l10n_do_confirm_each(self):
+        """Compute and confirm the payslips that have no error, all together
+        when they can be, else one by one, so that one payslip that cannot be
+        computed or confirmed does not hold back the others (issue #346).
+        Returns {payslip: reason} for those not confirmed."""
+        failures = {}
+        computed = self._l10n_do_try(lambda slips: slips.compute_sheet(), failures)
+        blocked = computed.filtered("l10n_do_error_count")
+        for payslip in blocked:
+            failures[payslip] = "; ".join(
+                f"{check.code}: {check.message}"
+                for check in payslip.l10n_do_check_ids
+                if check.severity == "error"
+            )
+        (computed - blocked)._l10n_do_try(
+            lambda slips: slips.with_context(
+                without_compute_sheet=True
+            ).action_payslip_done(),
+            failures,
+        )
+        return failures
+
+    def _l10n_do_try(self, operation, failures):
+        """Run ``operation`` on the payslips together; when it fails, on each
+        payslip alone, recording in ``failures`` why those that fail do.
+        Returns the payslips it succeeded on."""
+        if not self:
+            return self
+        try:
+            with self.env.cr.savepoint():
+                operation(self)
+            return self
+        except UserError as error:
+            if len(self) == 1:
+                failures[self] = error.args[0] if error.args else str(error)
+                return self.browse()
+        succeeded = self.browse()
+        for payslip in self:
+            succeeded |= payslip._l10n_do_try(operation, failures)
+        return succeeded
 
     # The lock of a confirmed payslip (R76, R77) -----------------------------------
 
@@ -551,6 +614,46 @@ class HrPayslipRun(models.Model):
     l10n_do_warning_count = fields.Integer(
         string="Payslips with warnings", compute="_compute_l10n_do_check_counts"
     )
+    # Issue #346: the confirmation of a run too large for one request.
+    l10n_do_confirm_state = fields.Selection(
+        [("queued", "Confirming in the background"), ("done", "Finished")],
+        string="Background confirmation",
+        readonly=True,
+        copy=False,
+    )
+    l10n_do_confirm_user_id = fields.Many2one(
+        "res.users", string="Confirmation asked by", readonly=True, copy=False
+    )
+    l10n_do_queued_slip_ids = fields.Many2many(
+        "hr.payslip",
+        "l10n_do_payslip_run_queued_rel",
+        "run_id",
+        "payslip_id",
+        string="Payslips waiting",
+        readonly=True,
+        copy=False,
+    )
+    l10n_do_confirm_total = fields.Integer(
+        string="Payslips to confirm", readonly=True, copy=False
+    )
+    l10n_do_confirm_done = fields.Integer(
+        string="Payslips processed", compute="_compute_l10n_do_confirm_done"
+    )
+    l10n_do_confirm_progress = fields.Char(
+        string="Progress", compute="_compute_l10n_do_confirm_done"
+    )
+    l10n_do_unconfirmed_ids = fields.Many2many(
+        "hr.payslip",
+        "l10n_do_payslip_run_unconfirmed_rel",
+        "run_id",
+        "payslip_id",
+        string="Payslips not confirmed",
+        readonly=True,
+        copy=False,
+    )
+    l10n_do_confirm_report = fields.Text(
+        string="Why they were not confirmed", readonly=True, copy=False
+    )
 
     @api.depends("slip_ids.l10n_do_error_count", "slip_ids.l10n_do_warning_count")
     def _compute_l10n_do_check_counts(self):
@@ -558,6 +661,19 @@ class HrPayslipRun(models.Model):
             slips = run._l10n_do_slips()
             run.l10n_do_error_count = len(slips.filtered("l10n_do_error_count"))
             run.l10n_do_warning_count = len(slips.filtered("l10n_do_warning_count"))
+
+    @api.depends("l10n_do_confirm_total", "l10n_do_queued_slip_ids")
+    def _compute_l10n_do_confirm_done(self):
+        for run in self:
+            run.l10n_do_confirm_done = run.l10n_do_confirm_total - len(
+                run.sudo().l10n_do_queued_slip_ids
+            )
+            run.l10n_do_confirm_progress = self.env._(
+                "%(done)s of %(total)s payslips processed. Reload the page to see "
+                "the progress.",
+                done=run.l10n_do_confirm_done,
+                total=run.l10n_do_confirm_total,
+            )
 
     def _l10n_do_slips(self, operation="read"):
         """The run's payslips the user may read (or write): a payroll officer
@@ -585,13 +701,42 @@ class HrPayslipRun(models.Model):
             self.env._("Payslips to review"),
         )
 
+    def _l10n_do_notification(self, kind, message, next_action=None):
+        params = {"type": kind, "message": message}
+        if next_action:
+            params["next"] = next_action
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": params,
+        }
+
+    @api.model
+    def _l10n_do_parameter(self, name, default):
+        value = self.env["ir.config_parameter"].sudo().get_param(name)
+        try:
+            return max(int(value), 1) if value else default
+        except ValueError:
+            return default
+
     def action_l10n_do_confirm(self):
         """Compute and confirm the payslips of the run that have no error; list
-        the others."""
+        the others. A run with more payslips to confirm than one request can
+        take is confirmed in the background (issue #346)."""
         self.ensure_one()
+        if self.l10n_do_confirm_state == "queued":
+            return self._l10n_do_notification(
+                "info",
+                self.env._(
+                    "The payslips of this run are already being confirmed in the "
+                    "background."
+                ),
+            )
         pending = self._l10n_do_slips("write").filtered(
             lambda p: p.state in ("draft", "verify")
         )
+        if len(pending) > self._l10n_do_parameter(LIMIT_PARAMETER, DEFAULT_LIMIT):
+            return self._l10n_do_queue(pending)
         pending.compute_sheet()
         ready = pending.filtered(lambda p: not p.l10n_do_error_count)
         ready.with_context(without_compute_sheet=True).action_payslip_done()
@@ -600,17 +745,106 @@ class HrPayslipRun(models.Model):
         self._l10n_do_post()
         blocked = pending - ready
         if not blocked:
-            return {
-                "type": "ir.actions.client",
-                "tag": "display_notification",
-                "params": {
-                    "type": "success",
-                    "message": self.env._(
-                        "%(count)s payslips confirmed.", count=len(ready)
-                    ),
-                    "next": {"type": "ir.actions.act_window_close"},
-                },
-            }
+            return self._l10n_do_notification(
+                "success",
+                self.env._("%(count)s payslips confirmed.", count=len(ready)),
+                {"type": "ir.actions.act_window_close"},
+            )
         return self._l10n_do_list(
             blocked, self.env._("Payslips not confirmed because of errors")
+        )
+
+    # Confirmation in the background (issue #346) ----------------------------------
+
+    def _l10n_do_queue(self, pending):
+        """Queue the run's payslips to be confirmed by the scheduled job, with
+        the rights of the user who asks."""
+        self.ensure_one()
+        self.check_access("write")
+        self.sudo().write(
+            {
+                "l10n_do_confirm_state": "queued",
+                "l10n_do_confirm_user_id": self.env.user.id,
+                "l10n_do_queued_slip_ids": [Command.set(pending.ids)],
+                "l10n_do_confirm_total": len(pending),
+                "l10n_do_unconfirmed_ids": [Command.clear()],
+                "l10n_do_confirm_report": False,
+            }
+        )
+        self.env.ref("l10n_do_payroll.cron_confirm_runs").sudo()._trigger()
+        return self._l10n_do_notification(
+            "success",
+            self.env._(
+                "The %(count)s payslips will be confirmed in the background. The "
+                "run shows the progress.",
+                count=len(pending),
+            ),
+            {"type": "ir.actions.client", "tag": "soft_reload"},
+        )
+
+    @api.model
+    def _cron_l10n_do_confirm_runs(self):
+        """The scheduled job: confirm the queued runs, one batch of payslips
+        per transaction. A batch is undone if the job stops in its middle; the
+        payslips of the batches already done are not in the queue any more, so
+        that none is confirmed twice."""
+        Cron = self.env["ir.cron"]
+        runs = self.sudo().search(
+            [("l10n_do_confirm_state", "=", "queued")], order="id", limit=100
+        )
+        Cron._commit_progress(
+            remaining=sum(len(run.l10n_do_queued_slip_ids) for run in runs)
+        )
+        for run in runs:
+            while run.l10n_do_confirm_state == "queued":
+                processed = run._l10n_do_confirm_next_batch()
+                if not Cron._commit_progress(processed):
+                    return
+
+    def _l10n_do_confirm_next_batch(self):
+        """Compute and confirm the next batch of the run's queued payslips as
+        the user who asked, record those not confirmed and why, and finish the
+        run after its last batch. Returns the number of payslips taken."""
+        self.ensure_one()
+        run = self.sudo()
+        user = run.l10n_do_confirm_user_id or self.env.user
+        size = self._l10n_do_parameter(BATCH_PARAMETER, DEFAULT_BATCH)
+        batch = run.l10n_do_queued_slip_ids.sorted("id")[:size]
+        slips = batch.with_user(user).with_company(run.company_id)
+        slips = slips.with_context(lang=user.lang)
+        # A payslip confirmed or cancelled since it was queued is left alone.
+        failures = slips.filtered(
+            lambda p: p.state in ("draft", "verify")
+        )._l10n_do_confirm_each()
+        lines = [
+            slips.env._(
+                "%(employee)s (%(payslip)s): %(reason)s",
+                employee=payslip.employee_id.name,
+                payslip=payslip._l10n_do_label(),
+                reason=reason,
+            )
+            for payslip, reason in failures.items()
+        ]
+        values = {"l10n_do_queued_slip_ids": [Command.unlink(p.id) for p in batch]}
+        if failures:
+            values["l10n_do_unconfirmed_ids"] = [
+                Command.link(payslip.id) for payslip in failures
+            ]
+            values["l10n_do_confirm_report"] = "\n".join(
+                filter(None, [run.l10n_do_confirm_report, *lines])
+            )
+        run.write(values)
+        if not run.l10n_do_queued_slip_ids:
+            # R86: with one entry per pay run, the entry is posted once, with
+            # the last batch.
+            run.with_user(user).with_company(run.company_id)._l10n_do_post()
+            run.l10n_do_confirm_state = "done"
+        return len(batch)
+
+    def action_l10n_do_unconfirmed(self):
+        """The payslips the background confirmation did not confirm."""
+        self.ensure_one()
+        return self._l10n_do_list(
+            self.l10n_do_unconfirmed_ids._filtered_access("read"),
+            self.env._("Payslips not confirmed"),
         )
