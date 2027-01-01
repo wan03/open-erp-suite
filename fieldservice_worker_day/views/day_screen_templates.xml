@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R42, R99, R100: the shell of the phone page /mi-dia. It is the same for
+         every user: nothing here depends on the session, so the service worker
+         may keep it for offline use. -->
+    <template id="day_screen_page" name="Technician day screen">&lt;!DOCTYPE html&gt;
+<html lang="es" t-att-data-fsm-day-boot="json.dumps(boot)">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+                    name="viewport"
+                    content="width=device-width, initial-scale=1, viewport-fit=cover"
+                />
+        <meta name="theme-color" content="#1f5f7a" />
+        <title>Mi jornada</title>
+        <link rel="manifest" t-att-href="manifest_url" />
+        <t t-call-assets="fieldservice_worker_day.assets_day_screen" t-js="false" />
+        <t t-call-assets="fieldservice_worker_day.assets_day_screen" t-css="false" />
+        <t t-if="'tests' in (debug or '') or test_mode_enabled">
+            <t
+                        t-call-assets="fieldservice_worker_day.assets_day_screen_tour_runner"
+                        t-css="false"
+                    />
+        </t>
+        <t t-call="web.conditional_assets_tests">
+            <t t-set="ignore_missing_deps" t-value="True" />
+        </t>
+        <script type="text/javascript">
+            odoo.define(
+                "fieldservice_worker_day.boot",
+                ["@fieldservice_worker_day/day_screen/main"],
+                function (require) {
+                    const { startDayScreen } = require("@fieldservice_worker_day/day_screen/main");
+                    startDayScreen(JSON.parse(document.documentElement.dataset.fsmDayBoot));
+                }
+            );
+        </script>
+    </head>
+    <body class="o_fsm_day_body" />
+</html>
+    </template>
+</odoo>
