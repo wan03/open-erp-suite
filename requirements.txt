@@ -5,4 +5,5 @@ numpy-financial<=1.0.0
 numpy>=1.15
 openpyxl
 phonenumbers
+pypdf
 vobject

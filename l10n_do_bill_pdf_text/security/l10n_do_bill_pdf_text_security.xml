@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- R70: readings, values, checks and DGII check records of the user's
+         companies only. -->
+    <record id="rule_l10n_do_bill_reading_company" model="ir.rule">
+        <field name="name">Read documents: own companies</field>
+        <field name="model_id" ref="model_l10n_do_bill_reading" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_l10n_do_bill_reading_check_company" model="ir.rule">
+        <field name="name">Checks of read documents: own companies</field>
+        <field name="model_id" ref="model_l10n_do_bill_reading_check" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_l10n_do_bill_itbis_rate_company" model="ir.rule">
+        <field name="name">ITBIS rates: own companies</field>
+        <field name="model_id" ref="model_l10n_do_bill_itbis_rate" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_l10n_do_bill_setting_log_company" model="ir.rule">
+        <field name="name">Bill reading settings history: own companies</field>
+        <field name="model_id" ref="model_l10n_do_bill_setting_log" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
