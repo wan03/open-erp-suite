@@ -866,7 +866,8 @@ class ProfitSharing(models.Model):
         a payslip «Pago de participación RD» when the worker has left."""
         company = self.company_id
         Payslip = self.env["hr.payslip"]
-        if self._l10n_do_version_in_force(line.employee_id):
+        leaver = not self._l10n_do_version_in_force(line.employee_id)
+        if not leaver:
             values = Payslip.get_payslip_vals(start, end, line.employee_id.id)["value"]
             version = self.env["hr.version"].browse(values["contract_id"]) or version
             kind = "fortnightly" if start.day == 16 else "monthly"
@@ -893,7 +894,7 @@ class ProfitSharing(models.Model):
         if company.l10n_do_payroll_journal_id:
             values["journal_id"] = company.l10n_do_payroll_journal_id.id
         slip = Payslip.create(values)
-        if structure == company.l10n_do_payroll_structure("bonus").id:
+        if leaver:
             slip.name = self.env._("Profit sharing payment %(year)s", year=self.name)
         return slip
 
