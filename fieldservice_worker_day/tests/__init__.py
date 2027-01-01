@@ -6,3 +6,7 @@ from . import test_signature
 from . import test_office
 from . import test_translations
 from . import test_tour
+from . import test_day_screen_js
+from . import test_day_screen_page
+from . import test_day_screen_tours
+from . import test_day_screen_translations
