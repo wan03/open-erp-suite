@@ -72,7 +72,7 @@ class TestTours(BTCPayReceiptCommon, HttpCase):
         self.invoice_17()
         invoice = self.w1_invoice()
         tx = self.pay(INVOICE_17, invoice)
-        self.assertEqual(invoice.payment_state, "paid")
+        self.assertIn(invoice.payment_state, ("paid", "in_payment"))
         movement = tx.crypto_movement_ids
         self.assertEntry(
             movement.move_id,

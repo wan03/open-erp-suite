@@ -41,7 +41,7 @@ class ResCompany(models.Model):
         ),
     )
     charge_default_validity_days = fields.Integer(
-        string="Default validity (days)", default=7
+        string="Charge validity (days)", default=7
     )
     charge_reminder_auto = fields.Boolean(string="Automatic reminders", default=True)
     charge_reminder_days = fields.Char(string="Days after sending", default="3")

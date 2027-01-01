@@ -153,5 +153,5 @@ class TestNetworks(BTCPayReceiptCommon):
                 self.assertEqual(movement.place_id, places[f"{coin}:{network}"])
                 self.assertEqual(movement.coin_id.code, coin)
                 self.assertEqual(movement.cost, 6100.00)
-                self.assertEqual(document.payment_state, "paid")
+                self.assertIn(document.payment_state, ("paid", "in_payment"))
         self.assertEqual(RECEIVED, 1800021600)

@@ -33,7 +33,11 @@ class TestSaleTranslations(SaleChargeCommon):
             if module == MODULE and source
         }
         translated = {entry.msgid for entry in po if entry.msgstr}
-        self.assertFalse(exported - translated)
+        # The module's models also get terms from other installed modules:
+        # only those of its own template count.
+        template = {entry.msgid for entry in pot}
+        self.assertGreater(len(exported & template), len(template) * 0.5)
+        self.assertFalse((exported & template) - translated)
 
     def test_views_in_spanish(self):
         """R1.3, R64, R95, Screens: buttons and labels in Spanish."""
