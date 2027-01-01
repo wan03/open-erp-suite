@@ -1,0 +1,77 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_bill_qr
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 03:17+0000\n"
+"PO-Revision-Date: 2027-01-01 03:17+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_do_bill_qr
+#: model:ir.model,name:l10n_do_bill_qr.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: l10n_do_bill_qr
+#: model:ir.model.fields,field_description:l10n_do_bill_qr.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_do_bill_qr.field_l10n_do_bill_reading__display_name
+#: model:ir.model.fields,field_description:l10n_do_bill_qr.field_l10n_do_bill_settings__display_name
+#: model:ir.model.fields,field_description:l10n_do_bill_qr.field_res_company__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_do_bill_qr
+#: model:ir.model,name:l10n_do_bill_qr.model_l10n_do_bill_reading
+msgid "Document read for a vendor bill"
+msgstr ""
+
+#. module: l10n_do_bill_qr
+#: model:ir.model.fields,field_description:l10n_do_bill_qr.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_do_bill_qr.field_l10n_do_bill_reading__id
+#: model:ir.model.fields,field_description:l10n_do_bill_qr.field_l10n_do_bill_settings__id
+#: model:ir.model.fields,field_description:l10n_do_bill_qr.field_res_company__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_do_bill_qr
+#: model:ir.model,name:l10n_do_bill_qr.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_do_bill_qr
+#: model:ir.model.fields,field_description:l10n_do_bill_qr.field_l10n_do_bill_reading__qr_ignored
+#: model_terms:ir.ui.view,arch_db:l10n_do_bill_qr.view_l10n_do_bill_reading_form
+msgid "QR codes not recognised"
+msgstr ""
+
+#. module: l10n_do_bill_qr
+#: model:ir.model.fields,field_description:l10n_do_bill_qr.field_l10n_do_bill_settings__qr_enabled
+#: model:ir.model.fields,field_description:l10n_do_bill_qr.field_res_company__l10n_do_bill_qr_enabled
+msgid "Read the QR code of printed e-CF"
+msgstr ""
+
+#. module: l10n_do_bill_qr
+#: model:ir.model.fields,help:l10n_do_bill_qr.field_res_company__l10n_do_bill_qr_enabled
+msgid ""
+"The QR code of e-CF printouts, in PDF files and in photos, is searched on "
+"this server; DGII's own code gives the values it holds."
+msgstr ""
+
+#. module: l10n_do_bill_qr
+#. odoo-python
+#: code:addons/l10n_do_bill_qr/models/res_company.py:0
+msgid "Turn on reading vendor bills from PDF files first."
+msgstr ""
+
+#. module: l10n_do_bill_qr
+#: model:ir.model,name:l10n_do_bill_qr.model_l10n_do_bill_settings
+msgid "Vendor bill reading settings"
+msgstr ""

@@ -13,6 +13,21 @@
     "depends": [
         "l10n_do_payroll_tss",
     ],
-    "data": [],
+    "data": [
+        "security/ir.model.access.csv",
+        "security/security.xml",
+        "data/figures.xml",
+        "data/decisions.xml",
+        "data/salary_rules.xml",
+        "report/profit_sharing_report.xml",
+        "views/profit_sharing_views.xml",
+        "views/hr_contract_type_views.xml",
+        "views/filing_views.xml",
+    ],
+    "assets": {
+        "web.assets_tests": [
+            "l10n_do_payroll_profit_sharing/static/tests/tours/*.esm.js",
+        ],
+    },
     "installable": True,
 }

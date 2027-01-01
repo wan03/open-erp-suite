@@ -1,0 +1,18 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fsm_day_change_user,fsm.day.change user,model_fsm_day_change,fieldservice.group_fsm_user_own,1,0,0,0
+access_fsm_day_change_dispatcher,fsm.day.change dispatcher,model_fsm_day_change,fieldservice.group_fsm_dispatcher,1,0,0,0
+access_fsm_day_device_user,fsm.day.device user,model_fsm_day_device,fieldservice.group_fsm_user_own,1,0,0,0
+access_fsm_day_device_dispatcher,fsm.day.device dispatcher,model_fsm_day_device,fieldservice.group_fsm_dispatcher,1,0,0,0
+access_fsm_day_order_pending_user,fsm.day.order.pending user,model_fsm_day_order_pending,fieldservice.group_fsm_user_own,1,0,0,0
+access_fsm_day_order_pending_dispatcher,fsm.day.order.pending dispatcher,model_fsm_day_order_pending,fieldservice.group_fsm_dispatcher,1,0,0,0
+access_fsm_day_interval_user,fsm.day.interval user,model_fsm_day_interval,fieldservice.group_fsm_user_own,1,0,0,0
+access_fsm_day_interval_dispatcher,fsm.day.interval dispatcher,model_fsm_day_interval,fieldservice.group_fsm_dispatcher,1,1,0,0
+access_fsm_day_material_user,fsm.day.material user,model_fsm_day_material,fieldservice.group_fsm_user_own,1,0,0,0
+access_fsm_day_material_dispatcher,fsm.day.material dispatcher,model_fsm_day_material,fieldservice.group_fsm_dispatcher,1,0,0,0
+access_fsm_day_material_manager,fsm.day.material manager,model_fsm_day_material,fieldservice.group_fsm_manager,1,0,0,1
+access_fsm_day_signature_user,fsm.day.signature user,model_fsm_day_signature,fieldservice.group_fsm_user_own,1,0,0,0
+access_fsm_day_signature_dispatcher,fsm.day.signature dispatcher,model_fsm_day_signature,fieldservice.group_fsm_dispatcher,1,0,0,0
+access_fsm_day_signature_manager,fsm.day.signature manager,model_fsm_day_signature,fieldservice.group_fsm_manager,1,0,0,1
+access_fsm_day_checkpoint_user,fsm.day.checkpoint user,model_fsm_day_checkpoint,fieldservice.group_fsm_user_own,1,0,0,0
+access_fsm_day_checkpoint_dispatcher,fsm.day.checkpoint dispatcher,model_fsm_day_checkpoint,fieldservice.group_fsm_dispatcher,1,0,0,0
+access_fsm_day_change_resolve_dispatcher,fsm.day.change.resolve dispatcher,model_fsm_day_change_resolve,fieldservice.group_fsm_dispatcher,1,1,1,1

@@ -1,0 +1,55 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_do_bill_pdf_text_rnc_registry
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2027-01-01 03:07+0000\n"
+"PO-Revision-Date: 2027-01-01 03:07+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: l10n_do_bill_pdf_text_rnc_registry
+#: model_terms:ir.ui.view,arch_db:l10n_do_bill_pdf_text_rnc_registry.view_move_form_l10n_do_bill_pdf_text_rnc_registry
+msgid "Create supplier from the registry"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text_rnc_registry
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text_rnc_registry.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text_rnc_registry.field_l10n_do_bill_reading__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text_rnc_registry
+#: model:ir.model,name:l10n_do_bill_pdf_text_rnc_registry.model_l10n_do_bill_reading
+msgid "Document read for a vendor bill"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text_rnc_registry
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text_rnc_registry.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text_rnc_registry.field_l10n_do_bill_reading__id
+msgid "ID"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text_rnc_registry
+#: model:ir.model,name:l10n_do_bill_pdf_text_rnc_registry.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text_rnc_registry
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text_rnc_registry.field_account_bank_statement_line__l10n_do_bill_in_registry
+#: model:ir.model.fields,field_description:l10n_do_bill_pdf_text_rnc_registry.field_account_move__l10n_do_bill_in_registry
+msgid "Supplier in the DGII taxpayer list"
+msgstr ""
+
+#. module: l10n_do_bill_pdf_text_rnc_registry
+#. odoo-python
+#: code:addons/l10n_do_bill_pdf_text_rnc_registry/models/account_move.py:0
+msgid "The DGII taxpayer list does not list the supplier RNC."
+msgstr ""

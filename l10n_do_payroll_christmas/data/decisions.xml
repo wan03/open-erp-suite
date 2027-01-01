@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- Appendix A of specs/l10n_do_payroll_statutory_pay.md: decisions D11, D12 and
+     D13 of the Christmas salary (R10, R20), answered through l10n_do_payroll's
+     register of decisions. Options in the order of the spec, none pre-selected. -->
+<odoo>
+    <record id="decision_d11" model="l10n_do.payroll.decision">
+        <field name="code">D11</field>
+        <field name="sequence">11</field>
+        <field
+            name="question"
+        >Which minimum wage limits the Christmas salary to five minimum wages?</field>
+        <field
+            name="condition"
+        >The year's ordinary salary ÷ 12 is above the smallest of the three caps.</field>
+    </record>
+    <record id="decision_d11_minimo_empresa" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d11" />
+        <field name="code">minimo_empresa</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >The minimum wage of the company's size tier or sector, the one that applies to the worker</field>
+        <field
+            name="basis"
+        >Labour Code art. 219; resolution CNS-01-2025 of the National Wage Committee.</field>
+    </record>
+    <record id="decision_d11_smn" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d11" />
+        <field name="code">smn</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >The national minimum wage for contributions that the TSS publishes, the average of the private minimum wages</field>
+        <field name="basis">Law 87-01 art. 18.</field>
+    </record>
+    <record id="decision_d11_minimo_micro" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d11" />
+        <field name="code">minimo_micro</field>
+        <field name="sequence">3</field>
+        <field
+            name="name"
+        >The lowest private non-sectorised minimum wage, that of micro companies</field>
+        <field
+            name="basis"
+        >Resolution CNS-01-2025, micro tier: the smallest amount the law sets.</field>
+    </record>
+    <record id="decision_d12" model="l10n_do.payroll.decision">
+        <field name="code">D12</field>
+        <field name="sequence">12</field>
+        <field
+            name="question"
+        >Is the part of the Christmas salary above one twelfth of the annual salary exempt from ISR?</field>
+        <field
+            name="condition"
+        >The Christmas amounts of the year are above the year's ordinary salary ÷ 12.</field>
+    </record>
+    <record id="decision_d12_exento" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d12" />
+        <field name="code">exento</field>
+        <field name="sequence">1</field>
+        <field
+            name="name"
+        >Exempt: the whole Christmas salary is exempt, even above five minimum wages</field>
+        <field name="basis">Labour Code art. 222, paragraph (Law 204-97).</field>
+    </record>
+    <record
+        id="decision_d12_exento_hasta_doceava"
+        model="l10n_do.payroll.decision.option"
+    >
+        <field name="decision_id" ref="decision_d12" />
+        <field name="code">exento_hasta_doceava</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >Exempt up to one twelfth of the annual salary; the rest is taxable</field>
+        <field name="basis">Regulation 139-98 art. 48.</field>
+    </record>
+    <record id="decision_d13" model="l10n_do.payroll.decision">
+        <field name="code">D13</field>
+        <field name="sequence">13</field>
+        <field
+            name="question"
+        >When is the Christmas salary of an employee who leaves paid?</field>
+        <field
+            name="condition"
+        >An employee with ordinary salary in the year leaves the company.</field>
+    </record>
+    <record id="decision_d13_con_liquidacion" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d13" />
+        <field name="code">con_liquidacion</field>
+        <field name="sequence">1</field>
+        <field name="name">With the settlement</field>
+        <field
+            name="basis"
+        >Labour Code art. 220: 20 December is the latest date to pay it.</field>
+    </record>
+    <record id="decision_d13_en_diciembre" model="l10n_do.payroll.decision.option">
+        <field name="decision_id" ref="decision_d13" />
+        <field name="code">en_diciembre</field>
+        <field name="sequence">2</field>
+        <field
+            name="name"
+        >In the December Christmas payroll; when the contract ends the employer gives a written statement of the amount</field>
+        <field name="basis">Labour Code arts. 220 and 221.</field>
+    </record>
+</odoo>

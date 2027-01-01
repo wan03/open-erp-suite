@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License GPL-3.0 or later (https://www.gnu.org/licenses/gpl). -->
+<odoo>
+    <record id="payment_btcpay_setup_guide_form" model="ir.ui.view">
+        <field name="name">payment.btcpay.setup.guide.form</field>
+        <field name="model">payment.btcpay.setup.guide</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <field name="content" readonly="1" nolabel="1" />
+                <footer>
+                    <button special="cancel" string="Close" class="btn-primary" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_payment_btcpay_setup_guide" model="ir.actions.act_window">
+        <field name="name">Crypto payments setup guide</field>
+        <field name="res_model">payment.btcpay.setup.guide</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="group_ids" eval="[(4, ref('base.group_system'))]" />
+    </record>
+</odoo>

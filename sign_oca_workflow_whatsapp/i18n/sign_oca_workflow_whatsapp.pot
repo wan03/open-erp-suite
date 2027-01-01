@@ -1,0 +1,241 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sign_oca_workflow_whatsapp
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_res_company__sign_workflow_whatsapp_email_fallback
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_res_config_settings__sign_workflow_whatsapp_email_fallback
+msgid "Allow asking for the code by e-mail if WhatsApp fails"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model.fields,help:sign_oca_workflow_whatsapp.field_res_company__sign_workflow_whatsapp_template_id
+#: model:ir.model.fields,help:sign_oca_workflow_whatsapp.field_res_config_settings__sign_workflow_whatsapp_template_id
+msgid ""
+"An approved authentication template of the account, of the kind that copies "
+"the code."
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model.fields,help:sign_oca_workflow_whatsapp.field_sign_oca_request_signer__otp_delivery_status
+msgid ""
+"As the channel reports it. For WhatsApp, a code that was sent has not "
+"necessarily arrived: the status changes when Meta reports the delivery."
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "By WhatsApp"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow_whatsapp.res_config_settings_view_form
+msgid "Code by WhatsApp"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model,name:sign_oca_workflow_whatsapp.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model,name:sign_oca_workflow_whatsapp.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_sign_oca_request_signer__otp_delivery_status
+msgid "Delivery of the last code"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_mail_gateway_whatsapp__display_name
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_res_company__display_name
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_sign_oca_otp__display_name
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_sign_oca_request__display_name
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_sign_oca_request_signer__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_mail_gateway_whatsapp__id
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_res_company__id
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_res_config_settings__id
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_sign_oca_otp__id
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_sign_oca_request__id
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_sign_oca_request_signer__id
+msgid "ID"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_otp.py:0
+msgid "Not delivered"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model,name:sign_oca_workflow_whatsapp.model_sign_oca_otp
+msgid "One-time signing code"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "Send the code by e-mail"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model,name:sign_oca_workflow_whatsapp.model_sign_oca_request
+msgid "Sign Request"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model,name:sign_oca_workflow_whatsapp.model_sign_oca_request_signer
+msgid "Sign Request Value"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/res_company.py:0
+msgid ""
+"The WhatsApp account for signing codes must be a WhatsApp account of the "
+"company or of no company."
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/res_company.py:0
+msgid ""
+"The WhatsApp template for signing codes must be an authentication template "
+"of the chosen account."
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow_whatsapp.res_config_settings_view_form
+msgid ""
+"The account sends the codes with an approved authentication template of the "
+"kind that copies the code. Signers need a phone number and must have "
+"accepted WhatsApp messages from the company."
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "The code cannot be sent by e-mail."
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid ""
+"The message left for WhatsApp. WhatsApp has not confirmed yet that it "
+"arrived."
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "We will send a 6-digit code to %(destination)s."
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "WhatsApp"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow_whatsapp.res_config_settings_view_form
+msgid "WhatsApp account and template"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_res_company__sign_workflow_whatsapp_gateway_id
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_res_config_settings__sign_workflow_whatsapp_gateway_id
+msgid "WhatsApp account for codes"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "WhatsApp could not deliver the message."
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "WhatsApp reports that the message reached your phone."
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "WhatsApp reports that the message was read."
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_res_company__sign_workflow_whatsapp_template_id
+#: model:ir.model.fields,field_description:sign_oca_workflow_whatsapp.field_res_config_settings__sign_workflow_whatsapp_template_id
+msgid "WhatsApp template for codes"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model:ir.model,name:sign_oca_workflow_whatsapp.model_mail_gateway_whatsapp
+msgid "Whatsapp Gateway services"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#: model_terms:ir.ui.view,arch_db:sign_oca_workflow_whatsapp.res_config_settings_view_form
+msgid ""
+"When WhatsApp cannot deliver the code, the signer page offers to send it by "
+"e-mail. Without it, the page asks the signer to contact the company."
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "no WhatsApp account is set for signing codes"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "no WhatsApp template is set for signing codes"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "the WhatsApp template %(template)s is not an authentication template"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "the WhatsApp template %(template)s is not approved (state: %(state)s)"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "the contact has no phone number"
+msgstr ""
+
+#. module: sign_oca_workflow_whatsapp
+#. odoo-python
+#: code:addons/sign_oca_workflow_whatsapp/models/sign_oca_request_signer.py:0
+msgid "the phone number %(phone)s of the contact is not valid"
+msgstr ""

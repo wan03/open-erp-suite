@@ -41,7 +41,7 @@ class TestEmployeeData(DoPayrollCase):
         self.assertFalse(self.ana.l10n_do_cedula_is_valid(), "check digit")
         self.ana.identification_id = "999-0000001-1"
         self.assertTrue(self.ana.l10n_do_cedula_is_well_formed())
-        for cedula in ("9990000001", "999000000111", "999000000AB", False):
+        for cedula in ("9990000001", "999000000111", "9990000AB01", False):
             with self.subTest(cedula=cedula):
                 self.ana.identification_id = cedula
                 self.assertFalse(self.ana.l10n_do_cedula_is_well_formed())

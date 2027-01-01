@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R90 (H3 R92, R93): payroll officers see the terminations of the employees
+     whose payslips OCA's rule shows them (their own, those without a department
+     and those of the departments they manage); payroll managers see every
+     termination of their companies; nobody else sees any. -->
+<odoo noupdate="1">
+    <record id="rule_termination_company" model="ir.rule">
+        <field name="name">Terminations: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_termination" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_termination_officer" model="ir.rule">
+        <field name="name">Terminations: payroll officer</field>
+        <field name="model_id" ref="model_l10n_do_payroll_termination" />
+        <field name="domain_force">
+            ['|', '|', ('employee_id.user_id', '=', user.id),
+            ('employee_id.department_id', '=', False),
+            ('employee_id.department_id.manager_id.user_id', '=', user.id)]
+        </field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_user'))]" />
+    </record>
+    <record id="rule_termination_manager" model="ir.rule">
+        <field name="name">Terminations: payroll manager</field>
+        <field name="model_id" ref="model_l10n_do_payroll_termination" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_manager'))]" />
+    </record>
+    <record id="rule_termination_payee_company" model="ir.rule">
+        <field name="name">Termination payees: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_termination_payee" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_termination_payee_officer" model="ir.rule">
+        <field name="name">Termination payees: payroll officer</field>
+        <field name="model_id" ref="model_l10n_do_payroll_termination_payee" />
+        <field name="domain_force">
+            ['|', '|', ('termination_id.employee_id.user_id', '=', user.id),
+            ('termination_id.employee_id.department_id', '=', False),
+            ('termination_id.employee_id.department_id.manager_id.user_id', '=', user.id)]
+        </field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_user'))]" />
+    </record>
+    <record id="rule_termination_payee_manager" model="ir.rule">
+        <field name="name">Termination payees: payroll manager</field>
+        <field name="model_id" ref="model_l10n_do_payroll_termination_payee" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_manager'))]" />
+    </record>
+</odoo>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R20, R21, R24, R25 and Appendix B of specs/l10n_do_payroll_statutory_pay.md:
+     the pay items of the Christmas salary and the off-cycle structure "Salario de
+     Navidad RD". The rules read the amounts through the Christmas computation
+     "do" (models/computation.py). DO_NAV_GRAV is the part of DO_NAV_EXTRA that
+     decision D12 makes taxable: a payslip line has one set of flags, so the
+     split of Appendix B ("exempt, or split by D12") is two lines. The
+     structure has no advance, other deductions, dependants' charge or education
+     refund: the Christmas salary cannot be encumbered (CT art. 222), and the
+     month's charges stay on the regular payslip. The sequences put the
+     Christmas salary after the other pay of a settlement, in the order of
+     R80, so that it counts the settlement's own salary (R1). -->
+<odoo>
+    <record id="rule_do_nav" model="hr.salary.rule">
+        <field name="name">Christmas salary</field>
+        <field name="code">DO_NAV</field>
+        <field name="sequence">187</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">none</field>
+        <field name="amount_python_compute">result = do.christmas_salary()</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">exempt</field>
+        <field name="l10n_do_irregular">no</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">exempt</field>
+        <field name="l10n_do_exempt_code">01</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="rule_do_nav_extra" model="hr.salary.rule">
+        <field name="name">Additional Christmas salary</field>
+        <field name="code">DO_NAV_EXTRA</field>
+        <field name="sequence">188</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.christmas_extra() != 0</field>
+        <field name="amount_python_compute">result = do.christmas_extra()</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">exempt</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">exempt</field>
+        <field name="l10n_do_exempt_code">01</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="rule_do_nav_grav" model="hr.salary.rule">
+        <field name="name">Additional Christmas salary, taxable part</field>
+        <field name="code">DO_NAV_GRAV</field>
+        <field name="sequence">189</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.christmas_taxable() != 0</field>
+        <field name="amount_python_compute">result = do.christmas_taxable()</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="input_do_nav_extra" model="hr.rule.input">
+        <field name="name">Additional Christmas salary</field>
+        <field name="code">DO_NAV_EXTRA</field>
+        <field name="input_id" ref="rule_do_nav_extra" />
+    </record>
+    <record id="structure_christmas" model="hr.payroll.structure">
+        <field name="name">Salario de Navidad RD</field>
+        <field name="code">DO_NAVIDAD</field>
+        <field name="company_id" ref="base.main_company" />
+        <field name="l10n_do_kind">offcycle</field>
+        <field name="l10n_do_payslip_kind">christmas</field>
+        <field
+            name="rule_ids"
+            eval="[Command.set([ref('rule_do_nav'), ref('rule_do_nav_extra'), ref('rule_do_nav_grav'), ref('l10n_do_payroll.rule_do_bruto'), ref('l10n_do_payroll.rule_do_base_tss'), ref('l10n_do_payroll.rule_do_base_infotep'), ref('l10n_do_payroll.rule_do_sfs'), ref('l10n_do_payroll.rule_do_afp'), ref('l10n_do_payroll.rule_do_base_isr'), ref('l10n_do_payroll.rule_do_isr_bruto'), ref('l10n_do_payroll.rule_do_cred_ir13'), ref('l10n_do_payroll.rule_do_cred_ir18'), ref('l10n_do_payroll.rule_do_isr'), ref('l10n_do_payroll.rule_do_total_desc'), ref('l10n_do_payroll.rule_do_neto'), ref('l10n_do_payroll.rule_do_sfs_pat'), ref('l10n_do_payroll.rule_do_afp_pat'), ref('l10n_do_payroll.rule_do_srl'), ref('l10n_do_payroll.rule_do_infotep'), ref('l10n_do_payroll.rule_do_costo_pat')])]"
+        />
+    </record>
+</odoo>

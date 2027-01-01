@@ -42,6 +42,7 @@ ALLOWED = {
     "101010709": "a routing number with a wrong check digit, on purpose",
     "110302019": "an account code in a prefix-match example",
     "123456789": "the digits of a foreign (US) tax ID",
+    "247500000": "an amount in the smallest unit of a coin, not an ID",
     "253113210": "the routing number of a real bank, quoted from the spec's source",
     "23456789012": "a fictional bank account number",
     "34600000102": "a fictional Spanish phone number",

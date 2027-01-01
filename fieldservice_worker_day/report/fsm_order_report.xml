@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R28, R67, R72: materials used and the on-site signature, after the
+         worksheet. Facts only: no claim of legal effect (section 2.2). -->
+    <template
+        id="report_fsm_order_document"
+        inherit_id="fieldservice_worksheet.report_fsm_order_document"
+    >
+        <xpath expr="//div[@id='fsm_worksheet_report']" position="after">
+            <t t-set="fsm_materials" t-value="doc.sudo().fsm_day_material_ids" />
+            <div t-if="fsm_materials" id="fsm_day_materials_report" class="mt-3">
+                <h3>Materials Used</h3>
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th>Material</th>
+                            <th class="text-end">Quantity</th>
+                            <th>Unit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="fsm_materials" t-as="fsm_material">
+                            <td t-out="fsm_material.name" />
+                            <td
+                                class="text-end"
+                                t-out="fsm_material._fsm_day_quantity_text()"
+                            />
+                            <td t-out="fsm_material.uom_id.name" />
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <t
+                t-set="fsm_signature"
+                t-value="doc.sudo().fsm_day_signature_ids.filtered(lambda s: s.state == 'valid')[:1]"
+            />
+            <div
+                t-if="fsm_signature"
+                id="fsm_day_signature_report"
+                class="mt-3"
+                style="page-break-inside: avoid;"
+            >
+                <h3>Customer Signature</h3>
+                <img
+                    t-if="fsm_signature.image"
+                    t-att-src="image_data_uri(fsm_signature.image)"
+                    style="max-width: 8cm; max-height: 4cm;"
+                    alt="Signature"
+                />
+                <p class="mb-1">
+                    <span t-out="fsm_signature.signer_name" />
+                    <span>—</span>
+                    <span t-out="fsm_signature._fsm_day_captured_text()" />
+                </p>
+                <p class="small">
+                    <span>Fingerprint of the signed summary (SHA-256):</span>
+                    <span t-out="fsm_signature.summary_sha256" />
+                </p>
+            </div>
+        </xpath>
+    </template>
+</odoo>

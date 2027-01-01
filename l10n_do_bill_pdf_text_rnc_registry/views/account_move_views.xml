@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_move_form_l10n_do_bill_pdf_text_rnc_registry" model="ir.ui.view">
+        <field name="name">account.move.form.l10n_do_bill_pdf_text_rnc_registry</field>
+        <field name="model">account.move</field>
+        <field
+            name="inherit_id"
+            ref="l10n_do_bill_pdf_text.view_move_form_l10n_do_bill_pdf_text"
+        />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//button[@name='action_l10n_do_bill_create_supplier']"
+                position="before"
+            >
+                <field name="l10n_do_bill_in_registry" invisible="1" />
+                <!-- R30.3 -->
+                <button
+                    name="action_l10n_do_bill_create_supplier_registry"
+                    string="Create supplier from the registry"
+                    type="object"
+                    class="btn-secondary"
+                    groups="account.group_account_invoice"
+                    invisible="not l10n_do_bill_in_registry"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

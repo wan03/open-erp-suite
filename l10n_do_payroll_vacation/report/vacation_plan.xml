@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R61: the yearly vacation plan, printed. -->
+<odoo>
+    <record id="action_report_vacation_plan" model="ir.actions.report">
+        <field name="name">Yearly vacation plan</field>
+        <field name="model">l10n_do.payroll.vacation.plan</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">l10n_do_payroll_vacation.report_vacation_plan</field>
+        <field name="report_file">l10n_do_payroll_vacation.report_vacation_plan</field>
+        <field name="print_report_name">'Plan de vacaciones %s' % object.year</field>
+    </record>
+    <template id="report_vacation_plan">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <t t-set="company" t-value="o.company_id" />
+                    <div class="page">
+                        <h2>Yearly vacation plan <span t-out="str(o.year)" /></h2>
+                        <p t-out="o.company_id.name" />
+                        <table class="table table-sm">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Cédula</th>
+                                    <th>Position</th>
+                                    <th>Planned vacations</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o._l10n_do_rows()" t-as="row">
+                                    <td t-out="row['employee']" />
+                                    <td t-out="row['cedula']" />
+                                    <td t-out="row['position']" />
+                                    <td>
+                                        <div
+                                            t-foreach="row['periods']"
+                                            t-as="period"
+                                            t-out="period"
+                                        />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
