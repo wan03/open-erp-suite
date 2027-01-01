@@ -14,7 +14,15 @@
         "l10n_do_payroll",
     ],
     "data": [
+        "security/ir.model.access.csv",
+        "security/security.xml",
+        "data/decisions.xml",
         "views/menus.xml",
+        "views/filing_views.xml",
+        "views/tss_payroll_views.xml",
+        "views/setup_views.xml",
+        "views/hr_employee_views.xml",
     ],
+    "post_init_hook": "post_init_hook",
     "installable": True,
 }

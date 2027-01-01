@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R13: filed documents and TSS payrolls follow the company's rules. -->
+<odoo noupdate="1">
+    <record id="rule_tss_payroll_company" model="ir.rule">
+        <field name="name">TSS payrolls: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_tss_payroll" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_filing_company" model="ir.rule">
+        <field name="name">Filed documents: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_filing" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_filing_check_company" model="ir.rule">
+        <field name="name">Checks of filed documents: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_filing_check" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_filing_decision_company" model="ir.rule">
+        <field name="name">Decisions of filed documents: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_filing_decision" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_filing_output_company" model="ir.rule">
+        <field name="name">Files of filed documents: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_filing_output" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_tss_line_company" model="ir.rule">
+        <field name="name">Lines of TSS files: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_tss_line" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_tss_setting_log_company" model="ir.rule">
+        <field name="name">Changes to the TSS file settings: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_tss_setting_log" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

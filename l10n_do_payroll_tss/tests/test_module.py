@@ -46,10 +46,16 @@ class TestModule(DoPayrollCase):
         DOP, is refused with the payroll's message D-E1."""
         self.company._l10n_do_payroll_check_filing_company()
         other = self.env["res.company"].create(
-            {
-                "name": "Otra Empresa de Prueba",
-                "currency_id": self.env.ref("base.USD").id,
-            }
+            {"name": "Otra Empresa de Prueba", "country_id": self.env.ref("base.us").id}
+        )
+        # A second company has a bank journal (payment providers need one).
+        self.env["account.chart.template"].try_loading(
+            "generic_coa", other, install_demo=False
+        )
+        self.assertTrue(
+            self.env["account.journal"].search(
+                [("company_id", "=", other.id), ("type", "=", "bank")]
+            )
         )
         self.company.currency_id = self.env.ref("base.USD")
         for company in (self.company, other):

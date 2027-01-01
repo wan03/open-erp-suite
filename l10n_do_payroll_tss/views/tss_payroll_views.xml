@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R15: the payrolls the employer has in SUIR. -->
+    <record id="tss_payroll_view_list" model="ir.ui.view">
+        <field name="name">l10n_do.payroll.tss.payroll.list</field>
+        <field name="model">l10n_do.payroll.tss.payroll</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="key" />
+                <field name="name" />
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="active" widget="boolean_toggle" />
+            </list>
+        </field>
+    </record>
+
+    <record id="action_tss_payrolls" model="ir.actions.act_window">
+        <field name="name">TSS payrolls</field>
+        <field name="res_model">l10n_do.payroll.tss.payroll</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <menuitem
+        id="menu_tss_payrolls"
+        name="TSS payrolls"
+        parent="payroll.payroll_menu_configuration"
+        action="action_tss_payrolls"
+        sequence="43"
+        groups="payroll.group_payroll_user"
+    />
+</odoo>
