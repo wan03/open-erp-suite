@@ -13,11 +13,11 @@
 - Reused code: none. The module extends OCA's `fieldservice` 19.0.1.5.1,
   `fieldservice_route` 19.0.1.0.0, `fieldservice_sign` 19.0.1.0.0 and
   `fieldservice_timesheet` 19.0.1.0.0 (AGPL-3, installed from the OCA wheelhouse) and
-  this repository's `fieldservice_worksheet` by model, view, rule and report
-  inheritance only; no code was copied from them. It uses Odoo Community (LGPL-3)
-  through its public APIs: the ORM, HTTP routes, `odoo.tools.float_round`,
-  `odoo.tools.mimetypes.guess_mimetype`, `odoo.tools.mail.is_html_empty`, the scoped
-  app manifest of `web`, and the tour helpers in tests.
+  this repository's `fieldservice_worksheet` by model, view, rule and report inheritance
+  only; no code was copied from them. It uses Odoo Community (LGPL-3) through its public
+  APIs: the ORM, HTTP routes, `odoo.tools.float_round`,
+  `odoo.tools.mimetypes.guess_mimetype`, `odoo.tools.mail.is_html_empty`, the scoped app
+  manifest of `web`, and the tour helpers in tests.
 - Licence: AGPL-3, because the module depends on AGPL-3 OCA modules
   (`standards/licences.md`), as spec section 1 says.
 - Encountered forbidden material: none

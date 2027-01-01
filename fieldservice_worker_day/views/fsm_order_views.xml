@@ -85,11 +85,7 @@
                     groups="fieldservice.group_fsm_dispatcher"
                     invisible="not fsm_day_unapplied_change_ids"
                 >
-                    <field
-                        name="fsm_day_unapplied_change_ids"
-                        nolabel="1"
-                        readonly="1"
-                    >
+                    <field name="fsm_day_unapplied_change_ids" nolabel="1" readonly="1">
                         <list create="0" delete="0">
                             <field name="user_id" />
                             <field name="received_at" />

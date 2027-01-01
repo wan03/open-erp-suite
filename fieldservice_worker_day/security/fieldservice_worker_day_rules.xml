@@ -7,13 +7,17 @@
          reloads OCA's domain, then this module's, because this module depends
          on it (spec Q2: propose the same fix to OCA). -->
     <record id="fieldservice.fsm_order_own_rule" model="ir.rule">
-        <field name="domain_force">['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])]</field>
+        <field
+            name="domain_force"
+        >['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])]</field>
     </record>
     <!-- Worksheets: R38 for the "only own" group; everything for users. -->
     <record id="fsm_worksheet_own_rule" model="ir.rule">
         <field name="name">Worksheets: own orders only</field>
         <field name="model_id" ref="fieldservice_worksheet.model_fsm_worksheet" />
-        <field name="domain_force">[('order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
+        <field
+            name="domain_force"
+        >[('order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
         <field name="groups" eval="[(4, ref('fieldservice.group_fsm_user_own'))]" />
     </record>
     <record id="fsm_worksheet_user_rule" model="ir.rule">
@@ -26,7 +30,9 @@
     <record id="fsm_worksheet_line_own_rule" model="ir.rule">
         <field name="name">Worksheet lines: own orders only</field>
         <field name="model_id" ref="fieldservice_worksheet.model_fsm_worksheet_line" />
-        <field name="domain_force">[('order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
+        <field
+            name="domain_force"
+        >[('order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
         <field name="groups" eval="[(4, ref('fieldservice.group_fsm_user_own'))]" />
     </record>
     <record id="fsm_worksheet_line_user_rule" model="ir.rule">
@@ -38,26 +44,42 @@
     <!-- Worksheet line options: R38 for the "only own" group; everything for users. -->
     <record id="fsm_worksheet_line_option_own_rule" model="ir.rule">
         <field name="name">Worksheet line options: own orders only</field>
-        <field name="model_id" ref="fieldservice_worksheet.model_fsm_worksheet_line_option" />
-        <field name="domain_force">[('line_id.order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
+        <field
+            name="model_id"
+            ref="fieldservice_worksheet.model_fsm_worksheet_line_option"
+        />
+        <field
+            name="domain_force"
+        >[('line_id.order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
         <field name="groups" eval="[(4, ref('fieldservice.group_fsm_user_own'))]" />
     </record>
     <record id="fsm_worksheet_line_option_user_rule" model="ir.rule">
         <field name="name">Worksheet line options: all</field>
-        <field name="model_id" ref="fieldservice_worksheet.model_fsm_worksheet_line_option" />
+        <field
+            name="model_id"
+            ref="fieldservice_worksheet.model_fsm_worksheet_line_option"
+        />
         <field name="domain_force">[(1, '=', 1)]</field>
         <field name="groups" eval="[(4, ref('fieldservice.group_fsm_user'))]" />
     </record>
     <!-- Worksheet answer history: R38 for the "only own" group; everything for users. -->
     <record id="fsm_worksheet_answer_log_own_rule" model="ir.rule">
         <field name="name">Worksheet answer history: own orders only</field>
-        <field name="model_id" ref="fieldservice_worksheet.model_fsm_worksheet_answer_log" />
-        <field name="domain_force">[('order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
+        <field
+            name="model_id"
+            ref="fieldservice_worksheet.model_fsm_worksheet_answer_log"
+        />
+        <field
+            name="domain_force"
+        >[('order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
         <field name="groups" eval="[(4, ref('fieldservice.group_fsm_user_own'))]" />
     </record>
     <record id="fsm_worksheet_answer_log_user_rule" model="ir.rule">
         <field name="name">Worksheet answer history: all</field>
-        <field name="model_id" ref="fieldservice_worksheet.model_fsm_worksheet_answer_log" />
+        <field
+            name="model_id"
+            ref="fieldservice_worksheet.model_fsm_worksheet_answer_log"
+        />
         <field name="domain_force">[(1, '=', 1)]</field>
         <field name="groups" eval="[(4, ref('fieldservice.group_fsm_user'))]" />
     </record>
@@ -65,7 +87,9 @@
     <record id="fsm_day_interval_own_rule" model="ir.rule">
         <field name="name">Technician time: own orders only</field>
         <field name="model_id" ref="model_fsm_day_interval" />
-        <field name="domain_force">[('order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
+        <field
+            name="domain_force"
+        >[('order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
         <field name="groups" eval="[(4, ref('fieldservice.group_fsm_user_own'))]" />
     </record>
     <record id="fsm_day_interval_user_rule" model="ir.rule">
@@ -78,7 +102,9 @@
     <record id="fsm_day_material_own_rule" model="ir.rule">
         <field name="name">Materials used: own orders only</field>
         <field name="model_id" ref="model_fsm_day_material" />
-        <field name="domain_force">[('order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
+        <field
+            name="domain_force"
+        >[('order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
         <field name="groups" eval="[(4, ref('fieldservice.group_fsm_user_own'))]" />
     </record>
     <record id="fsm_day_material_user_rule" model="ir.rule">
@@ -91,7 +117,9 @@
     <record id="fsm_day_signature_own_rule" model="ir.rule">
         <field name="name">On-site signatures: own orders only</field>
         <field name="model_id" ref="model_fsm_day_signature" />
-        <field name="domain_force">[('order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
+        <field
+            name="domain_force"
+        >[('order_id', 'any', ['&amp;', ('company_id', 'in', company_ids), '|', ('person_id', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])]), ('person_ids', 'any', [('active', '=', True), ('partner_id.user_ids', 'in', [user.id])])])]</field>
         <field name="groups" eval="[(4, ref('fieldservice.group_fsm_user_own'))]" />
     </record>
     <record id="fsm_day_signature_user_rule" model="ir.rule">
