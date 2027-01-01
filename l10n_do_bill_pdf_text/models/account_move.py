@@ -1,9 +1,13 @@
-"""Where the module plugs into Community import (spec R6-R13)."""
+"""Where the module plugs into Community import (spec R6-R13), and the read
+bill: its tab, banner, edits, posting gate and actions (R36-R49)."""
 
-from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from markupsafe import Markup, escape
+
+from odoo import Command, api, fields, models
+from odoo.exceptions import UserError, ValidationError
 
 from ..const import READ_BILL_STATES
+from ..tools import texts, values
 from .l10n_do_bill_reading import is_pdf
 
 PURCHASE_TYPES = ("in_invoice", "in_refund", "in_receipt")
@@ -22,6 +26,62 @@ class AccountMove(models.Model):
     l10n_do_bill_is_read = fields.Boolean(
         string="Read bill", compute="_compute_l10n_do_bill_is_read"
     )
+
+    # R46.5
+    l10n_do_bill_lines_changed = fields.Boolean(
+        string="Lines changed by a person", readonly=True, copy=False
+    )
+    # R45: the tab "Document reading"
+    l10n_do_bill_value_ids = fields.One2many(
+        "l10n_do_bill.reading.value", "move_id", string="Values read"
+    )
+    l10n_do_bill_check_ids = fields.One2many(
+        "l10n_do_bill.reading.check", "move_id", string="Checks", readonly=True
+    )
+    l10n_do_bill_reading_state = fields.Selection(
+        related="l10n_do_bill_reading_id.state", string="Reading state"
+    )
+    l10n_do_bill_text = fields.Text(
+        related="l10n_do_bill_reading_id.text",
+        string="Text read",
+        groups="account.group_account_user",
+    )
+    l10n_do_bill_banner = fields.Html(
+        string="Reading banner", compute="_compute_l10n_do_bill_banner"
+    )
+    l10n_do_bill_xml_missing = fields.Boolean(
+        string="XML missing", compute="_compute_l10n_do_bill_banner"
+    )
+    # R49
+    l10n_do_bill_dgii_check_ids = fields.One2many(
+        "l10n_do_bill.dgii_check", "move_id", string="DGII checks", readonly=True
+    )
+
+    @api.depends(
+        "l10n_do_bill_reading_id.state",
+        "l10n_do_bill_check_ids.is_open",
+        "l10n_do_bill_check_ids.severity",
+    )
+    @api.depends_context("lang")
+    def _compute_l10n_do_bill_banner(self):
+        """R36, R45: the open errors and warnings in words."""
+        for move in self:
+            move.l10n_do_bill_banner = False
+            move.l10n_do_bill_xml_missing = False
+            if not move.l10n_do_bill_is_read:
+                continue
+            checks = move.l10n_do_bill_check_ids.filtered("is_open")
+            move.l10n_do_bill_xml_missing = "xml_missing" in checks.mapped("code")
+            shown = checks.filtered(
+                lambda c: c.severity in ("error", "warning") or c.code == "xml_missing"
+            ).sorted(lambda c: (c.severity_order, c.id))
+            items = Markup("").join(
+                Markup("<li>%s</li>") % check.message for check in shown
+            )
+            move.l10n_do_bill_banner = Markup("<strong>%s</strong><ul>%s</ul>") % (
+                self.env._("Read from a document: check the values before posting"),
+                items,
+            )
 
     @api.depends("l10n_do_bill_reading_id.state")
     def _compute_l10n_do_bill_is_read(self):
@@ -211,4 +271,212 @@ class AccountMove(models.Model):
         readings.filtered(
             lambda r: r.state in ("to_review", "confirmed", "nothing_read", "failed")
         ).write({"state": "discarded"})
-        return super().unlink()
+        return super(
+            AccountMove, self.with_context(l10n_do_bill_building=True)
+        ).unlink()
+
+    # ------------------------------------------------------------------
+    # R40: expense type
+    # ------------------------------------------------------------------
+
+    def _l10n_do_dgii_default_expense_type(self):
+        # EXTENDS l10n_do_dgii_formats (R40): a read bill falls back on the
+        # company's default expense type for received e-CF, as the receiver's.
+        code = super()._l10n_do_dgii_default_expense_type()
+        if code or not self.l10n_do_bill_reading_id:
+            return code
+        return self.company_id.l10n_do_ecf_rcv_expense_type or False
+
+    # ------------------------------------------------------------------
+    # R46.3, R46.5: a person's edits
+    # ------------------------------------------------------------------
+
+    def write(self, vals):
+        # EXTENDS account (R46.3): the bill's fields that are values.
+        if self.env.context.get("l10n_do_bill_building") or not (
+            set(vals) & set(EDITED_FIELDS)
+        ):
+            return super().write(vals)
+        moves = self.filtered(lambda m: m.l10n_do_bill_is_read and m.state == "draft")
+        before = {
+            move.id: {name: move[name] for name in EDITED_FIELDS} for move in moves
+        }
+        res = super().write(vals)
+        for move in moves:
+            # Refresh even when no value changed: choosing the partner of the
+            # read RNC closes supplier_ambiguous (R40).
+            changes = move._l10n_do_bill_edited_values(vals, before[move.id])
+            move.l10n_do_bill_reading_id._l10n_do_bill_bill_edited(changes)
+        return res
+
+    def _l10n_do_bill_edited_values(self, vals, before):
+        """{value key: canonical value} of the bill fields a person changed."""
+        self.ensure_one()
+        reading = self.l10n_do_bill_reading_id
+        changes = {}
+        if "partner_id" in vals and self.partner_id != before["partner_id"]:
+            partner = self.partner_id.commercial_partner_id
+            changes["supplier_rnc"] = (
+                "".join(ch for ch in partner.vat or "" if ch.isdigit()) or False
+            )
+        for name in ("ref", "l10n_do_dgii_fiscal_number"):
+            if name in vals and self[name] != before[name]:
+                try:
+                    changes["fiscal_number"] = values.parse("ncf", self[name] or "")
+                except ValueError:
+                    continue
+        if "invoice_date" in vals and self.invoice_date != before["invoice_date"]:
+            changes["invoice_date"] = (
+                self.invoice_date.isoformat() if self.invoice_date else False
+            )
+        if (
+            "invoice_date_due" in vals
+            and self.invoice_date_due != before["invoice_date_due"]
+            and reading._l10n_do_bill_get("due_date")
+        ):
+            changes["due_date"] = (
+                self.invoice_date_due.isoformat() if self.invoice_date_due else False
+            )
+        if "currency_id" in vals and self.currency_id != before["currency_id"]:
+            changes["currency"] = self.currency_id.name
+        current = reading._l10n_do_bill_value_records()
+        return {
+            key: value
+            for key, value in changes.items()
+            if key in current and (current[key].value or False) != value
+        }
+
+    def _l10n_do_bill_lines_touched(self):
+        """R46.5: a person changed the lines of these read bills."""
+        moves = self.filtered(lambda m: not m.l10n_do_bill_lines_changed)
+        if moves:
+            moves.with_context(l10n_do_bill_building=True).sudo().write(
+                {"l10n_do_bill_lines_changed": True}
+            )
+        self.l10n_do_bill_reading_id._l10n_do_bill_refresh()
+
+    # ------------------------------------------------------------------
+    # R47, R48: the posting gate
+    # ------------------------------------------------------------------
+
+    def _post(self, soft=True):
+        # EXTENDS account (R47, R48): a read bill is posted only once its
+        # reading is confirmed and the company's settings allow it. Every way
+        # of posting (button, bulk wizard, scheduled action) comes here.
+        for move in self:
+            if not move.l10n_do_bill_is_read:
+                continue
+            causes = move.l10n_do_bill_reading_id._l10n_do_bill_post_causes(self.env)
+            if causes:
+                raise UserError("\n".join(causes))
+        return super()._post(soft)
+
+    # ------------------------------------------------------------------
+    # Actions of the tab (R37, R38, R40, R46)
+    # ------------------------------------------------------------------
+
+    def _l10n_do_bill_reading(self):
+        self.ensure_one()
+        reading = self.l10n_do_bill_reading_id
+        if not self.l10n_do_bill_is_read:
+            raise UserError(self.env._("This bill was not read from a document."))
+        self.check_access("write")
+        return reading
+
+    def action_l10n_do_bill_confirm_values(self):
+        return self._l10n_do_bill_reading().action_l10n_do_bill_confirm_values()
+
+    def action_l10n_do_bill_rebuild_lines(self):
+        """R46.5: "Rebuild lines from values" (the button asks first)."""
+        reading = self._l10n_do_bill_reading()
+        if self.state != "draft":
+            raise UserError(self.env._("Only the lines of a draft can be rebuilt."))
+        reading._l10n_do_bill_build_lines(self)
+        reading._l10n_do_bill_refresh()
+        return True
+
+    def action_l10n_do_bill_dgii_check(self):
+        """R37, R49: the DGII dialog."""
+        self._l10n_do_bill_reading()
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Check on DGII's page"),
+            "res_model": "l10n_do_bill.dgii_check.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {"default_move_id": self.id},
+        }
+
+    def action_l10n_do_bill_request_xml(self):
+        """R38: Community's composer to the supplier, no attachment; nothing
+        is sent until the user presses Send."""
+        reading = self._l10n_do_bill_reading()
+        if not self.l10n_do_bill_xml_missing:
+            raise UserError(self.env._("The XML of this e-CF is not missing."))
+        encf = reading._l10n_do_bill_fiscal()
+        issued = reading._l10n_do_bill_get("invoice_date")
+        total = reading._l10n_do_bill_get("total")
+        body = self.env._(
+            "Hello, we received the printed representation of e-CF %(encf)s dated "
+            "%(date)s for %(total)s. Please send us its XML file.",
+            encf=encf,
+            date=texts.day(issued.isoformat()) if issued else "-",
+            total=texts.amount(total) if total is not None else "-",
+        )
+        partner = self.partner_id.commercial_partner_id
+        return {
+            "type": "ir.actions.act_window",
+            "name": self.env._("Ask the supplier for the XML"),
+            "res_model": "mail.compose.message",
+            "view_mode": "form",
+            "views": [[False, "form"]],
+            "target": "new",
+            "context": {
+                "default_model": "account.move",
+                "default_res_ids": self.ids,
+                "default_composition_mode": "comment",
+                "default_subject": self.env._("XML of e-CF %(encf)s", encf=encf),
+                "default_body": Markup("<p>%s</p>") % escape(body),
+                "default_partner_ids": partner.ids if partner.email else [],
+                "default_attachment_ids": [Command.clear()],
+                "default_template_id": False,
+                "mark_invoice_as_sent": False,
+            },
+        }
+
+    def action_l10n_do_bill_create_supplier(self):
+        """R40: "Create supplier from document"; never done automatically."""
+        reading = self._l10n_do_bill_reading()
+        rnc = reading._l10n_do_bill_get("supplier_rnc")
+        if not rnc:
+            raise UserError(self.env._("The document gives no supplier RNC."))
+        if self.partner_id:
+            raise UserError(self.env._("The bill already has a supplier."))
+        self.check_access("write")
+        # sudo: invoicing users may lack partner creation rights; the
+        # partner holds only what the document printed.
+        partner = (
+            self.env["res.partner"]
+            .sudo()
+            .create(
+                {
+                    "name": reading._l10n_do_bill_get("supplier_name") or rnc,
+                    "vat": rnc,
+                    "is_company": True,
+                    "country_id": self.env.ref("base.do").id,
+                }
+            )
+        )
+        self.partner_id = partner
+        return True
+
+
+# R46.3: bill fields that are values.
+EDITED_FIELDS = (
+    "partner_id",
+    "ref",
+    "l10n_do_dgii_fiscal_number",
+    "invoice_date",
+    "invoice_date_due",
+    "currency_id",
+)

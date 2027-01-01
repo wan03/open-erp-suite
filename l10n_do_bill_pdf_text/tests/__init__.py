@@ -3,3 +3,7 @@ from . import test_translations
 from . import test_rules
 from . import test_values
 from . import test_layouts
+from . import test_bill
+from . import test_confirm
+from . import test_settings
+from . import test_dgii

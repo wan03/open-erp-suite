@@ -6,6 +6,8 @@ import tempfile
 from email.message import EmailMessage
 from unittest.mock import patch
 
+from freezegun.api import freeze_time  # freezegun's own, with "ignore"
+
 from odoo import Command
 
 from odoo.addons.l10n_do_ecf_receiver_import.tests.common import ImportCommon
@@ -43,6 +45,10 @@ class BillReadingCommon(ImportCommon):
 
     # R72.1: the browser tests talk to the browser through a socket.
     block_network = True
+    # Acceptance tests, common data: "today is 2027-01-20 in
+    # America/Santo_Domingo". Classes that need it set this; the reading
+    # process's timer keeps the real clock.
+    frozen_now = None
 
     @classmethod
     def setUpClass(cls):
@@ -50,6 +56,13 @@ class BillReadingCommon(ImportCommon):
         if cls.block_network:
             cls.startClassPatcher(patch.object(socket.socket, "connect", _no_network))
             cls.startClassPatcher(patch("socket.create_connection", _no_network))
+        if cls.frozen_now:
+            cls.startClassPatcher(
+                freeze_time(
+                    cls.frozen_now,
+                    ignore=["subprocess", "selectors", "threading"],
+                )
+            )
         cls.company.name = "Compradora Ficticia SRL"
         cls.bills_journal.name = "Facturas de proveedores"
         cls.company.l10n_do_bill_enabled = True
@@ -65,6 +78,26 @@ class BillReadingCommon(ImportCommon):
         cls.company.partner_id.lang = "es_DO"
         cls.env["ir.module.module"]._load_module_terms(
             ["l10n_do_bill_pdf_text"], ["es_DO"], overwrite=True
+        )
+        # Acceptance tests, common data: the receiver's tax mapping.
+        TaxMap = cls.env["l10n_do_ecf.received.tax_map"]
+        TaxMap.search([("company_id", "=", cls.company.id)]).unlink()
+        template = cls.env["account.chart.template"].with_company(cls.company)
+        cls.tax_16_purch = template.ref("tax_16_purch")
+        TaxMap.create(
+            [
+                {
+                    "company_id": cls.company.id,
+                    "indicator": indicator,
+                    "goods_services": "any",
+                    "tax_id": tax.id,
+                }
+                for indicator, tax in (
+                    ("1", cls.tax_18_purch),
+                    ("2", cls.tax_16_purch),
+                    ("4", cls.tax_0_purch),
+                )
+            ]
         )
         cls.Reading = cls.env["l10n_do_bill.reading"]
         directory = tempfile.mkdtemp(prefix="l10n_do_bill_fixtures_")
@@ -119,6 +152,11 @@ class BillReadingCommon(ImportCommon):
         _action, readings = self.upload_files(files, **options)
         self.assertEqual(len(readings), 1)
         return readings, readings.bill_id
+
+    @staticmethod
+    def fixture_lines(key):
+        """The text lines of a fixture of Appendix B."""
+        return list(make_fixtures.TEXT_FIXTURES[key][1])
 
     def upload(self, key, **options):
         """Upload one fixture; returns (reading, bill)."""

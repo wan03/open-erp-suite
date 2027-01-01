@@ -5,5 +5,9 @@ from . import l10n_do_bill_reading
 from . import l10n_do_bill_reading_check
 from . import l10n_do_bill_reading_value
 from . import l10n_do_bill_layout
+from . import l10n_do_bill_reading_bill
+from . import l10n_do_bill_dgii_check
+from . import account_move_line
 from . import account_move
 from . import account_journal
+from . import res_config_settings

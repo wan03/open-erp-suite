@@ -1,6 +1,7 @@
 """The values of a reading (spec R17-R19)."""
 
 from odoo import api, fields, models
+from odoo.exceptions import AccessError, UserError
 
 from ..const import CONFIDENCES, KEY_TYPES, SOURCES, VALUE_STATES
 from ..tools import texts, values
@@ -20,6 +21,9 @@ class L10nDoBillReadingValue(models.Model):
         "l10n_do_bill.reading", required=True, index=True, ondelete="cascade"
     )
     company_id = fields.Many2one(related="reading_id.company_id", store=True)
+    move_id = fields.Many2one(
+        related="reading_id.bill_id", store=True, index="btree_not_null"
+    )
     sequence = fields.Integer(readonly=True)
     key = fields.Char(required=True, readonly=True)
     label = fields.Char(string="Field", compute="_compute_label")
@@ -37,6 +41,12 @@ class L10nDoBillReadingValue(models.Model):
     changed_at = fields.Datetime(string="Changed at", readonly=True)
     # [{value, source, confidence, detail_code, detail_params}], R17.
     alternatives = fields.Json(readonly=True)
+    # R46.3: what a person types on the tab.
+    edit_value = fields.Char(
+        string="Value",
+        compute="_compute_edit_value",
+        inverse="_inverse_edit_value",
+    )
     alternatives_text = fields.Char(
         string="Other values found", compute="_compute_display"
     )
@@ -79,3 +89,71 @@ class L10nDoBillReadingValue(models.Model):
                 f"({sources.get(item.get('source'), item.get('source'))})"
                 for item in record.alternatives or []
             )
+
+    @api.depends("key", "value")
+    @api.depends_context("lang")
+    def _compute_edit_value(self):
+        for record in self:
+            record.edit_value = record._l10n_do_bill_show(record.value)
+
+    def _inverse_edit_value(self):
+        """R46.3: the typed text, checked against the type of the value."""
+        for record in self:
+            kind = record._l10n_do_bill_kind()
+            text = record.edit_value or ""
+            if kind == "kind":
+                labels = {
+                    label.lower(): code
+                    for code, label in self.env["res.company"]
+                    ._fields["l10n_do_bill_purchase_kind"]
+                    ._description_selection(self.env)
+                }
+                text = labels.get(text.strip().lower(), text)
+            try:
+                value = values.parse(kind, text)
+            except ValueError as error:
+                raise UserError(texts.layout_error(self.env, text, None)) from error
+            if value == (record.value or False) and record.source == "user":
+                continue
+            reading = record.reading_id
+            reading.check_access("read")
+            reading._l10n_do_bill_set_value(record.key, value)
+
+    def write(self, vals):
+        # R46: people change values only through edit_value and the Confirm
+        # button; the module writes the rest as superuser.
+        if not self.env.su and set(vals) - {"edit_value"}:
+            raise AccessError(
+                self.env._("Values read from a document are changed on the tab.")
+            )
+        if not self.env.su:
+            self._l10n_do_bill_check_editable()
+        return super().write(vals)
+
+    def _l10n_do_bill_check_editable(self):
+        for record in self:
+            if not self.env.user.has_group("account.group_account_invoice"):
+                raise AccessError(self.env._("Only invoicing users can change values."))
+            if record.reading_id.state not in ("to_review", "confirmed"):
+                raise UserError(
+                    self.env._("The values of this document cannot change.")
+                )
+            if record.move_id and record.move_id.state != "draft":
+                raise UserError(
+                    self.env._("The values of a posted bill cannot change.")
+                )
+
+    def action_confirm(self):
+        """R46: confirm one value."""
+        self._l10n_do_bill_check_editable()
+        for reading in self.reading_id:
+            reading._l10n_do_bill_check_can_confirm()
+        self.sudo().filtered(lambda r: r.value and r.state == "suggested").write(
+            {
+                "state": "confirmed",
+                "changed_by_id": self.env.uid,
+                "changed_at": fields.Datetime.now(),
+            }
+        )
+        self.reading_id._l10n_do_bill_refresh()
+        return True

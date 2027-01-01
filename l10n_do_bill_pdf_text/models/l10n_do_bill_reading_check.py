@@ -17,6 +17,9 @@ class L10nDoBillReadingCheck(models.Model):
         "l10n_do_bill.reading", required=True, index=True, ondelete="cascade"
     )
     company_id = fields.Many2one(related="reading_id.company_id", store=True)
+    move_id = fields.Many2one(
+        related="reading_id.bill_id", store=True, index="btree_not_null"
+    )
     code = fields.Char(required=True, readonly=True)
     # Tells two checks of the same code apart (a rate, a field).
     check_key = fields.Char(readonly=True)

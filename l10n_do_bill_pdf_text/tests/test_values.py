@@ -32,6 +32,10 @@ ALL_KEYS = [
 
 @tagged("post_install_l10n", "post_install", "-at_install")
 class TestValues(BillReadingCommon):
+    # The made-up documents are dated January 2027: the clock is set after
+    # them, so that no "date in the future" check opens (R44).
+    frozen_now = "2027-01-20 15:00:00"
+
     def test_01_values_of_b01(self):
         """Test 1, the values: each with its source, confidence and state, and
         the source detail in the reader's language."""

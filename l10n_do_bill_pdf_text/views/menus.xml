@@ -16,4 +16,12 @@
         sequence="120"
         groups="account.group_account_invoice"
     />
+    <menuitem
+        id="menu_l10n_do_bill_settings"
+        name="Vendor bill reading"
+        parent="account.menu_finance_configuration"
+        action="action_l10n_do_bill_settings"
+        sequence="43"
+        groups="account.group_account_invoice"
+    />
 </odoo>

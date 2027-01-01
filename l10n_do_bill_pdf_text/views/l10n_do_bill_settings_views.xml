@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_l10n_do_bill_settings_form" model="ir.ui.view">
+        <field name="name">l10n_do_bill.settings.form</field>
+        <field name="model">l10n_do_bill.settings</field>
+        <field name="arch" type="xml">
+            <form string="Vendor bill reading">
+                <field name="can_edit" invisible="1" />
+                <header>
+                    <button
+                        name="action_save"
+                        string="Save"
+                        type="object"
+                        class="oe_highlight"
+                        invisible="not can_edit"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Vendor bill reading</h1>
+                    </div>
+                    <group>
+                        <field
+                            name="company_id"
+                            groups="base.group_multi_company"
+                            readonly="not can_edit"
+                        />
+                        <field name="enabled" readonly="not can_edit" />
+                        <field name="purchase_kind" readonly="not can_edit" />
+                    </group>
+                    <!-- R43 -->
+                    <separator string="Published rules used in the checks" />
+                    <field name="rules_html" readonly="1" />
+                    <group>
+                        <field name="non_expiring_types" readonly="not can_edit" />
+                    </group>
+                    <field name="rate_ids" readonly="1">
+                        <list>
+                            <field name="rate" />
+                            <field name="indicator" />
+                            <field name="source" />
+                        </list>
+                    </field>
+                    <button
+                        name="action_open_rates"
+                        string="ITBIS rates"
+                        type="object"
+                        class="btn-link"
+                        icon="oi-arrow-right"
+                        invisible="not can_edit"
+                    />
+                    <!-- R50-R54 -->
+                    <separator string="Legal settings" />
+                    <div class="alert alert-info" role="note">
+                        These choices are the company's. Each option shows the rule it relies on; the system does not choose for you.
+                    </div>
+                    <separator string="e-CF printouts whose XML has not arrived" />
+                    <group>
+                        <field
+                            name="p1_printout"
+                            widget="radio"
+                            readonly="not can_edit"
+                            nolabel="1"
+                            colspan="2"
+                        />
+                        <field name="p1_printout_info" string="Choice" />
+                    </group>
+                    <field name="p1_help_html" readonly="1" />
+                    <separator string="NCF issued after its sequence expired" />
+                    <group>
+                        <field
+                            name="p2_expired"
+                            widget="radio"
+                            readonly="not can_edit"
+                            nolabel="1"
+                            colspan="2"
+                        />
+                        <field name="p2_expired_info" string="Choice" />
+                    </group>
+                    <field name="p2_help_html" readonly="1" />
+                    <separator
+                        string="Record of the DGII validity check (series B and older NCF)"
+                    />
+                    <group>
+                        <field
+                            name="p3_check_record"
+                            widget="radio"
+                            readonly="not can_edit"
+                            nolabel="1"
+                            colspan="2"
+                        />
+                        <field name="p3_check_record_info" string="Choice" />
+                    </group>
+                    <field name="p3_help_html" readonly="1" />
+                    <separator
+                        string="History"
+                        invisible="not can_edit"
+                        groups="account.group_account_manager"
+                    />
+                    <field
+                        name="history_ids"
+                        invisible="not can_edit"
+                        readonly="1"
+                        groups="account.group_account_manager"
+                    >
+                        <list>
+                            <field name="changed_at" />
+                            <field name="setting" />
+                            <field name="old_value" />
+                            <field name="new_value" />
+                            <field name="user_id" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_l10n_do_bill_settings" model="ir.actions.act_window">
+        <field name="name">Vendor bill reading</field>
+        <field name="res_model">l10n_do_bill.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+    </record>
+    <record id="view_l10n_do_bill_itbis_rate_list" model="ir.ui.view">
+        <field name="name">l10n_do_bill.itbis_rate.list</field>
+        <field name="model">l10n_do_bill.itbis_rate</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="company_id" column_invisible="1" />
+                <field name="rate" />
+                <field name="indicator" />
+                <field name="source" />
+            </list>
+        </field>
+    </record>
+    <!-- R3: from the accounting settings -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.l10n_do_bill_pdf_text</field>
+        <field name="model">res.config.settings</field>
+        <field
+            name="inherit_id"
+            ref="l10n_do_ecf_receiver_import.res_config_settings_view_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='l10n_do_ecf_imp_enabled']" position="after">
+                <setting
+                    id="l10n_do_bill_enabled"
+                    string="Vendor bill reading"
+                    help="Read vendor bills from PDF files on this server; the values found are suggestions until a person confirms them."
+                    company_dependent="1"
+                    groups="account.group_account_manager"
+                >
+                    <button
+                        name="action_l10n_do_bill_settings"
+                        string="Settings of vendor bill reading"
+                        type="object"
+                        class="btn-link"
+                        icon="oi-arrow-right"
+                    />
+                </setting>
+            </xpath>
+        </field>
+    </record>
+    <!-- R51: S1 also governs read consumer invoices -->
+    <record id="view_l10n_do_ecf_import_settings_form" model="ir.ui.view">
+        <field
+            name="name"
+        >l10n_do_ecf.import.settings.form.l10n_do_bill_pdf_text</field>
+        <field name="model">l10n_do_ecf.import.settings</field>
+        <field
+            name="inherit_id"
+            ref="l10n_do_ecf_receiver_import.view_l10n_do_ecf_import_settings_form"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//ul[@name='l10n_do_ecf_imp_type32_help']" position="inside">
+                <li name="l10n_do_bill_s1_scope">
+                    Also applies to consumer invoices read from PDF files or photos (B02 and type 32).
+                </li>
+            </xpath>
+        </field>
+    </record>
+</odoo>

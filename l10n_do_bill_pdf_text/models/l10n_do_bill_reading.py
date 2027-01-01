@@ -382,6 +382,11 @@ class L10nDoBillReading(models.Model):
         """What follows the text layer: the values and the draft bill."""
         self.ensure_one()
         self._l10n_do_bill_store_values(pages)
+        reason = self._l10n_do_bill_refusal()
+        if reason:
+            self._l10n_do_bill_refuse(reason)
+            self._l10n_do_bill_sync_checks()
+            return
         self._l10n_do_bill_build_read_bill()
 
     # ------------------------------------------------------------------
@@ -543,42 +548,16 @@ class L10nDoBillReading(models.Model):
             )
         Value = self.env["l10n_do_bill.reading.value"].sudo()
         Value.create(rows)
-        checks = []
-        fiscal = current.get("fiscal_number") or {}
-        if fiscal.get("source") == "text" and notes.get("several_fiscal_numbers"):
-            checks.append(
-                (
-                    "several_fiscal_numbers",
-                    "warning",
-                    {"numbers": notes["several_fiscal_numbers"]},
-                )
-            )
-        if "itbis_rate_unknown" in computed_notes:
-            checks.append(
-                ("itbis_rate_unknown", "error", computed_notes["itbis_rate_unknown"])
-            )
-        for failure in notes.get("layout_failed") or []:
-            checks.append(("layout_rule_failed", "warning", failure))
-        self.env["l10n_do_bill.reading.check"].sudo().create(
-            [
-                {
-                    "reading_id": self.id,
-                    "code": code,
-                    "check_key": params.get("key")
-                    if code == "layout_rule_failed"
-                    else False,
-                    "severity": severity,
-                    "params": params,
-                }
-                for code, severity, params in checks
-            ]
-        )
         self.sudo().write(
             {
                 "read_notes": dict(
                     self.read_notes or {},
                     labelled_rncs=notes.get("labelled_rncs") or [],
                     layout_id=notes.get("layout_id") or False,
+                    several_fiscal_numbers=notes.get("several_fiscal_numbers") or [],
+                    layout_failed=notes.get("layout_failed") or [],
+                    itbis_rate_unknown=computed_notes.get("itbis_rate_unknown")
+                    or False,
                 )
             }
         )
@@ -736,8 +715,10 @@ class L10nDoBillReading(models.Model):
             {"l10n_do_bill_reading_id": self.id, "auto_post": "no"}
         )
         self._l10n_do_bill_attach(move)
+        self._l10n_do_bill_fill_bill(move)
         move._message_log(body=self._l10n_do_bill_note(move.env))
         move._l10n_do_bill_autopost_skipped()
+        self._l10n_do_bill_sync_checks()
         return move
 
     def _l10n_do_bill_note(self, env):
@@ -770,14 +751,6 @@ class L10nDoBillReading(models.Model):
             )
         ) % {"file": self.name, "user": self.user_id.name or ""}
 
-    def _l10n_do_bill_setting_chosen(self, keys):
-        """R50.4: a legal setting was chosen (section J)."""
-        return
-
-    # ------------------------------------------------------------------
-    # Actions
-    # ------------------------------------------------------------------
-
     def action_read_again(self):
         """R10 failed, R29: read the stored file again, into the same bill while
         it is a draft."""
@@ -804,6 +777,13 @@ class L10nDoBillReading(models.Model):
         checks found on it."""
         self.sudo().value_ids.unlink()
         self.sudo().check_ids.unlink()
+        self.sudo().write(
+            {
+                "acknowledged_by_id": False,
+                "acknowledged_at": False,
+                "acknowledged_codes": False,
+            }
+        )
 
     def action_open_bill(self):
         self.ensure_one()

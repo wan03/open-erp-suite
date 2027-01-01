@@ -28,6 +28,11 @@
         <field name="model_id" ref="model_l10n_do_bill_layout_rule" />
         <field name="domain_force">[('company_id', 'in', company_ids + [False])]</field>
     </record>
+    <record id="rule_l10n_do_bill_dgii_check_company" model="ir.rule">
+        <field name="name">DGII checks of bills: own companies</field>
+        <field name="model_id" ref="model_l10n_do_bill_dgii_check" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
     <record id="rule_l10n_do_bill_itbis_rate_company" model="ir.rule">
         <field name="name">ITBIS rates: own companies</field>
         <field name="model_id" ref="model_l10n_do_bill_itbis_rate" />
