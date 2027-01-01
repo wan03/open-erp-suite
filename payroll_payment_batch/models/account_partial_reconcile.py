@@ -13,6 +13,15 @@ class AccountPartialReconcile(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         partials = super().create(vals_list)
+        if not self.env.context.get("payroll_reconcile_checked"):
+            # R19: a reconciliation made by hand (a payment registered from the
+            # journal items, a manual match) must not lower the residual of a
+            # net-pay item below what live orders include plus what is held.
+            # This module's own steps check the invariant themselves.
+            items = (partials.debit_move_id | partials.credit_move_id).sudo()
+            items = items.filtered("payroll_payslip_id")
+            items._payroll_lock()
+            items._payroll_check_commitment()
         partials._payroll_payslips()._payroll_refresh_paid()
         return partials
 

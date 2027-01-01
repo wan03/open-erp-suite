@@ -3,3 +3,7 @@
 from . import account_payment_line_create
 from . import account_payment_register
 from . import payroll_pay_bank
+from . import payroll_order_cancel
+from . import payroll_order_generate
+from . import payroll_hold_resolve
+from . import payroll_payment_reject

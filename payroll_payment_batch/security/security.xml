@@ -81,18 +81,30 @@
         <field name="name">Payments of payroll orders: payroll officer</field>
         <field name="model_id" ref="account.model_account_payment" />
         <field name="domain_force">[
+            '|',
+            '&amp;',
             ('payment_order_id.payroll_order', '=', True),
             '|', '|',
             ('payment_line_ids.payroll_payslip_id.employee_id.user_id', '=', user.id),
             ('payment_line_ids.payroll_payslip_id.employee_id.department_id', '=', False),
             ('payment_line_ids.payroll_payslip_id.employee_id.department_id.manager_id.user_id', '=', user.id),
+            '&amp;',
+            ('payroll_hold_id', '!=', False),
+            '|', '|',
+            ('payroll_hold_id.payslip_id.employee_id.user_id', '=', user.id),
+            ('payroll_hold_id.payslip_id.employee_id.department_id', '=', False),
+            ('payroll_hold_id.payslip_id.employee_id.department_id.manager_id.user_id', '=', user.id),
         ]</field>
         <field name="groups" eval="[(4, ref('payroll.group_payroll_user'))]" />
     </record>
     <record id="rule_payment_payroll_manager" model="ir.rule">
         <field name="name">Payments of payroll orders: payroll manager</field>
         <field name="model_id" ref="account.model_account_payment" />
-        <field name="domain_force">[('payment_order_id.payroll_order', '=', True)]</field>
+        <field name="domain_force">[
+            '|',
+            ('payment_order_id.payroll_order', '=', True),
+            ('payroll_hold_id', '!=', False),
+        ]</field>
         <field name="groups" eval="[(4, ref('payroll.group_payroll_manager'))]" />
     </record>
     <record id="rule_payment_others" model="ir.rule">
@@ -103,5 +115,36 @@
             name="groups"
             eval="[(4, ref('account.group_account_invoice')), (4, ref('account.group_account_readonly')), (4, ref('account_payment_batch_oca.group_account_payment'))]"
         />
+    </record>
+
+    <!-- Held amounts (R24) and file records (R25). -->
+    <record id="rule_hold_payroll_officer" model="ir.rule">
+        <field name="name">Held salary payments: payroll officer</field>
+        <field name="model_id" ref="model_payroll_payment_hold" />
+        <field name="domain_force">[
+            '|', '|',
+            ('payslip_id.employee_id.user_id', '=', user.id),
+            ('payslip_id.employee_id.department_id', '=', False),
+            ('payslip_id.employee_id.department_id.manager_id.user_id', '=', user.id),
+        ]</field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_user'))]" />
+    </record>
+    <record id="rule_hold_payroll_manager" model="ir.rule">
+        <field name="name">Held salary payments: payroll manager</field>
+        <field name="model_id" ref="model_payroll_payment_hold" />
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('payroll.group_payroll_manager'))]" />
+    </record>
+    <record id="rule_hold_company" model="ir.rule">
+        <field name="name">Held salary payments: companies</field>
+        <field name="model_id" ref="model_payroll_payment_hold" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_file_company" model="ir.rule">
+        <field name="name">Payroll file records: companies</field>
+        <field name="model_id" ref="model_payroll_payment_file" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('order_id.company_id', 'in', company_ids)]</field>
     </record>
 </odoo>

@@ -495,21 +495,6 @@ class TestOrders(PayrollPaymentCommon):
 
     # Test 11
 
-    def _register(self, slip, amount):
-        item = slip._net_pay_item()
-        return (
-            self.env["account.payment.register"]
-            .with_context(active_model="account.move.line", active_ids=item.ids)
-            .create(
-                {
-                    "amount": amount,
-                    "payment_date": D(2026, 3, 30),
-                    "journal_id": self.bank_journal.id,
-                }
-            )
-            ._create_payments()
-        )
-
     def test_11_manual_payment(self):
         """Test 11 (R22): registering a payment on a net-pay item in a draft order
         fails with P-E3; once the line is removed it works, and Pagar por banco
@@ -556,7 +541,8 @@ class TestOrders(PayrollPaymentCommon):
 
     def test_19_offset_between_order_and_file(self):
         """R19: a net-pay item reconciled by hand (a journal entry against it)
-        while its order waits is caught when the file is made (P-E1)."""
+        while its order waits is refused (P-E1); if such an offset got through
+        anyway, it is caught when the file is made (P-E1)."""
         order, _result = self._march_order()
         self._confirm(order)
         item = self.slip_101._net_pay_item()
@@ -585,7 +571,10 @@ class TestOrders(PayrollPaymentCommon):
             }
         )
         move.action_post()
-        (item | move.line_ids.filtered("debit")).reconcile()
+        to_match = item | move.line_ids.filtered("debit")
+        with self.assertRaisesRegex(UserError, "ya está comprometido"):
+            to_match.reconcile()
+        to_match.with_context(payroll_reconcile_checked=True).reconcile()
         self._approve(order)
         with self.assertRaisesRegex(UserError, "ya está comprometido"):
             self._generate(order)

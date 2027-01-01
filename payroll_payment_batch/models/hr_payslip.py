@@ -3,7 +3,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-from .common import PAYROLL_GROUPS, period_text
+from .common import PAYROLL_GROUPS, amount_text, period_text
 
 
 class HrPayslip(models.Model):
@@ -30,6 +30,15 @@ class HrPayslip(models.Model):
         compute="_compute_net_pay_amounts",
         currency_field="net_pay_currency_id",
         groups=PAYROLL_GROUPS,
+    )
+    net_pay_owed = fields.Monetary(
+        string="Owed after a correction",
+        compute="_compute_net_pay_owed",
+        currency_field="net_pay_currency_id",
+        groups=PAYROLL_GROUPS,
+        help="What the employee owes because a correction lowered a net pay "
+        "that had already been paid. It is neither paid nor deducted "
+        "automatically.",
     )
     payroll_payment_line_ids = fields.One2many(
         "account.payment.line",
@@ -65,6 +74,10 @@ class HrPayslip(models.Model):
             else:
                 slip.net_pay_pending = 0.0
                 slip.net_pay_held = 0.0
+
+    def _compute_net_pay_owed(self):
+        for slip in self:
+            slip.net_pay_owed = slip._payroll_owed()[0] if slip.id else 0.0
 
     def _payroll_refresh_paid(self):
         """R9: paid when the net-pay item is fully reconciled and at least one of
@@ -129,7 +142,11 @@ class HrPayslip(models.Model):
         for slip in self:
             if not slip.employee_id.work_contact_id:
                 raise UserError(slip._payroll_no_contact_message())
-        return super().action_payslip_done()
+        res = super().action_payslip_done()
+        # R20 as soon as a corrected payslip exists, so that an error later in
+        # “Pay by bank” (P-E5) does not undo the offsets.
+        self._payroll_apply_corrections()
+        return res
 
     # Blocks while a payroll order pays the payslip (R21)
 
@@ -151,7 +168,9 @@ class HrPayslip(models.Model):
 
     def refund_sheet(self):
         self._payroll_check_not_in_order()
-        return super().refund_sheet()
+        res = super().refund_sheet()
+        self._payroll_apply_corrections()
+        return res
 
     def action_payslip_cancel(self):
         self._payroll_check_not_in_order()
@@ -315,6 +334,14 @@ class HrPayslip(models.Model):
             return "P-S9", self._payroll_reason("P-S9", self)
         currency = self.company_id.currency_id
         if currency.is_zero(item._payroll_residual()):
+            owed, original = self._payroll_owed()
+            if currency.compare_amounts(owed, 0) > 0:
+                return "P-S8", self._payroll_reason(
+                    "P-S8",
+                    self,
+                    amount=amount_text(self.env, owed, currency),
+                    original=original.number or original.name,
+                )
             return "P-S2", self._payroll_reason("P-S2", self)
         lines = item._payroll_live_lines()
         held = item._payroll_held_amount()
@@ -324,7 +351,7 @@ class HrPayslip(models.Model):
                 return "P-S3", self._payroll_reason(
                     "P-S3", self, order=lines.order_id[:1].name
                 )
-            return "P-S4", self._payroll_held_reason(item)
+            return self._payroll_held_reason(item)
         accounts = self._payroll_salary_accounts()
         if not accounts:
             return "P-S5", self._payroll_reason("P-S5", self)
@@ -345,8 +372,16 @@ class HrPayslip(models.Model):
         return None, plan
 
     def _payroll_held_reason(self, item):
-        """P-S4 (held amounts arrive with step 2)."""
-        return self._payroll_reason("P-S4", self, amount="", order="")
+        """P-S4: the held amount and the orders that hold it."""
+        holds = item._payroll_holds()
+        return "P-S4", self._payroll_reason(
+            "P-S4",
+            self,
+            amount=amount_text(
+                self.env, sum(holds.mapped("amount")), self.company_id.currency_id
+            ),
+            order=", ".join(holds.order_id.mapped("name")),
+        )
 
     def _payroll_payment_status(self, item):
         """R18: paid, in_order, held, partial or unpaid."""
@@ -362,13 +397,170 @@ class HrPayslip(models.Model):
             return "partial"
         return "unpaid"
 
-    # Corrections (R20, step 2)
+    # Corrections (R20)
+
+    def _payroll_original(self):
+        """For a refund: the payslip it refunds."""
+        self.ensure_one()
+        return (
+            self.env["hr.payslip"]
+            .sudo()
+            .search([("refunded_id", "=", self.id)], limit=1)
+        )
+
+    def _payroll_corrected_slip(self):
+        """R20 step 2, for a refund R of an original O: the confirmed, non-refund
+        payslip of the same employee and company with O's first and last day,
+        confirmed after R (its net-pay item was posted after R's) and not itself
+        refunded; the oldest if several."""
+        self.ensure_one()
+        original = self._payroll_original()
+        own_item = self._net_pay_item()
+        if not original or not own_item:
+            return self.browse()
+        candidates = (
+            self.env["hr.payslip"]
+            .sudo()
+            .search(
+                [
+                    ("employee_id", "=", self.employee_id.id),
+                    ("company_id", "=", self.company_id.id),
+                    ("date_from", "=", original.date_from),
+                    ("date_to", "=", original.date_to),
+                    ("state", "=", "done"),
+                    ("credit_note", "=", False),
+                    ("refunded_id", "=", False),
+                    ("id", "!=", original.id),
+                ]
+            )
+        )
+        found = []
+        for slip in candidates:
+            item = slip._net_pay_item()
+            if item and item.move_id.id > own_item.move_id.id:
+                found.append((item.move_id.id, slip))
+        return min(found, key=lambda pair: pair[0])[1] if found else self.browse()
+
+    @staticmethod
+    def _payroll_offsettable(item):
+        """An item can be offset only while no live order pays it and nothing is
+        held on it, so that R20 never breaks R19."""
+        return (
+            item
+            and item.account_id.reconcile
+            and not item.company_id.currency_id.is_zero(item.amount_residual)
+            and not item._payroll_live_lines()
+            and not item._payroll_holds()
+        )
 
     def _payroll_apply_corrections(self):
-        """R20: offsets refunds before lines are computed (step 2)."""
+        """R20: before lines are computed, for each employee of these payslips,
+        offset each refund first with its original, then with the original's
+        corrected payslip. Nothing is reconciled across employees or periods."""
+        if not self:
+            return True
+        refunds = (
+            self.env["hr.payslip"]
+            .sudo()
+            .search(
+                [
+                    ("employee_id", "in", self.employee_id.ids),
+                    ("credit_note", "=", True),
+                    ("state", "=", "done"),
+                ],
+                order="id",
+            )
+        )
+        for refund in refunds:
+            refund_item = refund._net_pay_item()
+            if not self._payroll_offsettable(refund_item):
+                continue
+            original = refund._payroll_original()
+            original_item = original._net_pay_item() if original else None
+            if not original_item:
+                continue
+            (refund_item | original_item)._payroll_lock()
+            currency = refund_item.company_id.currency_id
+            # Step 1 only while nothing else may pay the original. When a live
+            # order includes it or an amount of it is held, the bank may still
+            # pay it: the refund then goes straight to the corrected payslip, so
+            # the employee receives the corrected net pay in total whether the
+            # original is paid (by that order or the held amount) or not (it is
+            # then paid later, with the corrected payslip's difference).
+            if self._payroll_offsettable(original_item):
+                (refund_item | original_item).reconcile()
+            if currency.is_zero(refund_item.amount_residual):
+                continue
+            corrected = refund._payroll_corrected_slip()
+            corrected_item = corrected._net_pay_item() if corrected else None
+            if corrected_item:
+                corrected_item._payroll_lock()
+                if self._payroll_offsettable(corrected_item):
+                    (refund_item | corrected_item).reconcile()
         return True
+
+    def _payroll_owed(self):
+        """R20 step 3: ``(amount, original payslip)`` the employee owes after a
+        correction, for a refund or for the corrected payslip."""
+        self.ensure_one()
+        currency = self.company_id.currency_id
+        if self.credit_note:
+            if self.state != "done":
+                return 0.0, self.browse()
+            item = self._net_pay_item()
+            original = self._payroll_original()
+            original_item = original._net_pay_item() if original else None
+            if not item or not original_item:
+                return 0.0, self.browse()
+            if not currency.is_zero(original_item.amount_residual):
+                return 0.0, self.browse()
+            corrected = self._payroll_corrected_slip()
+            corrected_item = corrected._net_pay_item() if corrected else None
+            if corrected_item and not currency.is_zero(corrected_item.amount_residual):
+                return 0.0, self.browse()
+            return item._payroll_residual(), original
+        if self.state != "done":
+            return 0.0, self.browse()
+        refunds = (
+            self.env["hr.payslip"]
+            .sudo()
+            .search(
+                [
+                    ("employee_id", "=", self.employee_id.id),
+                    ("company_id", "=", self.company_id.id),
+                    ("credit_note", "=", True),
+                    ("state", "=", "done"),
+                    ("date_from", "=", self.date_from),
+                    ("date_to", "=", self.date_to),
+                ]
+            )
+        )
+        owed = 0.0
+        original = self.browse()
+        for refund in refunds:
+            if refund._payroll_corrected_slip() == self:
+                amount, refund_original = refund._payroll_owed()
+                owed += amount
+                original = original or refund_original
+        return currency.round(owed), original
 
     def _payroll_is_adjustment(self, item):
         """R13: whether a line pays what remains of a corrected payslip after R20
-        offset an original that had been paid (step 2)."""
+        offset an original that had been paid."""
+        item = item.sudo()
+        for line in item.matched_debit_ids.debit_move_id | (
+            item.matched_credit_ids.credit_move_id
+        ):
+            refund = line.payroll_payslip_id
+            if not refund.credit_note:
+                continue
+            original = refund._payroll_original()
+            original_item = original._net_pay_item() if original else None
+            if not original_item:
+                continue
+            counterparts = original_item.matched_debit_ids.debit_move_id | (
+                original_item.matched_credit_ids.credit_move_id
+            )
+            if any(other.move_id.origin_payment_id for other in counterparts):
+                return True
         return False

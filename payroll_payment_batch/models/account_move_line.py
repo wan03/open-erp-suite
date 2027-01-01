@@ -42,10 +42,20 @@ class AccountMoveLine(models.Model):
             )
         )
 
+    def _payroll_holds(self):
+        """R24: the held amounts of these items that are not resolved."""
+        return (
+            self.env["payroll.payment.hold"]
+            .sudo()
+            .search([("move_line_id", "in", self.ids), ("state", "=", "held")])
+        )
+
     def _payroll_held_amount(self):
-        """R24: what held amounts keep aside on this item (none before step 2)."""
+        """R24: what held amounts keep aside on this item."""
         self.ensure_one()
-        return 0.0
+        return self.company_id.currency_id.round(
+            sum(self._payroll_holds().mapped("amount"))
+        )
 
     def _payroll_available(self):
         """R19: residual, minus live orders, minus held amounts."""
@@ -73,15 +83,20 @@ class AccountMoveLine(models.Model):
             )
         )
 
-    def _payroll_check_commitment(self):
+    def _payroll_check_commitment(self, extra_lines=None):
         """R19, P-E1: for each net-pay item, what live orders include plus what is
-        held never exceeds its residual."""
+        held never exceeds its residual. ``extra_lines`` are payment lines about
+        to become live again (an order put back to draft)."""
         self.env["account.payment.line"].flush_model()
+        self.env["payroll.payment.hold"].flush_model()
+        extra_lines = (extra_lines or self.env["account.payment.line"]).sudo()
         for item in self.sudo():
             if not item.payroll_payslip_id:
                 continue
             currency = item.company_id.currency_id
-            lines = item._payroll_live_lines()
+            lines = item._payroll_live_lines() | extra_lines.filtered(
+                lambda line, item=item: line.move_line_id == item
+            )
             in_orders = sum(lines.mapped("amount_currency"))
             held = item._payroll_held_amount()
             residual = item._payroll_residual()

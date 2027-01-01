@@ -1,9 +1,12 @@
 # Copyright 2026 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+import hashlib
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
-from .common import PAYMENT_GROUPS_OR_PAYROLL, PAYROLL_GROUPS
+from .common import MANAGER_GROUP, PAYMENT_GROUPS_OR_PAYROLL, PAYROLL_GROUPS
+from .payroll_payment_file import CANCEL_ANSWERS
 
 
 class AccountPaymentOrder(models.Model):
@@ -28,6 +31,35 @@ class AccountPaymentOrder(models.Model):
     )
     payroll_date_warning = fields.Char(
         string="Execution date warning", compute="_compute_payroll_date_warning"
+    )
+    payroll_cancel_answer = fields.Selection(
+        CANCEL_ANSWERS,
+        string="Was the file or order sent to the bank?",
+        readonly=True,
+        copy=False,
+    )
+    payroll_cancel_note = fields.Text(
+        string="Cancellation note", readonly=True, copy=False
+    )
+    payroll_cancel_uid = fields.Many2one(
+        "res.users", string="Cancelled by", readonly=True, copy=False
+    )
+    payroll_cancel_date = fields.Datetime(
+        string="Cancelled on", readonly=True, copy=False
+    )
+    payroll_file_ids = fields.One2many(
+        "payroll.payment.file",
+        "order_id",
+        string="Files generated",
+        readonly=True,
+        groups=PAYROLL_GROUPS,
+    )
+    payroll_hold_ids = fields.One2many(
+        "payroll.payment.hold",
+        "order_id",
+        string="Held amounts",
+        readonly=True,
+        groups=PAYROLL_GROUPS,
     )
 
     @api.depends("payment_line_ids.partner_id")
@@ -138,7 +170,44 @@ class AccountPaymentOrder(models.Model):
             return super().open2generated()
         self._payroll_require(PAYROLL_GROUPS)
         self._payroll_before_generate()
-        return super(AccountPaymentOrder, self.sudo()).open2generated()
+        action = super(AccountPaymentOrder, self.sudo()).open2generated()
+        self._payroll_record_file()
+        return action
+
+    def _payroll_record_file(self):
+        """R25: keep a record of the file just generated."""
+        order = self.sudo()
+        content = order.payment_file_id.raw or b""
+        order.env["payroll.payment.file"].create(
+            {
+                "order_id": order.id,
+                "sequence": len(order.with_context(active_test=False).payroll_file_ids)
+                + 1,
+                "sha256": hashlib.sha256(content).hexdigest(),
+                "size": len(content),
+                "payment_count": len(order.payment_ids),
+                "currency_id": order.company_currency_id.id,
+                "total": order.total_company_currency,
+                "user_id": self.env.uid,
+                "date": fields.Datetime.now(),
+            }
+        )
+
+    def action_payroll_generate(self):
+        """R25: generating again after a cancellation first shows the earlier
+        files of the order."""
+        self.ensure_one()
+        if not self.sudo().payroll_file_ids:
+            return self.open2generated()
+        self._payroll_require(PAYROLL_GROUPS)
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "payroll.order.generate",
+            "view_mode": "form",
+            "target": "new",
+            "name": self.env._("Generate the file again"),
+            "context": {"default_order_id": self.id},
+        }
 
     def _payroll_before_generate(self):
         """Checks before the file of a payroll order is made (R19; R29 adds
@@ -150,7 +219,12 @@ class AccountPaymentOrder(models.Model):
         if not self.payroll_order:
             return super().generated2uploaded()
         self._payroll_require(PAYMENT_GROUPS_OR_PAYROLL)
-        return super(AccountPaymentOrder, self.sudo()).generated2uploaded()
+        # The payments reconcile with the net-pay items while the order is
+        # still live; the residual falls by what the lines include (R19).
+        return super(
+            AccountPaymentOrder,
+            self.sudo().with_context(payroll_reconcile_checked=True),
+        ).generated2uploaded()
 
     def action_cancel(self):
         payroll, supplier = self._payroll_split()
@@ -158,8 +232,120 @@ class AccountPaymentOrder(models.Model):
             super(AccountPaymentOrder, supplier).action_cancel()
         if payroll:
             payroll._payroll_require(PAYROLL_GROUPS)
+            after_file = payroll.filtered(
+                lambda order: order.state in ("generated", "uploaded")
+            )
+            if after_file and not self.env.context.get("payroll_cancel_answered"):
+                after_file._payroll_check_cancel_right()
+                raise UserError(
+                    self.env._(
+                        "Say what happened to the file at the bank before "
+                        "cancelling the order."
+                    )
+                )
             super(AccountPaymentOrder, payroll.sudo()).action_cancel()
         return True
+
+    def _payroll_check_cancel_right(self):
+        """R23, P-E9."""
+        if any(order.state == "uploaded" for order in self) and not (
+            self.env.su or self.env.user.has_group(MANAGER_GROUP)
+        ):
+            raise UserError(
+                self.env._(
+                    "Only a payroll manager can cancel a payroll order already "
+                    "uploaded to the bank."
+                )
+            )
+
+    def action_payroll_cancel(self):
+        """R23: cancel; after the file, ask first what happened at the bank."""
+        self.ensure_one()
+        self._payroll_require(PAYROLL_GROUPS)
+        if self.state not in ("generated", "uploaded"):
+            self.action_cancel()
+            return False
+        self._payroll_check_cancel_right()
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "payroll.order.cancel",
+            "view_mode": "form",
+            "target": "new",
+            "name": self.env._("Cancel the payroll order"),
+            "context": {"default_order_id": self.id},
+        }
+
+    def _payroll_cancel(self, answer, note):
+        """R23, R24: cancel a payroll order whose file was generated, with the
+        answer to “Was the file or order sent to the bank?”."""
+        self.ensure_one()
+        self._payroll_require(PAYROLL_GROUPS)
+        if not self.payroll_order or self.state not in ("generated", "uploaded"):
+            raise UserError(
+                self.env._(
+                    "Only a payroll order with a generated file needs an answer."
+                )
+            )
+        self._payroll_check_cancel_right()
+        if answer not in dict(CANCEL_ANSWERS):
+            raise UserError(
+                self.env._(
+                    "Say what happened to the file at the bank before "
+                    "cancelling the order."
+                )
+            )
+        order = self.sudo()
+        order.payment_line_ids.move_line_id._payroll_lock()
+        if answer in ("sent", "unknown"):
+            order._payroll_hold_lines()
+        self.with_context(payroll_cancel_answered=True).action_cancel()
+        order.write(
+            {
+                "payroll_cancel_answer": answer,
+                "payroll_cancel_note": note or False,
+                "payroll_cancel_uid": self.env.uid,
+                "payroll_cancel_date": fields.Datetime.now(),
+            }
+        )
+        last_file = order.payroll_file_ids.sorted("sequence")[-1:]
+        last_file.cancel_answer = answer
+        order.message_post(body=self._payroll_cancel_message(answer, note))
+        return True
+
+    def _payroll_cancel_message(self, answer, note):
+        label = dict(
+            self._fields["payroll_cancel_answer"]._description_selection(self.env)
+        )[answer]
+        if note:
+            return self.env._(
+                "Order cancelled. Sent to the bank: %(answer)s. Note: %(note)s",
+                answer=label,
+                note=note,
+            )
+        return self.env._(
+            "Order cancelled. Sent to the bank: %(answer)s.", answer=label
+        )
+
+    def _payroll_hold_lines(self):
+        """R24: each line's amount is held on its net-pay item, except lines
+        whose payment the bank rejected (R26)."""
+        values = []
+        for line in self.payment_line_ids:
+            if any(line.payment_ids.mapped("payroll_rejected")):
+                continue
+            values.append(
+                {
+                    "move_line_id": line.move_line_id.id,
+                    "payslip_id": line.payroll_payslip_id.id,
+                    "order_id": self.id,
+                    "payment_line_id": line.id,
+                    "partner_bank_id": line.partner_bank_id.id,
+                    "company_id": self.company_id.id,
+                    "currency_id": line.currency_id.id,
+                    "amount": line.amount_currency,
+                }
+            )
+        self.env["payroll.payment.hold"].sudo().create(values)
 
     def cancel2draft(self):
         payroll, supplier = self._payroll_split()
@@ -167,8 +353,20 @@ class AccountPaymentOrder(models.Model):
             super(AccountPaymentOrder, supplier).cancel2draft()
         if payroll:
             payroll._payroll_require(PAYROLL_GROUPS)
+            # R19, R25: the lines become live again; their amounts must still
+            # be available (not held because the file may have been paid).
+            lines = payroll.sudo().payment_line_ids
+            lines.move_line_id._payroll_lock()
+            lines.move_line_id._payroll_check_commitment(extra_lines=lines)
             payroll.sudo().write(
-                {"payroll_confirm_uid": False, "payroll_confirm_date": False}
+                {
+                    "payroll_confirm_uid": False,
+                    "payroll_confirm_date": False,
+                    "payroll_cancel_answer": False,
+                    "payroll_cancel_note": False,
+                    "payroll_cancel_uid": False,
+                    "payroll_cancel_date": False,
+                }
             )
             super(AccountPaymentOrder, payroll.sudo()).cancel2draft()
         return True

@@ -4,3 +4,9 @@ access_payment_order_payroll,account.payment.order payroll user,account_payment_
 access_payment_line_payroll,account.payment.line payroll user,account_payment_batch_oca.model_account_payment_line,payroll.group_payroll_user,1,1,1,1
 access_payment_lot_payroll,account.payment.lot payroll user,account_payment_batch_oca.model_account_payment_lot,payroll.group_payroll_user,1,0,0,0
 access_account_payment_payroll,account.payment payroll user,account.model_account_payment,payroll.group_payroll_user,1,0,0,0
+access_payroll_payment_hold,payroll.payment.hold payroll user,model_payroll_payment_hold,payroll.group_payroll_user,1,0,0,0
+access_payroll_payment_file,payroll.payment.file payroll user,model_payroll_payment_file,payroll.group_payroll_user,1,0,0,0
+access_payroll_order_cancel,payroll.order.cancel payroll user,model_payroll_order_cancel,payroll.group_payroll_user,1,1,1,1
+access_payroll_order_generate,payroll.order.generate payroll user,model_payroll_order_generate,payroll.group_payroll_user,1,1,1,1
+access_payroll_hold_resolve,payroll.hold.resolve payroll manager,model_payroll_hold_resolve,payroll.group_payroll_manager,1,1,1,1
+access_payroll_payment_reject,payroll.payment.reject payroll user,model_payroll_payment_reject,payroll.group_payroll_user,1,1,1,1

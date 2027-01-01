@@ -87,7 +87,7 @@
                         groups="payroll.group_payroll_user"
                     />
                     <button
-                        name="open2generated"
+                        name="action_payroll_generate"
                         type="object"
                         string="Generate the file"
                         class="oe_highlight"
@@ -110,7 +110,7 @@
                         groups="payroll.group_payroll_user"
                     />
                     <button
-                        name="action_cancel"
+                        name="action_payroll_cancel"
                         type="object"
                         string="Cancel"
                         invisible="state == 'cancel'"
@@ -170,6 +170,16 @@
                             <field name="date_uploaded" />
                         </group>
                     </group>
+                    <group
+                        name="cancellation"
+                        string="Cancellation"
+                        invisible="not payroll_cancel_answer"
+                    >
+                        <field name="payroll_cancel_answer" />
+                        <field name="payroll_cancel_note" />
+                        <field name="payroll_cancel_uid" />
+                        <field name="payroll_cancel_date" />
+                    </group>
                     <notebook>
                         <page
                             name="lines"
@@ -207,6 +217,69 @@
                                     <field name="currency_id" column_invisible="1" />
                                     <field name="amount" sum="1" />
                                     <field name="state" />
+                                    <field name="payroll_rejected" optional="show" />
+                                    <field name="payroll_reject_reason" optional="hide" />
+                                    <button
+                                        name="action_payroll_open_reject"
+                                        type="object"
+                                        string="Payment rejected by the bank"
+                                        icon="fa-ban"
+                                        invisible="payroll_rejected or state not in ('in_process', 'paid') or parent.state != 'uploaded'"
+                                    />
+                                </list>
+                            </field>
+                        </page>
+                        <page
+                            name="holds"
+                            string="Held amounts"
+                            invisible="not payroll_hold_ids"
+                            groups="payroll.group_payroll_user"
+                        >
+                            <field name="payroll_hold_ids" readonly="1">
+                                <list>
+                                    <field name="payslip_id" />
+                                    <field name="employee_id" />
+                                    <field name="partner_bank_id" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="amount" sum="1" />
+                                    <field name="state" />
+                                    <field name="reason" optional="show" />
+                                    <field name="resolve_uid" optional="show" />
+                                    <field name="resolve_date" optional="show" />
+                                    <button
+                                        name="action_open_release"
+                                        type="object"
+                                        string="Release"
+                                        invisible="state != 'held'"
+                                        groups="payroll.group_payroll_manager"
+                                    />
+                                    <button
+                                        name="action_open_confirm_paid"
+                                        type="object"
+                                        string="Confirm paid"
+                                        invisible="state != 'held'"
+                                        groups="payroll.group_payroll_manager"
+                                    />
+                                </list>
+                            </field>
+                        </page>
+                        <page
+                            name="files"
+                            string="Files generated"
+                            invisible="not payroll_file_ids"
+                            groups="payroll.group_payroll_user"
+                        >
+                            <field name="payroll_file_ids" readonly="1">
+                                <list>
+                                    <field name="sequence" />
+                                    <field name="date" />
+                                    <field name="user_id" />
+                                    <field name="payment_count" />
+                                    <field name="currency_id" column_invisible="1" />
+                                    <field name="total" />
+                                    <field name="size" optional="hide" />
+                                    <field name="sha256" optional="show" />
+                                    <field name="cancel_answer" />
                                 </list>
                             </field>
                         </page>
@@ -238,6 +311,71 @@
         sequence="46"
         groups="payroll.group_payroll_user"
     />
+    <record id="payroll_payment_hold_view_list" model="ir.ui.view">
+        <field name="name">payroll.payment.hold.list</field>
+        <field name="model">payroll.payment.hold</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="payslip_id" />
+                <field name="employee_id" />
+                <field name="order_id" />
+                <field name="partner_bank_id" />
+                <field name="currency_id" column_invisible="1" />
+                <field name="amount" sum="1" />
+                <field name="state" />
+                <field name="reason" optional="show" />
+                <field name="resolve_uid" optional="show" />
+                <field name="resolve_date" optional="show" />
+                <button
+                    name="action_open_release"
+                    type="object"
+                    string="Release"
+                    invisible="state != 'held'"
+                    groups="payroll.group_payroll_manager"
+                />
+                <button
+                    name="action_open_confirm_paid"
+                    type="object"
+                    string="Confirm paid"
+                    invisible="state != 'held'"
+                    groups="payroll.group_payroll_manager"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="payroll_payment_hold_view_search" model="ir.ui.view">
+        <field name="name">payroll.payment.hold.search</field>
+        <field name="model">payroll.payment.hold</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id" />
+                <field name="payslip_id" />
+                <field name="order_id" />
+                <filter
+                    name="held"
+                    string="To resolve"
+                    domain="[('state', '=', 'held')]"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record id="action_payroll_payment_hold" model="ir.actions.act_window">
+        <field name="name">Held amounts</field>
+        <field name="res_model">payroll.payment.hold</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'search_default_held': 1}</field>
+    </record>
+
+    <menuitem
+        id="menu_payroll_payment_holds"
+        name="Held amounts"
+        parent="menu_payroll_payment_root"
+        action="action_payroll_payment_hold"
+        sequence="20"
+    />
+
     <menuitem
         id="menu_payroll_payment_orders"
         name="Payroll payments"

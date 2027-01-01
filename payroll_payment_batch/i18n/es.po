@@ -57,6 +57,24 @@ msgid "Add to order"
 msgstr "Agregar a la orden"
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__amount
+msgid "Amount"
+msgstr "Monto"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__cancel_answer
+msgid "Answer at cancellation"
+msgstr "Respuesta al cancelar"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_hold_resolve_view_form
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_order_cancel_view_form
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_order_generate_view_form
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_reject_view_form
+msgid "Back"
+msgstr "Volver"
+
+#. module: payroll_payment_batch
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
 msgid "Back to draft"
 msgstr "Volver a borrador"
@@ -77,6 +95,47 @@ msgid "Cancel"
 msgstr "Cancelar"
 
 #. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_payroll_order_cancel
+msgid "Cancel a payroll order after its file"
+msgstr "Cancelar una orden de nómina después del archivo"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_order_cancel_view_form
+msgid "Cancel the order"
+msgstr "Cancelar la orden"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Cancel the payroll order"
+msgstr "Cancelar la orden de nómina"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Cancellation"
+msgstr "Cancelación"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_cancel_note
+msgid "Cancellation note"
+msgstr "Nota de cancelación"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_cancel_uid
+msgid "Cancelled by"
+msgstr "Cancelada por"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_cancel_date
+msgid "Cancelled on"
+msgstr "Cancelada el"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_order_generate_view_form
+msgid "Check that the bank did not execute an earlier file"
+msgstr "Compruebe que el banco no ejecutó un archivo anterior"
+
+#. module: payroll_payment_batch
 #. odoo-python
 #: code:addons/payroll_payment_batch/wizards/payroll_pay_bank.py:0
 msgid "Choose the payment method and the execution date."
@@ -94,13 +153,22 @@ msgstr "Empresas"
 
 #. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__company_id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__company_id
 msgid "Company"
 msgstr "Empresa"
 
 #. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_hold_resolve_view_form
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
 msgid "Confirm"
 msgstr "Confirmar"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_hold_resolve__resolution__paid
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_hold_view_list
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Confirm paid"
+msgstr "Confirmar pagado"
 
 #. module: payroll_payment_batch
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_search
@@ -118,7 +186,18 @@ msgid "Confirmed on"
 msgstr "Confirmada el"
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_payment_hold__state__paid
+msgid "Confirmed paid"
+msgstr "Pagado (confirmado)"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__create_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__create_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__create_uid
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__create_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__create_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__create_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_reject__create_uid
 msgid "Created by"
 msgstr "Creado por"
 
@@ -133,9 +212,21 @@ msgstr ""
 " la orden y no cambia."
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__create_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__create_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__create_date
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__create_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__create_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__create_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_reject__create_date
 msgid "Created on"
 msgstr "Creado el"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__currency_id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__currency_id
+msgid "Currency"
+msgstr "Moneda"
 
 #. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__date_warning
@@ -150,6 +241,7 @@ msgstr "Descripción"
 #. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_move_line__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_partial_reconcile__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line_create__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__display_name
@@ -157,7 +249,13 @@ msgstr "Descripción"
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_salary_rule__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__display_name
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_reject__display_name
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_res_company__display_name
 msgid "Display Name"
 msgstr "Nombre mostrado"
@@ -171,6 +269,11 @@ msgstr "Hecho"
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_search
 msgid "Draft"
 msgstr "Borrador"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__employee_id
+msgid "Employee"
+msgstr "Empleado"
 
 #. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__date
@@ -194,19 +297,99 @@ msgid "File Uploaded"
 msgstr "Archivo cargado"
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_file_ids
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Files generated"
+msgstr "Archivos generados"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__file_ids
+msgid "Files generated before"
+msgstr "Archivos generados antes"
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_pay_bank__state__form
 msgid "Form"
 msgstr "Formulario"
 
 #. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_payroll_order_generate
+msgid "Generate a payroll order's file again"
+msgstr "Generar de nuevo el archivo de una orden de nómina"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_order_generate_view_form
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
 msgid "Generate the file"
 msgstr "Generar el archivo"
 
 #. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Generate the file again"
+msgstr "Generar el archivo de nuevo"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__user_id
+msgid "Generated by"
+msgstr "Generado por"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__date
+msgid "Generated on"
+msgstr "Generado el"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment.py:0
+msgid "Give the reason for the rejection."
+msgstr "Indique el motivo del rechazo."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/payroll_payment_hold.py:0
+msgid "Give the reason for this decision."
+msgstr "Indique el motivo de esta decisión."
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip__net_pay_held
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_payment_hold__state__held
 msgid "Held"
 msgstr "Retenido"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment__payroll_hold_id
+msgid "Held amount confirmed paid"
+msgstr "Monto retenido confirmado como pagado"
+
+#. module: payroll_payment_batch
+#: model:ir.actions.act_window,name:payroll_payment_batch.action_payroll_payment_hold
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_hold_ids
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__hold_ids
+#: model:ir.ui.menu,name:payroll_payment_batch.menu_payroll_payment_holds
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Held amounts"
+msgstr "Montos retenidos"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/payroll_payment_hold.py:0
+msgid ""
+"Held payment of payslip %(number)s (%(employee)s) confirmed paid by "
+"%(user)s: %(reason)s"
+msgstr ""
+"Pago retenido de la nómina %(number)s (%(employee)s) confirmado como pagado "
+"por %(user)s: %(reason)s"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/payroll_payment_hold.py:0
+msgid ""
+"Held payment of payslip %(number)s (%(employee)s) released by %(user)s: "
+"%(reason)s"
+msgstr ""
+"Pago retenido de la nómina %(number)s (%(employee)s) liberado por %(user)s: "
+"%(reason)s"
 
 #. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_held_count
@@ -219,8 +402,21 @@ msgid "Held payslips amount"
 msgstr "Total retenidas"
 
 #. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_payroll_payment_hold
+msgid "Held salary payment"
+msgstr "Pago de salario retenido"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__account_payment_order__payroll_cancel_answer__unknown
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_order_cancel__answer__unknown
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_payment_file__cancel_answer__unknown
+msgid "I don't know"
+msgstr "No lo sé"
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_move_line__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_partial_reconcile__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line_create__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__id
@@ -228,7 +424,13 @@ msgstr "Total retenidas"
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_salary_rule__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_reject__id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_res_company__id
 msgid "ID"
 msgstr "ID"
@@ -239,12 +441,24 @@ msgid "Journal Item"
 msgstr "Apunte contable"
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__write_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__write_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__write_uid
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__write_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__write_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__write_uid
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_reject__write_uid
 msgid "Last Updated by"
 msgstr "Última actualización por"
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__write_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__write_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__write_date
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__write_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__write_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__write_date
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_reject__write_date
 msgid "Last Updated on"
 msgstr "Última actualización el"
 
@@ -252,6 +466,11 @@ msgstr "Última actualización el"
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
 msgid "Lines"
 msgstr "Líneas"
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_reject_view_form
+msgid "Mark as rejected"
+msgstr "Marcar como rechazado"
 
 #. module: payroll_payment_batch
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
@@ -276,6 +495,11 @@ msgid "Net pay to the employee"
 msgstr "Neto a pagar al empleado"
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__move_line_id
+msgid "Net-pay item"
+msgstr "Partida de neto a pagar"
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip__net_pay_item_ids
 msgid "Net-pay items"
 msgstr "Partidas de neto a pagar"
@@ -287,9 +511,31 @@ msgid "No payslip was added to the order:"
 msgstr "No se agregó ninguna nómina a la orden:"
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__account_payment_order__payroll_cancel_answer__not_sent
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_order_cancel__answer__not_sent
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_payment_file__cancel_answer__not_sent
+msgid "Not sent"
+msgstr "No se envió"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__note
+msgid "Note"
+msgstr "Nota"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__sequence
+msgid "Number"
+msgstr "Número"
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_employee_count
 msgid "Number of employees"
 msgstr "Número de empleados"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__payment_count
+msgid "Number of payments"
+msgstr "Número de pagos"
 
 #. module: payroll_payment_batch
 #. odoo-python
@@ -303,6 +549,39 @@ msgstr ""
 
 #. module: payroll_payment_batch
 #. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid ""
+"Only a payroll manager can cancel a payroll order already uploaded to the "
+"bank."
+msgstr ""
+"Solo un gerente de nómina puede cancelar una orden de nómina ya cargada en "
+"el banco."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/payroll_payment_hold.py:0
+msgid "Only a payroll manager can resolve a held amount."
+msgstr "Solo un gerente de nómina puede resolver un monto retenido."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Only a payroll order with a generated file needs an answer."
+msgstr ""
+"Solo una orden de nómina con el archivo generado necesita esta respuesta."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment.py:0
+msgid ""
+"Only a posted payment of an uploaded payroll order can be marked as rejected"
+" by the bank."
+msgstr ""
+"Solo un pago registrado de una orden de nómina cargada en el banco puede "
+"marcarse como rechazado por el banco."
+
+#. module: payroll_payment_batch
+#. odoo-python
 #: code:addons/payroll_payment_batch/models/account_payment_line.py:0
 msgid "Only payroll users can change payroll orders."
 msgstr "Solo los usuarios de nómina pueden cambiar órdenes de nómina."
@@ -312,6 +591,13 @@ msgstr "Solo los usuarios de nómina pueden cambiar órdenes de nómina."
 #: code:addons/payroll_payment_batch/models/account_payment_order.py:0
 msgid "Only payroll users can create payroll orders."
 msgstr "Solo los usuarios de nómina pueden crear órdenes de nómina."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment.py:0
+msgid "Only payroll users can mark a salary payment rejected."
+msgstr ""
+"Solo los usuarios de nómina pueden marcar un pago de salario como rechazado."
 
 #. module: payroll_payment_batch
 #. odoo-python
@@ -334,9 +620,35 @@ msgstr ""
 "las nóminas."
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__order_id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_generate__order_id
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__result_order_id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__order_id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__order_id
 msgid "Order"
 msgstr "Orden"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Order cancelled. Sent to the bank: %(answer)s."
+msgstr "Orden cancelada. ¿Se envió al banco? %(answer)s."
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Order cancelled. Sent to the bank: %(answer)s. Note: %(note)s"
+msgstr "Orden cancelada. ¿Se envió al banco? %(answer)s. Nota: %(note)s"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__payment_line_id
+msgid "Order line"
+msgstr "Línea de la orden"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip__net_pay_owed
+msgid "Owed after a correction"
+msgstr "Debe por una corrección"
 
 #. module: payroll_payment_batch
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.hr_payslip_view_form
@@ -394,6 +706,8 @@ msgid "Pay salaries by bank"
 msgstr "Pagar salarios por banco"
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__payment_id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_reject__payment_id
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.hr_payslip_run_view_form
 msgid "Payment"
 msgstr "Pago"
@@ -414,11 +728,29 @@ msgid "Payment method"
 msgstr "Método de pago"
 
 #. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment.py:0
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Payment rejected by the bank"
+msgstr "Pago rechazado por el banco"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment.py:0
+msgid ""
+"Payment rejected by the bank: %(employees)s, account %(account)s. Reason: "
+"%(reason)s"
+msgstr ""
+"Pago rechazado por el banco: %(employees)s, cuenta %(account)s. Motivo: "
+"%(reason)s"
+
+#. module: payroll_payment_batch
 #: model:ir.model,name:payroll_payment_batch.model_account_payment_order
 msgid "Payment/Debit Order"
 msgstr "Orden de pago o de débito"
 
 #. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_account_payment
 #: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
 msgid "Payments"
 msgstr "Pagos"
@@ -443,6 +775,11 @@ msgid "Payroll adjustment %(period)s"
 msgstr "Ajuste nómina %(period)s"
 
 #. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_payroll_payment_file
+msgid "Payroll payment file record"
+msgstr "Registro de archivo de pagos de nómina"
+
+#. module: payroll_payment_batch
 #: model:ir.actions.act_window,name:payroll_payment_batch.action_payroll_payment_order
 #: model:ir.ui.menu,name:payroll_payment_batch.menu_payroll_payment_orders
 #: model:ir.ui.menu,name:payroll_payment_batch.menu_payroll_payment_root
@@ -452,6 +789,7 @@ msgstr "Pagos de nómina"
 #. module: payroll_payment_batch
 #: model:ir.model,name:payroll_payment_batch.model_hr_payslip
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_line__payroll_payslip_id
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__payslip_id
 msgid "Payslip"
 msgstr "Nómina"
 
@@ -515,9 +853,103 @@ msgid "Pending payment"
 msgstr "Pendiente de pago"
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__reason
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__reason
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_reject__reason
+msgid "Reason"
+msgstr "Motivo"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment__payroll_rejected
+msgid "Rejected by the bank"
+msgstr "Rechazado por el banco"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment__payroll_reject_uid
+msgid "Rejection marked by"
+msgstr "Rechazo marcado por"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment__payroll_reject_date
+msgid "Rejection marked on"
+msgstr "Rechazo marcado el"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment__payroll_reject_reason
+msgid "Rejection reason"
+msgstr "Motivo del rechazo"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_hold_resolve__resolution__release
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_hold_view_list
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_order_view_form
+msgid "Release"
+msgstr "Liberar"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_payment_hold__state__released
+msgid "Released"
+msgstr "Liberado"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_hold_resolve__resolution
+msgid "Resolution"
+msgstr "Decisión"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/payroll_payment_hold.py:0
+msgid "Resolve held amounts"
+msgstr "Resolver montos retenidos"
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_payroll_hold_resolve
+msgid "Resolve held salary payments"
+msgstr "Resolver pagos de salario retenidos"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__resolve_uid
+msgid "Resolved by"
+msgstr "Resuelto por"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__resolve_date
+msgid "Resolved on"
+msgstr "Resuelto el"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__sha256
+msgid "SHA-256"
+msgstr "SHA-256"
+
+#. module: payroll_payment_batch
 #: model:ir.model,name:payroll_payment_batch.model_hr_salary_rule
 msgid "Salary Rule"
 msgstr "Regla salarial"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__partner_bank_id
+msgid "Salary account"
+msgstr "Cuenta de salario"
+
+#. module: payroll_payment_batch
+#: model:ir.model,name:payroll_payment_batch.model_payroll_payment_reject
+msgid "Salary payment rejected by the bank"
+msgstr "Pago de salario rechazado por el banco"
+
+#. module: payroll_payment_batch
+#. odoo-python
+#: code:addons/payroll_payment_batch/models/account_payment_order.py:0
+msgid "Say what happened to the file at the bank before cancelling the order."
+msgstr ""
+"Indique qué pasó con el archivo en el banco antes de cancelar la orden."
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__account_payment_order__payroll_cancel_answer__sent
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_order_cancel__answer__sent
+#: model:ir.model.fields.selection,name:payroll_payment_batch.selection__payroll_payment_file__cancel_answer__sent
+msgid "Sent"
+msgstr "Sí se envió"
 
 #. module: payroll_payment_batch
 #: model:ir.model.fields,help:payroll_payment_batch.field_account_move_line__payroll_payslip_id
@@ -529,7 +961,13 @@ msgstr ""
 " empleado."
 
 #. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__size
+msgid "Size (bytes)"
+msgstr "Tamaño (bytes)"
+
+#. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_pay_bank__state
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_hold__state
 msgid "State"
 msgstr "Estado"
 
@@ -625,6 +1063,12 @@ msgstr ""
 
 #. module: payroll_payment_batch
 #. odoo-python
+#: code:addons/payroll_payment_batch/models/payroll_payment_hold.py:0
+msgid "This held amount has already been resolved."
+msgstr "Este monto retenido ya se resolvió."
+
+#. module: payroll_payment_batch
+#. odoo-python
 #: code:addons/payroll_payment_batch/wizards/account_payment_register.py:0
 msgid ""
 "This net pay is in payroll payment order %(order)s. Pay it from that order "
@@ -632,6 +1076,16 @@ msgid ""
 msgstr ""
 "Este neto está en la orden de pago de nómina %(order)s. Páguelo desde esa "
 "orden o quítelo de ella antes de registrar otro pago."
+
+#. module: payroll_payment_batch
+#: model_terms:ir.ui.view,arch_db:payroll_payment_batch.payroll_payment_hold_view_search
+msgid "To resolve"
+msgstr "Por resolver"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_payment_file__total
+msgid "Total"
+msgstr "Total"
 
 #. module: payroll_payment_batch
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_unpaid_count
@@ -642,6 +1096,21 @@ msgstr "Sin pagar"
 #: model:ir.model.fields,field_description:payroll_payment_batch.field_hr_payslip_run__payment_unpaid_total
 msgid "Unpaid payslips amount"
 msgstr "Total sin pagar"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_account_payment_order__payroll_cancel_answer
+#: model:ir.model.fields,field_description:payroll_payment_batch.field_payroll_order_cancel__answer
+msgid "Was the file or order sent to the bank?"
+msgstr "¿Se envió el archivo o la orden al banco?"
+
+#. module: payroll_payment_batch
+#: model:ir.model.fields,help:payroll_payment_batch.field_hr_payslip__net_pay_owed
+msgid ""
+"What the employee owes because a correction lowered a net pay that had "
+"already been paid. It is neither paid nor deducted automatically."
+msgstr ""
+"Lo que el empleado debe porque una corrección bajó un neto que ya se había "
+"pagado. No se paga ni se descuenta automáticamente."
 
 #. module: payroll_payment_batch
 #. odoo-python

@@ -61,3 +61,28 @@ class TestSpanish(PayrollPaymentCommon):
         ]
         self.assertIn("Pagar por banco", arch)
         self.assertIn('string="Pago"', arch)
+
+    def test_step2_labels(self):
+        """Cancellation, held amounts and rejection (Appendix A)."""
+        order = "account.payment.order"
+        self.assertEqual(
+            self.label(order, "payroll_cancel_answer"),
+            "¿Se envió el archivo o la orden al banco?",
+        )
+        answers = dict(
+            self.env[order]
+            ._fields["payroll_cancel_answer"]
+            ._description_selection(self.env)
+        )
+        self.assertEqual(
+            answers,
+            {"not_sent": "No se envió", "sent": "Sí se envió", "unknown": "No lo sé"},
+        )
+        self.assertEqual(self.label("payroll.order.cancel", "note"), "Nota")
+        form = self.env[order].get_views(
+            [(self.env.ref(f"{MODULE}.payroll_payment_order_view_form").id, "form")]
+        )["views"]["form"]["arch"]
+        self.assertIn('string="Liberar"', form)
+        self.assertIn('string="Confirmar pagado"', form)
+        self.assertIn('string="Pago rechazado por el banco"', form)
+        self.assertEqual(self.label("payroll.hold.resolve", "reason"), "Motivo")

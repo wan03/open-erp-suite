@@ -18,6 +18,7 @@
         "security/ir.model.access.csv",
         "security/security.xml",
         "wizards/payroll_pay_bank_views.xml",
+        "wizards/payroll_order_views.xml",
         "views/payroll_views.xml",
         "views/payment_order_views.xml",
     ],

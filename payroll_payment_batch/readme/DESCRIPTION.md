@@ -13,3 +13,13 @@ company can show later that it was paid.
   be neither refunded, cancelled nor paid another way.
 - The pay run shows how many payslips are paid, partly paid, in orders, held and not
   paid.
+- When a payslip is corrected (refunded and confirmed again), the refund is offset
+  against the original and then against the corrected payslip, so the employee is
+  paid the difference only. Money an employee owes after a correction is shown, not
+  recovered automatically.
+- Cancelling an order after its file was generated asks whether the file reached the
+  bank. If it did, or nobody knows, each line's amount is held until a payroll manager
+  releases it or confirms it paid, with a reason.
+- Every file generated is recorded (number, checksum, size, count, total, user,
+  moment); generating again shows the earlier ones.
+- A payment the bank rejected can be marked as such; its net pay becomes payable again.

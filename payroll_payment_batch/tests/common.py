@@ -509,6 +509,22 @@ class PayrollPaymentCommon(AccountTestInvoicingCommon):
         cls._generate(order)
         cls._upload(order)
 
+    def _register(self, slip, amount):
+        """A payment registered by hand from the journal items (Community)."""
+        item = slip._net_pay_item()
+        return (
+            self.env["account.payment.register"]
+            .with_context(active_model="account.move.line", active_ids=item.ids)
+            .create(
+                {
+                    "amount": amount,
+                    "payment_date": D(2026, 3, 30),
+                    "journal_id": self.bank_journal.id,
+                }
+            )
+            ._create_payments()
+        )
+
     # Reading
 
     def lines_table(self, order):
