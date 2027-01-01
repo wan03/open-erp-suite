@@ -42,7 +42,6 @@ function backToKanban() {
 }
 
 const SHARE_MANAGER = `${FORM} button[name=action_publish_manager_feedback]`;
-const SHARE_EMPLOYEE = `${FORM} button[name=action_publish_employee_feedback]`;
 
 /* R2, R3: a manager sees their people's appraisals only, writes feedback,
  * shares it, closes the appraisal and asks another employee for an appraisal
