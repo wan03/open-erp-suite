@@ -213,6 +213,29 @@ class TestPayout(DoVacationCase):
         payout = self.rosa.l10n_do_vacation_payout(D(2026, 9, 30))
         self.assertEqual((payout.credit, payout.days), (5, 16))
 
+    def test_r62_vacation_after_the_end(self):
+        """R62: the days of a vacation approved for after T and not paid are
+        paid out (it will never be taken); once its pay is confirmed, they are
+        not paid again."""
+        self.Employee.l10n_do_create_vacation_allocations(D(2026, 3, 1))
+        leave = self.vacation(self.rosa, D(2026, 10, 5), D(2026, 10, 9))
+        payout = self.rosa.l10n_do_vacation_payout(D(2026, 9, 30))
+        self.assertEqual((payout.remaining, payout.days), (14, 21))
+        self.assertEqual(float(payout.amount), 58161.98)
+        self.pay(leave, D(2026, 9, 25)).action_payslip_done()
+        payout = self.rosa.l10n_do_vacation_payout(D(2026, 9, 30))
+        self.assertEqual((payout.remaining, payout.days), (9, 16))
+
+    def test_r83_account(self):
+        """R83, Appendix B: the vacation payout debits 61010400, as the
+        vacation pay does, once the company's accounts are mapped (as a
+        confirmation maps them)."""
+        self.company._l10n_do_payroll_map_accounts()
+        nod = self.env.ref("l10n_do_payroll_vacation.rule_do_vac_nod")
+        nod = nod.with_company(self.company)
+        self.assertEqual(nod.account_debit.code, "61010400")
+        self.assertFalse(nod.account_credit)
+
     def test_r62_flags(self):
         """R62, Appendix B: DO_VAC_NOD has the flags of DO_VAC except that it
         is not ordinary salary."""

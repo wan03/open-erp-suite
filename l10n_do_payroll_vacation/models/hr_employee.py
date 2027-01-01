@@ -168,12 +168,40 @@ class HrEmployee(models.Model):
         taken = sum((dec(leave.number_of_days) for leave in leaves), ZERO)
         return acquired - taken
 
+    def _l10n_do_vacation_unpaid_after(self, day):
+        """R62: the days after ``day`` (T) of the vacations approved or
+        requested and not paid by a payslip. The balance counts them as
+        taken, but the employee will not take them once employment ends, so
+        the payout pays them. Days a payslip pays (confirmed or not) stay
+        out: the payout does not pay them a second time."""
+        self.ensure_one()
+        leaves = (
+            self.env["hr.leave"]
+            .sudo()
+            .search(
+                [
+                    ("employee_id", "=", self.id),
+                    ("holiday_status_id.l10n_do_vacation", "=", True),
+                    ("state", "in", ("confirm", "validate1", "validate")),
+                    ("request_date_to", ">", day),
+                ]
+            )
+        )
+        return sum(
+            (
+                leave.l10n_do_vacation_days(day + relativedelta(days=1))
+                for leave in leaves
+                if not leave._l10n_do_payment_counts()
+            ),
+            ZERO,
+        )
+
     def _l10n_do_vacation_credit(self, exclude=None):
         """Vacation days paid and not taken (issue #344): over the vacations
         whose pay is confirmed, the days paid less the days the vacation still
         takes (none once refused or cancelled), less the days that vacations
         still being paid take from these. Never below zero."""
-        # TODO: question 1 on the issue: the days are used by the next vacation
+        # Issue #344, question 1 (as built): the days are used by the next vacation
         # pay and the payout, not deducted from the salary.
         self.ensure_one()
         leaves = (
@@ -204,7 +232,7 @@ class HrEmployee(models.Model):
         """R58: whether the employee had ordinary pay other than the wage from
         ``date_from`` to ``date_to``: an ordinary line other than the salary on
         a confirmed payslip, or a month of salary history above the wage."""
-        # TODO: question 5 on the issue: this test of variable pay is ours.
+        # Issue #344, question 5 (as built): this test of variable pay is ours.
         self.ensure_one()
         Payslip = self.env["hr.payslip"]
         slips = Payslip._l10n_do_confirmed_payslips(self, date_from, date_to)
@@ -314,7 +342,11 @@ class HrEmployee(models.Model):
         own = collector is None
         collector = Collector() if own else collector
         employee = self.sudo()
-        remaining = max(employee.l10n_do_vacation_balance(date_to), ZERO)
+        remaining = max(
+            employee.l10n_do_vacation_balance(date_to)
+            + employee._l10n_do_vacation_unpaid_after(date_to),
+            ZERO,
+        )
         proportional = ZERO
         version = employee.l10n_do_version_on(date_to)
         if version:

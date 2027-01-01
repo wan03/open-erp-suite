@@ -24,9 +24,13 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.misc import format_date
 
+from .computation import DEADLINE_DAYS
+from .tss_change import EXIT
+
 # R72, in the order of the Labour Code: each reason by the first article of the
 # Code that table R72 cites for it (see REASON_ARTICLES).
-# TODO: question 1 of issue #345 (this order or the order of table R72).
+# Issue #345, question 1 (as built): the order of the Labour Code,
+# not that of table R72.
 REASONS = [
     ("mutuo_consentimiento", "Mutual consent"),
     ("fin_contrato", "End of a contract for a fixed time or for a work"),
@@ -57,14 +61,9 @@ REASON_ARTICLES = {
     "dimision_justificada": 101,
 }
 
-# TODO: question 2 of issue #345 (the spec describes ordinals 2 and 5 only).
-ART82_ORDINALS = [
-    ("1", "Ordinal 1"),
-    ("2", "Ordinal 2 (death of the worker)"),
-    ("3", "Ordinal 3"),
-    ("4", "Ordinal 4"),
-    ("5", "Ordinal 5 (closure or reduction of staff)"),
-]
+# Issue #345, question 2: the ordinals are shown by their number only; a spec
+# session adds their descriptions.
+ART82_ORDINALS = [(str(number), f"Ordinal {number}") for number in range(1, 6)]
 
 YES_NO = [("si", "Yes"), ("no", "No")]
 
@@ -198,6 +197,53 @@ class L10nDoPayrollTermination(models.Model):
         copy=False,
         tracking=True,
     )
+    payslip_ids = fields.One2many(
+        "hr.payslip",
+        "l10n_do_termination_id",
+        string="Payslips",
+        readonly=True,
+        help="The settlements made for the termination, and the complements "
+        "of late days.",
+    )
+    settlement_id = fields.Many2one(
+        "hr.payslip",
+        compute="_compute_settlement",
+        help="The settlement in force: not cancelled and not reversed.",
+    )
+    settlement_net = fields.Float(
+        string="Net pay of the settlement",
+        digits="Payroll",
+        compute="_compute_settlement",
+    )
+    late_complement_ids = fields.Many2many(
+        "hr.payslip",
+        string="Complements of late days",
+        compute="_compute_settlement",
+    )
+    pay_deadline = fields.Date(
+        string="Payment deadline",
+        compute="_compute_pay_deadline",
+        help="The termination date plus ten days (CT art. 86).",
+    )
+    date_paid = fields.Date(
+        string="Net pay paid on",
+        readonly=True,
+        copy=False,
+        help="The date of the payment reconciled with the net pay of the "
+        "settlement.",
+    )
+    late_days_further = fields.Integer(
+        string="Further late days",
+        compute="_compute_late_days_further",
+        help="Days between the date the settlement used and the payment, "
+        "not paid yet (CT art. 86).",
+    )
+    tss_change_ids = fields.One2many(
+        "l10n_do.payroll.tss.change",
+        "termination_id",
+        string="TSS changes",
+        readonly=True,
+    )
     warning_text = fields.Text(
         string="Warnings",
         compute="_compute_messages",
@@ -232,6 +278,54 @@ class L10nDoPayrollTermination(models.Model):
                 record.notice_days_given = max(days, 0)
             else:
                 record.notice_days_given = 0
+
+    @api.depends(
+        "payslip_ids.state",
+        "payslip_ids.l10n_do_reversed",
+        "payslip_ids.line_ids.total",
+    )
+    def _compute_settlement(self):
+        for record in self:
+            active = record.payslip_ids.filtered(lambda p: p._l10n_do_counts())
+            settlement = active.filtered(lambda p: p._l10n_do_is_settlement())
+            record.settlement_id = settlement.sorted("id")[-1:]
+            record.settlement_net = sum(
+                record.settlement_id.line_ids.filtered(
+                    lambda x: x.code == "DO_NETO"
+                ).mapped("total")
+            )
+            record.late_complement_ids = active - settlement
+
+    @api.depends("date_end")
+    def _compute_pay_deadline(self):
+        for record in self:
+            record.pay_deadline = record.date_end and record.date_end + timedelta(
+                days=DEADLINE_DAYS
+            )
+
+    @api.depends("date_paid", "settlement_id", "late_complement_ids")
+    def _compute_late_days_further(self):
+        """R76: the days from the date the settlement used (its pay date when
+        later than the deadline, else the deadline) to the day its net pay
+        was paid, less those the complements already pay. Only notice and
+        severance carry late days."""
+        for record in self:
+            record.late_days_further = record._l10n_do_late_days_further()
+
+    def _l10n_do_late_days_further(self):
+        self.ensure_one()
+        slip = self.settlement_id.sudo()
+        if not (slip and self.date_paid and slip.state == "done"):
+            return 0
+        carries = slip.line_ids.filtered(
+            lambda x: x.code in ("DO_PREAV", "DO_CES") and x.total
+        )
+        if not carries:
+            return 0
+        deadline = self.date_end + timedelta(days=DEADLINE_DAYS)
+        used = max(deadline, slip.l10n_do_pay_date or self.date_end)
+        paid = sum(self.late_complement_ids.sudo().mapped("l10n_do_late_days"))
+        return max((self.date_paid - used).days - paid, 0)
 
     @api.depends(
         "reason",
@@ -635,17 +729,36 @@ class L10nDoPayrollTermination(models.Model):
                     self.env._("Choose the reason of the termination.")
                 )
 
+    def _l10n_do_superseded(self):
+        """R71: a confirmed record whose settlement was reversed, and that has
+        no other, leaves room for a new record (another reason)."""
+        self.ensure_one()
+        return (
+            self.state == "confirmada"
+            and not self.settlement_id
+            and any(p.l10n_do_reversed for p in self.sudo().payslip_ids)
+        )
+
+    def _l10n_do_others_in_force(self):
+        """The other records of the same employee and termination date that are
+        not superseded."""
+        self.ensure_one()
+        return (
+            self.sudo()
+            .search(
+                [
+                    ("id", "!=", self.id),
+                    ("employee_id", "=", self.employee_id.id),
+                    ("date_end", "=", self.date_end),
+                ]
+            )
+            .filtered(lambda r: not r._l10n_do_superseded())
+        )
+
     @api.constrains("employee_id", "date_end")
     def _check_one_per_contract_end(self):
         for record in self:
-            other = self.search_count(
-                [
-                    ("id", "!=", record.id),
-                    ("employee_id", "=", record.employee_id.id),
-                    ("date_end", "=", record.date_end),
-                ],
-                limit=1,
-            )
+            other = record._l10n_do_others_in_force()
             if other:
                 raise ValidationError(
                     self.env._(
@@ -660,11 +773,230 @@ class L10nDoPayrollTermination(models.Model):
     # Actions -----------------------------------------------------------------------
 
     def action_confirm(self):
-        """R79: confirm after the checks; errors stop it, warnings do not."""
+        """R79: confirm after the checks; errors stop it, warnings do not.
+        R80: confirming makes the draft settlement and computes it; when its
+        computation stops (a decision without answer, a month without
+        ordinary salary: R10, R79 e), the confirmation stops with it."""
         for record in self.filtered(lambda r: r.state == "borrador"):
             record._l10n_do_raise_errors()
             record.state = "confirmada"
+            record._l10n_do_make_settlement()
         return True
+
+    # R80: the settlement ---------------------------------------------------------
+
+    def _l10n_do_journal(self, version):
+        self.ensure_one()
+        company = self.company_id
+        return (
+            company.l10n_do_payroll_journal_id
+            or (version and version.sudo().journal_id)
+            or self.env["account.journal"]
+            .sudo()
+            .search(
+                [("type", "=", "general"), ("company_id", "=", company.id)], limit=1
+            )
+        )
+
+    def _l10n_do_settlement_values(self):
+        """R80: a settlement from the start of the employee's current regular
+        period to T, paying the salary of those days (R9), paid on T unless
+        the officer changes its pay date."""
+        self.ensure_one()
+        employee = self.employee_id.sudo()
+        company = self.company_id.sudo()
+        end = self.date_end
+        Payslip = self.env["hr.payslip"]
+        start, _end, _share = Payslip.new(
+            {"employee_id": employee.id}
+        )._l10n_do_regular_period(end)
+        version = employee.l10n_do_version_on(end)
+        values = {
+            "name": self.env._(
+                "Settlement of %(employee)s", employee=employee.name
+            ),
+            "employee_id": employee.id,
+            "company_id": company.id,
+            "contract_id": version.id if version else False,
+            "struct_id": company.l10n_do_payroll_settlement_structure().id,
+            "l10n_do_payslip_kind": "settlement",
+            "date_from": start,
+            "date_to": end,
+            "l10n_do_pay_date": end,
+            "l10n_do_advance_date_from": start,
+            "l10n_do_advance_date_to": end,
+            "l10n_do_termination_id": self.id,
+        }
+        journal = self._l10n_do_journal(version)
+        if journal:
+            values["journal_id"] = journal.id
+        return values
+
+    def _l10n_do_make_settlement(self):
+        """The draft settlement of a confirmed record without one, computed."""
+        self.ensure_one()
+        if self.state != "confirmada":
+            raise UserError(
+                self.env._("A settlement is made for a confirmed termination.")
+            )
+        if self.settlement_id:
+            raise UserError(
+                self.env._(
+                    "The termination already has its settlement: %(number)s.",
+                    number=self.settlement_id._l10n_do_label(),
+                )
+            )
+        if self._l10n_do_others_in_force():
+            raise UserError(
+                self.env._(
+                    "%(employee)s has another termination on %(date)s.",
+                    employee=self.employee_id.name,
+                    date=self._l10n_do_day(self.date_end),
+                )
+            )
+        payslip = self.env["hr.payslip"].create(self._l10n_do_settlement_values())
+        payslip.compute_sheet()
+        return payslip
+
+    def action_create_settlement(self):
+        """ "Create settlement": again, after the last one was cancelled or
+        reversed, for the same reason."""
+        self.ensure_one()
+        return self._l10n_do_open(self._l10n_do_make_settlement())
+
+    def action_open_settlement(self):
+        self.ensure_one()
+        return self._l10n_do_open(self.settlement_id)
+
+    def _l10n_do_open(self, payslip):
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": "hr.payslip",
+            "res_id": payslip.id,
+            "view_mode": "form",
+            "views": [(False, "form")],
+            "target": "current",
+        }
+
+    def _l10n_do_sync_settlement(self):
+        """R70, R82: the record follows its settlement: "Liquidada" once it is
+        confirmed, "Pagada" once its net pay is reconciled, "Confirmada" again
+        when it is cancelled or reversed. A confirmed settlement ends the
+        employee's version on T and records the TSS exit; a reversed one
+        takes them back."""
+        for record in self.sudo().filtered(lambda r: r.state != "borrador"):
+            slip = record.settlement_id
+            date_paid = False
+            if slip and slip.state == "done":
+                date_paid = slip._l10n_do_net_paid_date() or False
+                state = "pagada" if date_paid else "liquidada"
+            else:
+                state = "confirmada"
+            values = {}
+            if record.state != state:
+                values["state"] = state
+            if record.date_paid != date_paid:
+                values["date_paid"] = date_paid
+            if values:
+                record.write(values)
+            if state == "confirmada":
+                record._l10n_do_undo_exit()
+            else:
+                record._l10n_do_exit(slip)
+
+    def _l10n_do_exit(self, payslip):
+        """R82: the version in force on T ends on T (if open), and the TSS
+        change ``SA`` dated T is recorded, once."""
+        self.ensure_one()
+        Change = self.env["l10n_do.payroll.tss.change"].sudo()
+        if Change.search_count(
+            [("termination_id", "=", self.id), ("code", "=", EXIT)], limit=1
+        ):
+            return
+        employee = self.employee_id.sudo()
+        version = employee.l10n_do_version_on(self.date_end)
+        ended = bool(version) and not version.contract_date_end
+        if ended:
+            version.contract_date_end = self.date_end
+        Change.create(
+            {
+                "employee_id": employee.id,
+                "company_id": self.company_id.id,
+                "code": EXIT,
+                "date": self.date_end,
+                "termination_id": self.id,
+                "payslip_id": payslip.id,
+                "version_id": version.id if version else False,
+                "version_ended": ended,
+            }
+        )
+
+    def _l10n_do_undo_exit(self):
+        """A reversed or cancelled settlement archives the exit and gives the
+        version back the end it had."""
+        self.ensure_one()
+        changes = self.env["l10n_do.payroll.tss.change"].sudo().search(
+            [("termination_id", "=", self.id), ("code", "=", EXIT)]
+        )
+        for change in changes:
+            version = change.version_id
+            if (
+                change.version_ended
+                and version
+                and version.contract_date_end == change.date
+            ):
+                version.contract_date_end = False
+            change.active = False
+
+    # R76: late days after the payment ------------------------------------------------
+
+    def action_create_late_complement(self):
+        """ "Create late-payment complement": an off-cycle payslip of the further
+        late days, dated the payment date."""
+        self.ensure_one()
+        days = self.late_days_further
+        if not days:
+            raise UserError(
+                self.env._("The settlement has no late days left to pay.")
+            )
+        settlement = self.settlement_id.sudo()
+        version = self.employee_id.sudo().l10n_do_version_on(self.date_end)
+        values = {
+            "name": self.env._(
+                "Late days of the settlement of %(employee)s",
+                employee=self.employee_id.name,
+            ),
+            "employee_id": self.employee_id.id,
+            "company_id": self.company_id.id,
+            "contract_id": version.id if version else False,
+            "struct_id": settlement.struct_id.id,
+            "l10n_do_payslip_kind": "complement",
+            "date_from": self.date_paid,
+            "date_to": self.date_paid,
+            "l10n_do_pay_date": self.date_paid,
+            "l10n_do_termination_id": self.id,
+            "l10n_do_late_days": days,
+            "journal_id": settlement.journal_id.id,
+        }
+        payslip = self.env["hr.payslip"].create(values)
+        payslip.compute_sheet()
+        return self._l10n_do_open(payslip)
+
+    # R81: documents ------------------------------------------------------------------
+
+    def action_print_settlement(self):
+        """R81: "Liquidación de prestaciones laborales"."""
+        self.ensure_one()
+        return self.env.ref(
+            "l10n_do_payroll_termination.report_liquidacion"
+        ).report_action(self)
+
+    def action_print_christmas_statement(self):
+        """R27, R81: the Christmas salary statement up to T."""
+        self.ensure_one()
+        return self.env.ref(
+            "l10n_do_payroll_christmas.action_report_constancia_navidad"
+        ).report_action(self.employee_id, data={"date_to": str(self.date_end)})
 
     def action_print_certificate(self):
         """R81: the work certificate of a confirmed termination."""

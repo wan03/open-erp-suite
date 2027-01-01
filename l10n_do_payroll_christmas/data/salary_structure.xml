@@ -9,12 +9,14 @@
      split of Appendix B ("exempt, or split by D12") is two lines. The
      structure has no advance, other deductions, dependants' charge or education
      refund: the Christmas salary cannot be encumbered (CT art. 222), and the
-     month's charges stay on the regular payslip. -->
+     month's charges stay on the regular payslip. The sequences put the
+     Christmas salary after the other pay of a settlement, in the order of
+     R80, so that it counts the settlement's own salary (R1). -->
 <odoo>
     <record id="rule_do_nav" model="hr.salary.rule">
         <field name="name">Christmas salary</field>
         <field name="code">DO_NAV</field>
-        <field name="sequence">90</field>
+        <field name="sequence">187</field>
         <field name="category_id" ref="l10n_do_payroll.category_earnings" />
         <field name="company_id" eval="False" />
         <field name="amount_select">code</field>
@@ -32,7 +34,7 @@
     <record id="rule_do_nav_extra" model="hr.salary.rule">
         <field name="name">Additional Christmas salary</field>
         <field name="code">DO_NAV_EXTRA</field>
-        <field name="sequence">91</field>
+        <field name="sequence">188</field>
         <field name="category_id" ref="l10n_do_payroll.category_earnings" />
         <field name="company_id" eval="False" />
         <field name="amount_select">code</field>
@@ -51,7 +53,7 @@
     <record id="rule_do_nav_grav" model="hr.salary.rule">
         <field name="name">Additional Christmas salary, taxable part</field>
         <field name="code">DO_NAV_GRAV</field>
-        <field name="sequence">92</field>
+        <field name="sequence">189</field>
         <field name="category_id" ref="l10n_do_payroll.category_earnings" />
         <field name="company_id" eval="False" />
         <field name="amount_select">code</field>

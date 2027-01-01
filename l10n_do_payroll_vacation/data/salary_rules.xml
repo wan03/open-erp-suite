@@ -4,12 +4,13 @@
 <!-- R62 and Appendix B: the payout of unused vacation at termination, with the
      flags of DO_VAC except that it is not ordinary salary (Q5). Its amount is
      computed by hr.employee.l10n_do_vacation_payout and given as an input; the
-     settlement structure of the termination module uses it. -->
+     settlement structure of the termination module uses it, after the
+     Christmas salary (R80). -->
 <odoo>
     <record id="rule_do_vac_nod" model="hr.salary.rule">
         <field name="name">Payout of unused vacation</field>
         <field name="code">DO_VAC_NOD</field>
-        <field name="sequence">145</field>
+        <field name="sequence">190</field>
         <field name="category_id" ref="l10n_do_payroll.category_earnings" />
         <field name="company_id" eval="False" />
         <field name="amount_select">code</field>

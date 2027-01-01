@@ -1,9 +1,13 @@
 # Copyright 2027 open-erp-suite contributors
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 """Fixtures of specs/l10n_do_payroll_statutory_pay.md, "Acceptance tests", that
-step T1 needs: H3's company, users and people (l10n_do_payroll's own test
-fixtures), Ana with her version from 2021-01-04, and Tomás. Every name, cédula
-and date here is made up."""
+the termination records need: H3's company, users and people (l10n_do_payroll's
+own test fixtures), Ana with her version from 2021-01-04, and Tomás; and, since
+confirming a record computes its settlement (R80), the 2026 public holidays,
+the decisions answered from 2025-01-01 and the ordinary salary history of the
+people the records end. Every name, cédula and date here is made up."""
+
+from dateutil.relativedelta import relativedelta
 
 from odoo import Command
 from odoo.tests import Form, new_test_user
@@ -12,6 +16,23 @@ from odoo.addons.l10n_do_payroll.tests.common import D, DoPayrollCase, DoPayroll
 
 TERMINATION = "l10n_do.payroll.termination"
 MODULES = ["l10n_do_payroll", "l10n_do_payroll_termination"]
+# "Acceptance tests", Fixtures: the decisions answered from 2025-01-01, those of
+# l10n_do_payroll's statutory fixtures and those of the settlement.
+STATUTORY_ANSWERS = (
+    ("D1", "horas"),
+    ("D2", "ninguno"),
+    ("D6", "anualizar_todo"),
+    ("D7", "si"),
+)
+ANSWERS = (
+    ("D13", "con_liquidacion"),
+    ("D18", "medio_dia"),
+    ("D20", "escala_180_siempre"),
+    ("D21", "mayor"),
+    ("D22", "meses_calendario"),
+    ("D23", "fraccion_por_analogia"),
+)
+HISTORY_NOTE = "Registro anterior de prueba"
 
 
 class DoTerminationData(DoPayrollData):
@@ -56,6 +77,31 @@ class DoTerminationData(DoPayrollData):
         cls.ana.user_id = cls.ana_user
         for user in (cls.officer, cls.manager):
             user.lang = "es_DO"
+        cls._setup_settlement_fixtures()
+
+    @classmethod
+    def _setup_settlement_fixtures(cls):
+        """R80: confirming a record computes its settlement, which needs the
+        decisions of the fixtures and the ordinary salary of the last year
+        (R2). Ana, Bruno and Tomás have their wage as ordinary salary for
+        every month from January 2021 to August 2026."""
+        cls.env["l10n_do.payroll.holiday.load"].create(
+            {"year": 2026, "calendar_ids": [Command.set(cls.calendar.ids)]}
+        ).action_load()
+        for code, option in STATUTORY_ANSWERS + ANSWERS:
+            cls.answer(cls, code, option, D(2025, 1, 1))
+        cls.env["l10n_do.payroll.salary.history"].create(
+            [
+                {
+                    "employee_id": employee.id,
+                    "month": D(2021, 1, 1) + relativedelta(months=offset),
+                    "amount": employee.version_id.wage,
+                    "note": HISTORY_NOTE,
+                }
+                for employee in (cls.ana, cls.bruno, cls.tomas)
+                for offset in range(68)
+            ]
+        )
 
     # Helpers -----------------------------------------------------------------------
 

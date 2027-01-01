@@ -4,3 +4,7 @@ from . import test_access
 from . import test_certificate
 from . import test_spanish
 from . import test_tours
+from . import test_settlement
+from . import test_paid_once
+from . import test_late_payment
+from . import test_documents

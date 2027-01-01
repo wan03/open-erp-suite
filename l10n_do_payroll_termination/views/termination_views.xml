@@ -67,9 +67,35 @@
                         invisible="state != 'borrador'"
                     />
                     <button
+                        name="action_create_settlement"
+                        type="object"
+                        string="Create settlement"
+                        class="btn-primary"
+                        invisible="state != 'confirmada' or settlement_id"
+                    />
+                    <button
+                        name="action_create_late_complement"
+                        type="object"
+                        string="Create late-payment complement"
+                        class="btn-primary"
+                        invisible="not late_days_further"
+                    />
+                    <button
+                        name="action_print_settlement"
+                        type="object"
+                        string="Settlement of employment benefits"
+                        invisible="not settlement_id"
+                    />
+                    <button
                         name="action_print_certificate"
                         type="object"
                         string="Work certificate"
+                        invisible="state == 'borrador'"
+                    />
+                    <button
+                        name="action_print_christmas_statement"
+                        type="object"
+                        string="Christmas salary statement"
                         invisible="state == 'borrador'"
                     />
                     <field
@@ -79,6 +105,20 @@
                     />
                 </header>
                 <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_settlement"
+                            type="object"
+                            class="oe_stat_button o_l10n_do_open_settlement"
+                            icon="fa-money"
+                            invisible="not settlement_id"
+                        >
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Settlement</span>
+                                <field name="settlement_net" class="o_stat_value" />
+                            </div>
+                        </button>
+                    </div>
                     <div
                         class="alert alert-warning o_l10n_do_termination_warnings"
                         role="alert"
@@ -268,6 +308,39 @@
                         </group>
                     </group>
                     <notebook>
+                        <page
+                            name="settlement"
+                            string="Settlement"
+                            invisible="state == 'borrador'"
+                        >
+                            <group>
+                                <group>
+                                    <field name="settlement_id" />
+                                    <field name="pay_deadline" />
+                                    <field name="date_paid" />
+                                    <field
+                                        name="late_days_further"
+                                        invisible="not late_days_further"
+                                    />
+                                </group>
+                                <group>
+                                    <field
+                                        name="late_complement_ids"
+                                        widget="many2many_tags"
+                                        invisible="not late_complement_ids"
+                                    />
+                                    <field
+                                        name="tss_change_ids"
+                                        invisible="not tss_change_ids"
+                                    >
+                                        <list>
+                                            <field name="code" />
+                                            <field name="date" />
+                                        </list>
+                                    </field>
+                                </group>
+                            </group>
+                        </page>
                         <page
                             name="payees"
                             string="Payees"

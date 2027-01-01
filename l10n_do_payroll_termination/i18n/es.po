@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 04:34+0000\n"
-"PO-Revision-Date: 2027-01-01 04:34+0000\n"
+"POT-Creation-Date: 2027-01-01 06:33+0000\n"
+"PO-Revision-Date: 2027-01-01 06:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: es\n"
@@ -15,9 +15,33 @@ msgstr ""
 
 #. module: l10n_do_payroll_termination
 #. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/computation.py:0
+msgid ""
+"%(employee)s already has a confirmed payslip for this period: %(number)s."
+msgstr ""
+"%(employee)s ya tiene una nómina confirmada de este período: %(number)s."
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
 #: code:addons/l10n_do_payroll_termination/models/termination.py:0
 msgid "%(employee)s already has a termination on %(date)s."
 msgstr "%(employee)s ya tiene una terminación el %(date)s."
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/hr_payslip.py:0
+msgid ""
+"%(employee)s has a regular payslip from %(date_from)s to %(date_to)s that is"
+" not confirmed; the settlement replaces it."
+msgstr ""
+"%(employee)s tiene una nómina regular del %(date_from)s al %(date_to)s sin "
+"confirmar; la liquidación la reemplaza."
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/termination.py:0
+msgid "%(employee)s has another termination on %(date)s."
+msgstr "%(employee)s tiene otra terminación con fecha %(date)s."
 
 #. module: l10n_do_payroll_termination
 #. odoo-python
@@ -43,6 +67,16 @@ msgstr ""
 
 #. module: l10n_do_payroll_termination
 #. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/res_company.py:0
+msgid ""
+"%(rule)s (%(code)s): the credit account is the placeholder %(account)s; use "
+"the account where the company books it."
+msgstr ""
+"%(rule)s (%(code)s): la cuenta de crédito es la provisional %(account)s; use"
+" la cuenta donde la empresa lo registra."
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
 #: code:addons/l10n_do_payroll_termination/models/mail_activity.py:0
 msgid ""
 "%(user)s cannot read this termination, so an activity on it cannot be "
@@ -57,7 +91,37 @@ msgid "'Certificado de trabajo - %s' % (object.employee_id.name)"
 msgstr "'Certificado de trabajo - %s' % (object.employee_id.name)"
 
 #. module: l10n_do_payroll_termination
+#: model:ir.actions.report,print_report_name:l10n_do_payroll_termination.report_liquidacion
+msgid "'Liquidación - %s' % (object.employee_id.name)"
+msgstr "'Liquidación - %s' % (object.employee_id.name)"
+
+#. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_termination.decision_d24_quince_dias
+msgid ""
+"15 days for each year completed before that date; the rest of the service as"
+" art. 80 says, the rate set by the whole service"
+msgstr ""
+"15 días por cada año completo antes de esa fecha; el resto del servicio "
+"según el art. 80, con la escala que fija el servicio total"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
+msgid "<span class=\"o_stat_text\">Settlement</span>"
+msgstr "<span class=\"o_stat_text\">Liquidación</span>"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "<strong>Average daily wage</strong>"
+msgstr "<strong>Salario diario promedio</strong>"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "<strong>Daily rate</strong>"
+msgstr "<strong>Tarifa diaria</strong>"
+
+#. module: l10n_do_payroll_termination
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.certificado_trabajo_document
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
 msgid "<strong>Employer</strong>"
 msgstr "<strong>Empleador</strong>"
 
@@ -72,9 +136,19 @@ msgid "<strong>Exit date</strong>"
 msgstr "<strong>Fecha de salida</strong>"
 
 #. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "<strong>Gross pay</strong>"
+msgstr "<strong>Total devengado</strong>"
+
+#. module: l10n_do_payroll_termination
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.certificado_trabajo_document
 msgid "<strong>Kind of work</strong>"
 msgstr "<strong>Trabajo desempeñado</strong>"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "<strong>Last year</strong>"
+msgstr "<strong>Último año</strong>"
 
 #. module: l10n_do_payroll_termination
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.certificado_trabajo_document
@@ -82,7 +156,53 @@ msgid "<strong>Monthly salary</strong>"
 msgstr "<strong>Salario mensual</strong>"
 
 #. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "<strong>Months worked</strong>"
+msgstr "<strong>Meses trabajados</strong>"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "<strong>Net pay</strong>"
+msgstr "<strong>Neto a pagar</strong>"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "<strong>Ordinary salary of the last year</strong>"
+msgstr "<strong>Salario ordinario del último año</strong>"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "<strong>Payment deadline</strong>"
+msgstr "<strong>Plazo de pago</strong>"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "<strong>Reason chosen by</strong>"
+msgstr "<strong>Motivo elegido por</strong>"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "<strong>Reason</strong>"
+msgstr "<strong>Motivo</strong>"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "<strong>Service</strong>"
+msgstr "<strong>Antigüedad</strong>"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "<strong>Termination date</strong>"
+msgstr "<strong>Fecha de terminación</strong>"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "<strong>Total deductions</strong>"
+msgstr "<strong>Total de descuentos</strong>"
+
+#. module: l10n_do_payroll_termination
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.certificado_trabajo_document
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
 msgid "<strong>Worker</strong>"
 msgstr "<strong>Trabajador</strong>"
 
@@ -105,6 +225,14 @@ msgid "A confirmed termination cannot return to draft."
 msgstr "Una terminación confirmada no vuelve a borrador."
 
 #. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_termination.decision_d21_mayor
+msgid ""
+"A doubt is resolved in favour of the worker (Labour Code, Principle VIII)."
+msgstr ""
+"La duda se resuelve a favor del trabajador (Código de Trabajo, Principio "
+"VIII)."
+
+#. module: l10n_do_payroll_termination
 #. odoo-python
 #: code:addons/l10n_do_payroll_termination/models/termination_payee.py:0
 msgid "A payee's share is more than 0 % and at most 100 %."
@@ -120,9 +248,36 @@ msgstr ""
 "terminación."
 
 #. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/termination.py:0
+msgid "A settlement is made for a confirmed termination."
+msgstr "La liquidación se hace para una terminación confirmada."
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/computation.py:0
+msgid ""
+"A settlement is made from its termination record (Payroll › Terminations)."
+msgstr "La liquidación se hace desde su terminación (Nómina › Terminaciones)."
+
+#. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_termination.decision_d25
+msgid ""
+"A termination with notice by the worker who gave fewer notice days than "
+"required."
+msgstr ""
+"Un desahucio ejercido por el trabajador que dio menos días de preaviso que "
+"los debidos."
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__message_needaction
 msgid "Action Needed"
 msgstr "Requiere acción"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__active
+msgid "Active"
+msgstr "Activo"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__activity_ids
@@ -150,14 +305,53 @@ msgid "Activity Type Icon"
 msgstr "Icono del tipo de actividad"
 
 #. module: l10n_do_payroll_termination
+#: model:hr.salary.rule,name:l10n_do_payroll_termination.rule_do_term_extra
+msgid "Additional termination pay"
+msgstr "Pago adicional por terminación"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "Amount"
+msgstr "Monto"
+
+#. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_termination.decision_d23_fraccion_por_analogia
+msgid ""
+"Art. 82's own amounts for a short service, applied to the fraction as the "
+"last paragraphs of Labour Code art. 80 do for severance."
+msgstr ""
+"Los montos del propio art. 82 para un servicio corto, aplicados a la "
+"fracción como hacen con la cesantía los últimos párrafos del art. 80 del "
+"Código de Trabajo."
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "Article"
+msgstr "Artículo"
+
+#. module: l10n_do_payroll_termination
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
 msgid "As a dismissal declared unjustified"
 msgstr "Como el despido declarado injustificado"
 
 #. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_termination.decision_d21
+msgid ""
+"At the exact limits of service (6 months, 1 year, 5 years), which range "
+"applies?"
+msgstr ""
+"En los límites exactos de antigüedad (6 meses, 1 año, 5 años), ¿qué tramo se"
+" aplica?"
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__message_attachment_count
 msgid "Attachment Count"
 msgstr "Cantidad de adjuntos"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__l10n_do_term_adw
+msgid "Average daily wage"
+msgstr "Salario diario promedio"
 
 #. module: l10n_do_payroll_termination
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
@@ -292,6 +486,26 @@ msgstr ""
 "la lista no trae un motivo marcado ni sugiere ninguno."
 
 #. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/computation.py:0
+msgid ""
+"Christmas salary of %(year)s already paid: %(paid)s; owed up to the "
+"termination date: %(owed)s."
+msgstr ""
+"Salario de Navidad de %(year)s ya pagado: %(paid)s; adeudado hasta la fecha "
+"de terminación: %(owed)s."
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
+msgid "Christmas salary statement"
+msgstr "Constancia de salario de Navidad"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__code
+msgid "Code"
+msgstr "Código"
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__date_communicated
 msgid "Communication date"
 msgstr "Fecha de comunicación"
@@ -302,10 +516,26 @@ msgid "Communication to the Ministry of Labour"
 msgstr "Comunicación al Ministerio de Trabajo"
 
 #. module: l10n_do_payroll_termination
+#: model:ir.model,name:l10n_do_payroll_termination.model_res_company
+msgid "Companies"
+msgstr "Empresas"
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__company_id
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination_payee__company_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__company_id
 msgid "Company"
 msgstr "Empresa"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__late_complement_ids
+msgid "Complements of late days"
+msgstr "Complementos por atraso"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "Concept"
+msgstr "Concepto"
 
 #. module: l10n_do_payroll_termination
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
@@ -324,14 +554,26 @@ msgid "Contributory pension?"
 msgstr "¿Pensión del régimen contributivo?"
 
 #. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
+msgid "Create late-payment complement"
+msgstr "Crear complemento por atraso"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
+msgid "Create settlement"
+msgstr "Crear liquidación"
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__create_uid
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination_payee__create_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__create_uid
 msgid "Created by"
 msgstr "Creado por"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__create_date
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination_payee__create_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__create_date
 msgid "Created on"
 msgstr "Creado el"
 
@@ -339,6 +581,60 @@ msgstr "Creado el"
 #: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_termination_payee__identification
 msgid "Cédula or passport number of the payee."
 msgstr "Número de cédula o de pasaporte del beneficiario."
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__l10n_do_term_daily_rate
+msgid "Daily rate"
+msgstr "Tarifa diaria"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__date
+msgid "Date"
+msgstr "Fecha"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "Days"
+msgstr "Días"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_termination__late_days_further
+msgid ""
+"Days between the date the settlement used and the payment, not paid yet (CT "
+"art. 86)."
+msgstr ""
+"Días entre la fecha que usó la liquidación y el pago, aún no pagados (CT "
+"art. 86)."
+
+#. module: l10n_do_payroll_termination
+#: model:hr.salary.rule,name:l10n_do_payroll_termination.rule_do_atraso
+msgid "Days of salary for late payment"
+msgstr "Días de salario por pago tardío"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__l10n_do_term_service_days
+msgid "Days of service"
+msgstr "Días de antigüedad"
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/computation.py:0
+msgid ""
+"Decision D24 says that the company types the severance of %(employee)s: type"
+" it as the input DO_CES, with the adviser's note in its description."
+msgstr ""
+"La decisión D24 dice que la empresa escribe la cesantía de %(employee)s: "
+"escríbala como la entrada DO_CES, con la nota del asesor en su descripción."
+
+#. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_termination.decision_d25_descontar
+msgid "Deduct it, at most the net pay without the Christmas salary"
+msgstr "Descontarla, como máximo el neto sin el salario de Navidad"
+
+#. module: l10n_do_payroll_termination
+#: model:hr.salary.rule,name:l10n_do_payroll_termination.rule_do_preav_trab
+msgid "Deduction for notice not given by the worker"
+msgstr "Descuento por preaviso omitido"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields.selection,name:l10n_do_payroll_termination.selection__l10n_do_payroll_termination_payee__basis__designado
@@ -349,6 +645,11 @@ msgstr "Designado ante el Ministerio de Trabajo o un notario"
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination_payee__basis
 msgid "Designation"
 msgstr "Designación"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__l10n_do_term_details
+msgid "Detail of the lines"
+msgstr "Detalle de las líneas"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields.selection,name:l10n_do_payroll_termination.selection__l10n_do_payroll_termination__reason__despido
@@ -363,12 +664,22 @@ msgid "Dismissal declared unjustified"
 msgstr "Despido declarado injustificado"
 
 #. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_account_partial_reconcile__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination_payee__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_mail_activity__display_name
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_report_l10n_do_payroll_termination_certificado_trabajo__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_report_l10n_do_payroll_termination_liquidacion__display_name
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_res_company__display_name
 msgid "Display Name"
 msgstr "Nombre que se muestra"
+
+#. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_termination.decision_d25_no_descontar
+msgid "Do not deduct it: it is only shown"
+msgstr "No descontarla: solo se muestra"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields.selection,name:l10n_do_payroll_termination.selection__l10n_do_payroll_termination__state__borrador
@@ -385,15 +696,31 @@ msgstr ""
 "cuándo."
 
 #. module: l10n_do_payroll_termination
+#: model:hr.salary.rule,name:l10n_do_payroll_termination.rule_do_asist
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
 msgid "Economic assistance"
 msgstr "Asistencia económica"
 
 #. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_termination.decision_d23
+msgid ""
+"Economic assistance with service of at least one year and more than three "
+"months beyond the completed years."
+msgstr ""
+"Asistencia económica con un servicio de al menos un año y más de tres meses "
+"además de los años completos."
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__employee_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__employee_id
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
 msgid "Employee"
 msgstr "Empleado"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__version_ended
+msgid "End date set by the settlement"
+msgstr "Fecha de fin puesta por la liquidación"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields.selection,name:l10n_do_payroll_termination.selection__l10n_do_payroll_termination__reason__fin_contrato
@@ -438,10 +765,20 @@ msgid "Font awesome icon e.g. fa-tasks"
 msgstr "Icono de Font Awesome, p. ej. fa-tasks"
 
 #. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "For the employer"
+msgstr "Por el empleador"
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields.selection,name:l10n_do_payroll_termination.selection__l10n_do_payroll_termination__reason__fuerza_mayor
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
 msgid "Fortuitous event or force majeure"
 msgstr "Caso fortuito o fuerza mayor"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__late_days_further
+msgid "Further late days"
+msgstr "Días de atraso pendientes"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__has_message
@@ -449,10 +786,21 @@ msgid "Has Message"
 msgstr "Tiene mensajes"
 
 #. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_termination.decision_d24
+msgid "How is severance computed for service before 29 May 1992?"
+msgstr ""
+"¿Cómo se calcula la cesantía por servicio anterior al 29 de mayo de 1992?"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_account_partial_reconcile__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination_payee__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_mail_activity__id
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_report_l10n_do_payroll_termination_certificado_trabajo__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_report_l10n_do_payroll_termination_liquidacion__id
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_res_company__id
 msgid "ID"
 msgstr "ID"
 
@@ -488,6 +836,21 @@ msgid "In the order of art. 82 (spouse, minor children, others)"
 msgstr "En el orden del art. 82 (cónyuge, hijos menores, otros)"
 
 #. module: l10n_do_payroll_termination
+#: model:hr.salary.rule,name:l10n_do_payroll_termination.rule_do_preav
+msgid "Indemnity for notice not given"
+msgstr "Indemnización por omisión del preaviso"
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/computation.py:0
+msgid ""
+"Indemnity funded by an insurance, typed as additional termination pay: at "
+"most the severance, %(cap)s (CT art. 74)."
+msgstr ""
+"Indemnización cubierta por un seguro, escrita como pago adicional por "
+"terminación: como máximo la cesantía, %(cap)s (CT art. 74)."
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__information_text
 msgid "Information"
 msgstr "Información"
@@ -498,21 +861,63 @@ msgid "Is Follower"
 msgstr "Es seguidor"
 
 #. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_termination.decision_d23
+msgid "Is the fraction of a year paid in the economic assistance?"
+msgstr "¿Se paga la fracción de año en la asistencia económica?"
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__resolution_reference
 msgid "Judgment, agreement or approval reference"
 msgstr "Referencia de la sentencia, del acuerdo o de la aprobación"
 
 #. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_termination.decision_d24_quince_dias
+msgid "Labour Code art. 80, last paragraph."
+msgstr "Código de Trabajo, art. 80, último párrafo."
+
+#. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_termination.decision_d23_solo_anios_completos
+msgid ""
+"Labour Code art. 82 pays per completed year and, unlike art. 80, says "
+"nothing of a fraction."
+msgstr ""
+"El art. 82 del Código de Trabajo paga por año completo y, a diferencia del "
+"art. 80, no dice nada de la fracción."
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__write_uid
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination_payee__write_uid
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__write_uid
 msgid "Last Updated by"
 msgstr "Modificado por última vez por"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__write_date
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination_payee__write_date
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__write_date
 msgid "Last Updated on"
 msgstr "Modificado por última vez el"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__l10n_do_term_window_from
+msgid "Last year from"
+msgstr "Último año desde"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__l10n_do_term_window_to
+msgid "Last year to"
+msgstr "Último año hasta"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__l10n_do_late_days
+msgid "Late days"
+msgstr "Días de atraso"
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/termination.py:0
+msgid "Late days of the settlement of %(employee)s"
+msgstr "Días de atraso de la liquidación de %(employee)s"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__message_has_error
@@ -523,6 +928,16 @@ msgstr "Error de entrega de mensajes"
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__message_ids
 msgid "Messages"
 msgstr "Mensajes"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__l10n_do_term_service_months
+msgid "Months of service"
+msgstr "Meses de antigüedad"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__l10n_do_term_months
+msgid "Months worked"
+msgstr "Meses trabajados"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields.selection,name:l10n_do_payroll_termination.selection__l10n_do_payroll_termination__reason__mutuo_consentimiento
@@ -544,6 +959,16 @@ msgid ""
 msgstr ""
 "Se exige para un despido declarado injustificado, una dimisión declarada "
 "justificada y un cierre o reducción de personal (art. 82, ordinal 5)."
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__settlement_net
+msgid "Net pay of the settlement"
+msgstr "Neto de la liquidación"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__date_paid
+msgid "Net pay paid on"
+msgstr "Neto pagado el"
 
 #. module: l10n_do_payroll_termination
 #. odoo-python
@@ -577,6 +1002,12 @@ msgid "No"
 msgstr "No"
 
 #. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_termination.decision_d24_monto_manual
+msgid "No regulation says how to compute a service that spans both periods."
+msgstr ""
+"Ninguna norma dice cómo calcular un servicio que abarca ambos períodos."
+
+#. module: l10n_do_payroll_termination
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
 msgid "Notice"
 msgstr "Preaviso"
@@ -585,6 +1016,16 @@ msgstr "Preaviso"
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__notice_days_given
 msgid "Notice days given"
 msgstr "Días de preaviso dados"
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/computation.py:0
+msgid ""
+"Notice not given by the worker: %(amount)s (CT art. 79). Deducted: "
+"%(deducted)s. Not deducted: %(rest)s."
+msgstr ""
+"Preaviso no dado por el trabajador: %(amount)s (CT art. 79). Descontado: "
+"%(deducted)s. Sin descontar: %(rest)s."
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__message_needaction_counter
@@ -613,14 +1054,19 @@ msgid "Only a termination in draft can be deleted."
 msgstr "Solo se puede borrar una terminación en borrador."
 
 #. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_termination.decision_d23_solo_anios_completos
+msgid "Only completed years"
+msgstr "Solo años completos"
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields.selection,name:l10n_do_payroll_termination.selection__l10n_do_payroll_termination__art82_ordinal__1
 msgid "Ordinal 1"
 msgstr "Ordinal 1"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields.selection,name:l10n_do_payroll_termination.selection__l10n_do_payroll_termination__art82_ordinal__2
-msgid "Ordinal 2 (death of the worker)"
-msgstr "Ordinal 2 (fallecimiento del trabajador)"
+msgid "Ordinal 2"
+msgstr "Ordinal 2"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields.selection,name:l10n_do_payroll_termination.selection__l10n_do_payroll_termination__art82_ordinal__3
@@ -634,13 +1080,18 @@ msgstr "Ordinal 4"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields.selection,name:l10n_do_payroll_termination.selection__l10n_do_payroll_termination__art82_ordinal__5
-msgid "Ordinal 5 (closure or reduction of staff)"
-msgstr "Ordinal 5 (cierre o reducción de personal)"
+msgid "Ordinal 5"
+msgstr "Ordinal 5"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__art82_ordinal
 msgid "Ordinal of art. 82"
 msgstr "Ordinal del art. 82"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__l10n_do_term_ordinary
+msgid "Ordinary salary of the last year"
+msgstr "Salario ordinario del último año"
 
 #. module: l10n_do_payroll_termination
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
@@ -651,6 +1102,11 @@ msgstr "Otros"
 #: model:ir.model.fields.selection,name:l10n_do_payroll_termination.selection__l10n_do_payroll_termination__state__pagada
 msgid "Paid"
 msgstr "Pagada"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model,name:l10n_do_payroll_termination.model_account_partial_reconcile
+msgid "Partial Reconcile"
+msgstr "Conciliación parcial"
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model,name:l10n_do_payroll_termination.model_l10n_do_payroll_termination_payee
@@ -674,6 +1130,22 @@ msgstr ""
 "lleva beneficiarios."
 
 #. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__l10n_do_term_deadline
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__pay_deadline
+msgid "Payment deadline"
+msgstr "Plazo de pago"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model,name:l10n_do_payroll_termination.model_hr_payslip
+msgid "Payslip"
+msgstr "Nómina"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__payslip_ids
+msgid "Payslips"
+msgstr "Nóminas"
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination_payee__partner_id
 msgid "Person"
 msgstr "Persona"
@@ -693,6 +1165,11 @@ msgstr "Motivo elegido por"
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__reason_date
 msgid "Reason chosen on"
 msgstr "Motivo elegido el"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "Received by the worker"
+msgstr "Recibido por el trabajador"
 
 #. module: l10n_do_payroll_termination
 #: model_terms:ir.actions.act_window,help:l10n_do_payroll_termination.termination_action
@@ -729,6 +1206,16 @@ msgstr "Error de entrega de SMS"
 
 #. module: l10n_do_payroll_termination
 #. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/computation.py:0
+msgid ""
+"Salaries of art. 95, ordinal 3, typed as additional termination pay: at most"
+" six months, %(cap)s."
+msgstr ""
+"Salarios del art. 95, ordinal 3, escritos como pago adicional por "
+"terminación: como máximo seis meses, %(cap)s."
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
 #: code:addons/l10n_do_payroll_termination/models/termination.py:0
 msgid "Say whether the worker has a contributory pension."
 msgstr "Indique si el trabajador tiene pensión del régimen contributivo."
@@ -754,8 +1241,39 @@ msgid "Settled"
 msgstr "Liquidada"
 
 #. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__settlement_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__payslip_id
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.hr_payslip_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
+msgid "Settlement"
+msgstr "Liquidación"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model,name:l10n_do_payroll_termination.model_report_l10n_do_payroll_termination_liquidacion
+msgid "Settlement document"
+msgstr "Documento de liquidación"
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/termination.py:0
+msgid "Settlement of %(employee)s"
+msgstr "Liquidación de %(employee)s"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.actions.report,name:l10n_do_payroll_termination.report_liquidacion
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
+msgid "Settlement of employment benefits"
+msgstr "Liquidación de prestaciones laborales"
+
+#. module: l10n_do_payroll_termination
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
 msgid "Severance"
+msgstr "Auxilio de cesantía"
+
+#. module: l10n_do_payroll_termination
+#: model:hr.salary.rule,name:l10n_do_payroll_termination.rule_do_ces
+msgid "Severance pay"
 msgstr "Auxilio de cesantía"
 
 #. module: l10n_do_payroll_termination
@@ -798,7 +1316,19 @@ msgid "Supporting document"
 msgstr "Documento de respaldo"
 
 #. module: l10n_do_payroll_termination
+#: model:ir.model,name:l10n_do_payroll_termination.model_l10n_do_payroll_tss_change
+msgid "TSS change of an employee"
+msgstr "Novedad TSS de un empleado"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__tss_change_ids
+msgid "TSS changes"
+msgstr "Novedades TSS"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__l10n_do_termination_id
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination_payee__termination_id
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__termination_id
 msgid "Termination"
 msgstr "Terminación"
 
@@ -864,6 +1394,21 @@ msgid "Terminations"
 msgstr "Terminaciones"
 
 #. module: l10n_do_payroll_termination
+#: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__code
+msgid "The TSS change code: SA is an exit."
+msgstr "El código de la novedad TSS: SA es una salida."
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/computation.py:0
+msgid ""
+"The additional termination pay typed, %(typed)s, is above its cap of "
+"%(cap)s."
+msgstr ""
+"El pago adicional por terminación escrito, %(typed)s, supera su tope de "
+"%(cap)s."
+
+#. module: l10n_do_payroll_termination
 #. odoo-python
 #: code:addons/l10n_do_payroll_termination/models/termination.py:0
 msgid ""
@@ -876,9 +1421,19 @@ msgstr ""
 " justa causa (CT art. 93)."
 
 #. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_termination.decision_d24_monto_manual
+msgid "The company types the amount, with its adviser's note"
+msgstr "La empresa escribe el monto, con la nota de su asesor"
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_termination_payee__partner_id
 msgid "The contact the net pay of the settlement goes to."
 msgstr "El contacto que recibe el neto de la liquidación."
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_termination__date_paid
+msgid "The date of the payment reconciled with the net pay of the settlement."
+msgstr "La fecha del pago conciliado con el neto de la liquidación."
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_termination__date_ministry
@@ -891,9 +1446,29 @@ msgid "The day the decision to end the contract was communicated."
 msgstr "El día en que se comunicó la decisión de terminar el contrato."
 
 #. module: l10n_do_payroll_termination
+#: model:ir.model.fields,help:l10n_do_payroll_termination.field_hr_payslip__l10n_do_late_days
+msgid "The days after the deadline of CT art. 86 that this complement pays."
+msgstr "Los días después del plazo del CT art. 86 que paga este complemento."
+
+#. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_termination.decision_d23_fraccion_por_analogia
+msgid "The fraction too: 5 days over 3 months, 10 days over 6 months"
+msgstr ""
+"También la fracción: 5 días por más de 3 meses, 10 días por más de 6 meses"
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_termination__date_end
 msgid "The last day of the contract, a day of service."
 msgstr "El último día del contrato, que es un día de servicio."
+
+#. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_termination.decision_d25_descontar
+msgid ""
+"The party that does not give notice owes the other the pay of the notice "
+"(Labour Code art. 79)."
+msgstr ""
+"La parte que no da el preaviso le debe a la otra el pago del preaviso "
+"(Código de Trabajo, art. 79)."
 
 #. module: l10n_do_payroll_termination
 #. odoo-python
@@ -910,6 +1485,16 @@ msgid ""
 msgstr ""
 "La pensión del régimen contributivo libera al empleador de la cesantía por "
 "jubilación (Ley 87-01 art. 58)."
+
+#. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_termination.decision_d21_mayor
+msgid "The range that pays more"
+msgstr "El tramo que paga más"
+
+#. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,name:l10n_do_payroll_termination.decision_d21_menor
+msgid "The range whose upper limit includes the service"
+msgstr "El tramo cuyo límite superior incluye la antigüedad"
 
 #. module: l10n_do_payroll_termination
 #. odoo-python
@@ -934,10 +1519,106 @@ msgstr ""
 "personal (CT art. 82, ordinal 5)."
 
 #. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_termination.decision_d24
+msgid "The service started before 29 May 1992."
+msgstr "El servicio empezó antes del 29 de mayo de 1992."
+
+#. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision,condition:l10n_do_payroll_termination.decision_d21
+msgid ""
+"The service, or the fraction of a year beyond the completed years, falls "
+"exactly on a limit where two ranges overlap."
+msgstr ""
+"La antigüedad, o la fracción de año además de los años completos, cae justo "
+"en un límite donde dos tramos coinciden."
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/computation.py:0
+msgid "The settlement ends on the termination date, %(date)s."
+msgstr "La liquidación termina en la fecha de terminación, %(date)s."
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/termination.py:0
+msgid "The settlement has no late days left to pay."
+msgstr "La liquidación no tiene días de atraso por pagar."
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_termination__settlement_id
+msgid "The settlement in force: not cancelled and not reversed."
+msgstr "La liquidación vigente: ni cancelada ni revertida."
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/computation.py:0
+msgid ""
+"The settlement is paid %(days)s days after the ten-day deadline (CT art. "
+"86)."
+msgstr ""
+"La liquidación se paga %(days)s días después del plazo de diez días (CT art."
+" 86)."
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_termination__payslip_ids
+msgid ""
+"The settlements made for the termination, and the complements of late days."
+msgstr ""
+"Las liquidaciones hechas para la terminación y los complementos por atraso."
+
+#. module: l10n_do_payroll_termination
 #. odoo-python
 #: code:addons/l10n_do_payroll_termination/models/termination.py:0
 msgid "The shares of the payees must add up to 100 %."
 msgstr "Las partes de los beneficiarios deben sumar 100 %."
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/models/termination.py:0
+msgid "The termination already has its settlement: %(number)s."
+msgstr "La terminación ya tiene su liquidación: %(number)s."
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,help:l10n_do_payroll_termination.field_hr_payslip__l10n_do_term_deadline
+#: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_termination__pay_deadline
+msgid "The termination date plus ten days (CT art. 86)."
+msgstr "La fecha de terminación más diez días (CT art. 86)."
+
+#. module: l10n_do_payroll_termination
+#. odoo-python
+#: code:addons/l10n_do_payroll_termination/report/liquidacion.py:0
+msgid "The termination of %(employee)s has no settlement yet."
+msgstr "La terminación de %(employee)s aún no tiene liquidación."
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,help:l10n_do_payroll_termination.field_hr_payslip__l10n_do_termination_id
+msgid ""
+"The termination record whose settlement, or late days, this payslip pays."
+msgstr ""
+"La terminación cuya liquidación, o cuyos días de atraso, paga esta nómina."
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__version_ended
+msgid ""
+"The version had no end: the settlement gave it this date, and takes it back "
+"if it is reversed."
+msgstr ""
+"La versión no tenía fin: la liquidación le dio esta fecha y la quita si se "
+"revierte."
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__version_id
+msgid "The version whose contract the settlement ended on this date."
+msgstr "La versión cuyo contrato terminó la liquidación en esta fecha."
+
+#. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_termination.decision_d21_menor
+msgid ""
+"The words \"not more than\" of Labour Code arts. 76, 80 and 82 include the "
+"limit in the lower range."
+msgstr ""
+"Las palabras «ni mayor de» de los arts. 76, 80 y 82 del Código de Trabajo "
+"incluyen el límite en el tramo inferior."
 
 #. module: l10n_do_payroll_termination
 #. odoo-python
@@ -950,6 +1631,26 @@ msgstr ""
 #: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_termination__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "Tipo de la actividad con excepción del registro."
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "Value"
+msgstr "Valor"
+
+#. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_tss_change__version_id
+msgid "Version ended"
+msgstr "Versión terminada"
+
+#. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision.option,basis:l10n_do_payroll_termination.decision_d25_no_descontar
+msgid ""
+"Wages and the worker's credits are reduced only by the deductions the law "
+"allows (Labour Code arts. 200 and 201), and none names this indemnity."
+msgstr ""
+"El salario y los créditos del trabajador solo se reducen por los descuentos "
+"que la ley permite (Código de Trabajo, arts. 200 y 201), y ninguno nombra "
+"esta indemnización."
 
 #. module: l10n_do_payroll_termination
 #: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_l10n_do_payroll_termination__warning_text
@@ -972,6 +1673,13 @@ msgid "What each reason pays"
 msgstr "Qué paga cada motivo"
 
 #. module: l10n_do_payroll_termination
+#: model:l10n_do.payroll.decision,question:l10n_do_payroll_termination.decision_d25
+msgid ""
+"When the worker did not give notice, is it deducted from the settlement?"
+msgstr ""
+"Cuando el trabajador no dio el preaviso, ¿se descuenta de la liquidación?"
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields,help:l10n_do_payroll_termination.field_l10n_do_payroll_termination__contributory_pension
 msgid ""
 "Whether the worker retires with a pension of the contributory scheme (Ley "
@@ -989,6 +1697,11 @@ msgid "Work certificate"
 msgstr "Certificado de trabajo"
 
 #. module: l10n_do_payroll_termination
+#: model:ir.model.fields,field_description:l10n_do_payroll_termination.field_hr_payslip__l10n_do_term_service_years
+msgid "Years of service"
+msgstr "Años de antigüedad"
+
+#. module: l10n_do_payroll_termination
 #: model:ir.model.fields.selection,name:l10n_do_payroll_termination.selection__l10n_do_payroll_termination__contributory_pension__si
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
 msgid "Yes"
@@ -1003,3 +1716,18 @@ msgstr "Sí, todos los días de preaviso"
 #: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.termination_view_form
 msgid "Yes, for the notice days not given"
 msgstr "Sí, por los días de preaviso no dados"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "days"
+msgstr "días"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "months and"
+msgstr "meses y"
+
+#. module: l10n_do_payroll_termination
+#: model_terms:ir.ui.view,arch_db:l10n_do_payroll_termination.liquidacion_document
+msgid "years,"
+msgstr "años,"

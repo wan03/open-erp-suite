@@ -113,6 +113,32 @@ class TestOffCycle(DoOvertimeCase):
         )
         self.assertFalse(self.checks(settlement, "H-W3"))
 
+    def test_r47_hours_paid_once_by_settlements(self):
+        """R47 (issue #351): hours a confirmed payslip paid are not paid again
+        by a settlement; a settlement reversed frees them for the one made
+        again, and the regular payslip then pays none of them (C1's week of
+        the fixtures)."""
+        period = (D(2026, 3, 1), D(2026, 3, 31))
+
+        def settlement():
+            return self.offcycle(
+                self.eva, D(2026, 3, 31), period=period, kind="settlement"
+            )
+
+        first = settlement()
+        self.assertAmounts(first, {"DO_HEX35": 2025.00})
+        first.action_payslip_done()
+        self.assertAmounts(settlement(), {"DO_HEX35": None})
+        self.assertAmounts(self.payslip(self.eva, 2026, 3), {"DO_HEX35": None})
+        first.with_user(self.manager).with_context(
+            l10n_do_reversal_reason="Liquidación de prueba corregida"
+        ).refund_sheet()
+        self.assertTrue(first.l10n_do_reversed)
+        again = settlement()
+        self.assertAmounts(again, {"DO_HEX35": 2025.00})
+        again.action_payslip_done()
+        self.assertAmounts(self.payslip(self.eva, 2026, 3), {"DO_HEX35": None})
+
     def test_c14_regular_payslip_still_reads_them(self):
         """C14 (R47): next to an off-cycle payslip, the regular March payslip
         pays C1's week, 2,025.00, and warns H-W3 for the draft sheet."""

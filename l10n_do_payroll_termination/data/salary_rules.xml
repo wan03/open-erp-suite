@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2027 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<!-- R72-R78, R80 and Appendix B of specs/l10n_do_payroll_statutory_pay.md: the
+     pay items of the settlement and the off-cycle structure "Liquidación RD".
+     The rules read the amounts through the settlement computation "do"
+     (models/computation.py). The lines follow the order of R80: salary, the
+     other pay of the period, notice, severance, assistance, Christmas salary,
+     vacation payout, late days and typed amounts; then the deductions and the
+     employer contributions of H3, computed as the last payslip of the month
+     (R8). DO_PREAV_TRAB is a deduction: like H3's other deductions, its line
+     is positive and lowers the net pay. -->
+<odoo>
+    <record id="rule_do_preav" model="hr.salary.rule">
+        <field name="name">Indemnity for notice not given</field>
+        <field name="code">DO_PREAV</field>
+        <field name="sequence">182</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.term("DO_PREAV") != 0</field>
+        <field name="amount_python_compute">result = do.term("DO_PREAV")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">exempt</field>
+        <field name="l10n_do_irregular">no</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">exempt</field>
+        <field name="l10n_do_exempt_code">02</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="rule_do_ces" model="hr.salary.rule">
+        <field name="name">Severance pay</field>
+        <field name="code">DO_CES</field>
+        <field name="sequence">184</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.term("DO_CES") != 0</field>
+        <field name="amount_python_compute">result = do.term("DO_CES")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">exempt</field>
+        <field name="l10n_do_irregular">no</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">exempt</field>
+        <field name="l10n_do_exempt_code">02</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="rule_do_asist" model="hr.salary.rule">
+        <field name="name">Economic assistance</field>
+        <field name="code">DO_ASIST</field>
+        <field name="sequence">186</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.term("DO_ASIST") != 0</field>
+        <field name="amount_python_compute">result = do.term("DO_ASIST")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="rule_do_atraso" model="hr.salary.rule">
+        <field name="name">Days of salary for late payment</field>
+        <field name="code">DO_ATRASO</field>
+        <field name="sequence">192</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.term("DO_ATRASO") != 0</field>
+        <field name="amount_python_compute">result = do.term("DO_ATRASO")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="rule_do_term_extra" model="hr.salary.rule">
+        <field name="name">Additional termination pay</field>
+        <field name="code">DO_TERM_EXTRA</field>
+        <field name="sequence">194</field>
+        <field name="category_id" ref="l10n_do_payroll.category_earnings" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.has_input("DO_TERM_EXTRA")</field>
+        <field name="amount_python_compute">result = do.input("DO_TERM_EXTRA")</field>
+        <field name="l10n_do_tss_base">no</field>
+        <field name="l10n_do_infotep_base">no</field>
+        <field name="l10n_do_isr">taxable</field>
+        <field name="l10n_do_irregular">yes</field>
+        <field name="l10n_do_ordinary">no</field>
+        <field name="l10n_do_tss_field">other</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="rule_do_preav_trab" model="hr.salary.rule">
+        <field name="name">Deduction for notice not given by the worker</field>
+        <field name="code">DO_PREAV_TRAB</field>
+        <field name="sequence">520</field>
+        <field name="category_id" ref="l10n_do_payroll.category_deductions" />
+        <field name="company_id" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = do.worker_notice() != 0</field>
+        <field name="amount_python_compute">result = do.worker_notice()</field>
+        <field name="l10n_do_partner">none</field>
+    </record>
+    <record id="input_do_ces" model="hr.rule.input">
+        <field name="name">Severance pay typed (decision D24)</field>
+        <field name="code">DO_CES</field>
+        <field name="input_id" ref="rule_do_ces" />
+    </record>
+    <record id="input_do_term_extra" model="hr.rule.input">
+        <field name="name">Additional termination pay</field>
+        <field name="code">DO_TERM_EXTRA</field>
+        <field name="input_id" ref="rule_do_term_extra" />
+    </record>
+    <record id="structure_settlement" model="hr.payroll.structure">
+        <field name="name">Liquidación RD</field>
+        <field name="code">DO_LIQUIDACION</field>
+        <field name="company_id" ref="base.main_company" />
+        <field name="l10n_do_kind">offcycle</field>
+        <field name="l10n_do_payslip_kind">settlement</field>
+        <field
+            name="rule_ids"
+            eval="[Command.set([ref('l10n_do_payroll.rule_do_sal'), ref('l10n_do_payroll.rule_do_sal_adel'), ref('l10n_do_payroll.rule_do_sal_lm'), ref('l10n_do_payroll.rule_do_com'), ref('l10n_do_payroll.rule_do_inc'), ref('l10n_do_payroll.rule_do_hex'), ref('l10n_do_payroll.rule_do_bvac'), ref('l10n_do_payroll.rule_do_otr'), ref('l10n_do_payroll.rule_do_viat'), ref('l10n_do_payroll.rule_do_reemb'), ref('rule_do_preav'), ref('rule_do_ces'), ref('rule_do_asist'), ref('l10n_do_payroll_christmas.rule_do_nav'), ref('l10n_do_payroll_vacation.rule_do_vac_nod'), ref('rule_do_atraso'), ref('rule_do_term_extra'), ref('l10n_do_payroll.rule_do_bruto'), ref('l10n_do_payroll.rule_do_base_tss'), ref('l10n_do_payroll.rule_do_base_infotep'), ref('l10n_do_payroll.rule_do_sfs'), ref('l10n_do_payroll.rule_do_afp'), ref('l10n_do_payroll.rule_do_dep'), ref('l10n_do_payroll.rule_do_base_isr'), ref('l10n_do_payroll.rule_do_isr_bruto'), ref('l10n_do_payroll.rule_do_cred_ir13'), ref('l10n_do_payroll.rule_do_cred_ir18'), ref('l10n_do_payroll.rule_do_isr'), ref('l10n_do_payroll.rule_do_ant'), ref('l10n_do_payroll.rule_do_desc'), ref('rule_do_preav_trab'), ref('l10n_do_payroll.rule_do_total_desc'), ref('l10n_do_payroll.rule_do_neto'), ref('l10n_do_payroll.rule_do_sfs_pat'), ref('l10n_do_payroll.rule_do_afp_pat'), ref('l10n_do_payroll.rule_do_srl'), ref('l10n_do_payroll.rule_do_infotep'), ref('l10n_do_payroll.rule_do_costo_pat')])]"
+        />
+    </record>
+</odoo>

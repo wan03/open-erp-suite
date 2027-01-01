@@ -283,10 +283,19 @@ class HrPayslip(models.Model):
             company._l10n_do_payroll_ensure_sequence()
             payslip.number = Sequence.with_company(company).next_by_code("salary.slip")
 
+    def _l10n_do_computation(self, contracts):
+        """The object the payslip's rules call ``do``: a module whose payslips
+        need more (the settlement of the termination module) returns its own
+        subclass of DoComputation here, so that every module that adds to the
+        computation (the hours sheets, the vacation pay) works on the same
+        object."""
+        self.ensure_one()
+        return DoComputation(self, contracts)
+
     def _get_baselocaldict(self, contracts):
         localdict = super()._get_baselocaldict(contracts)
         if self._l10n_do_applies():
-            computation = DoComputation(self, contracts)
+            computation = self._l10n_do_computation(contracts)
             self.env.cr.cache.setdefault(STASH, {})[self.id] = computation
             localdict["do"] = computation
         return localdict
