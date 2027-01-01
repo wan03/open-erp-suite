@@ -26,12 +26,21 @@ REPORTS = [
     ("ytd", "Year to date by employee"),
     ("cost", "Employer cost by department"),
     ("headcount", "Headcount"),
+    ("ir3", "ISR check (IR-3)"),
+    ("ir13", "Yearly check (IR-13)"),
 ]
 # The categories of the Dominican structures (H3) the register groups by.
 EARNINGS, DEDUCTIONS, EMPLOYER = "DO_DEV", "DO_DED", "DO_PAT"
 GROSS, NET, EMPLOYER_COST = "DO_BRUTO", "DO_NETO", "DO_COSTO_PAT"
 # R75: the employer contributions.
 CONTRIBUTIONS = ("DO_SFS_PAT", "DO_AFP_PAT", "DO_SRL", "DO_INFOTEP")
+STATUSES = [
+    ("no_file", "No file"),
+    ("difference", "Difference"),
+    ("credit_ir18", "IR-18 credit"),
+    ("no_ir4", "No IR-4"),
+    ("matches", "Matches"),
+]
 SEX_COLUMNS = ("male", "female", "other")
 
 
@@ -98,6 +107,15 @@ class PayrollReport(models.TransientModel):
     )
     html = fields.Html(string="Report", readonly=True, sanitize=False)
     shown = fields.Boolean(readonly=True)
+    ir3_line_ids = fields.One2many(
+        "l10n_do.payroll.report.ir3.line", "report_id", string="Employees of the month"
+    )
+    isr_withheld_total = fields.Float(
+        string="ISR withheld in the month",
+        digits=(16, 2),
+        readonly=True,
+        help="To compare with the total of DGII's IR-3.",
+    )
 
     @api.model
     def _default_month(self):
@@ -124,7 +142,10 @@ class PayrollReport(models.TransientModel):
         """Show the report on screen."""
         self.ensure_one()
         self._l10n_do_check()
-        self.html = self._l10n_do_html(self._l10n_do_tables())
+        if self.report_type == "ir3":
+            self._l10n_do_fill_ir3()
+        else:
+            self.html = self._l10n_do_html(self._l10n_do_tables())
         self.shown = True
         return True
 
@@ -154,6 +175,8 @@ class PayrollReport(models.TransientModel):
             "ytd": ["month", "year"],
             "cost": ["month_from", "year_from", "month", "year"],
             "headcount": ["date"],
+            "ir3": ["month", "year"],
+            "ir13": ["year"],
         }[self.report_type]
         missing = [
             self._fields[name].get_description(self.env)["string"]
@@ -566,6 +589,280 @@ class PayrollReport(models.TransientModel):
             key=lambda event: (event[2], event[0] != labels["IN"], event[1].name),
         )
 
+    # R77-R79: the ISR checks ---------------------------------------------------------
+
+    def _l10n_do_reference(self, start):
+        """R77: the reference TSS document of the month: the latest presented
+        AM or AR (else the latest generated one), and an RT of the same kind
+        made after it, which replaces the ISR fields."""
+        documents = (
+            self.env["l10n_do.payroll.filing"]
+            .sudo()
+            .search(
+                [
+                    ("company_id", "=", self.company_id.id),
+                    ("date_from", "=", start),
+                    ("kind", "in", ("AM", "AR", "RT")),
+                    ("state", "in", ("generated", "presented")),
+                ]
+            )
+        )
+        presented = documents.filtered(lambda d: d.state == "presented")
+        pool = presented or documents
+
+        def when(document):
+            return (
+                document.presented_date or document.generated_at.date(),
+                document.presented_at or document.generated_at,
+                document.id,
+            )
+
+        bases = pool.filtered(lambda d: d.kind in ("AM", "AR")).sorted(when)
+        corrections = pool.filtered(lambda d: d.kind == "RT").sorted(when)
+        base, rt = bases[-1:], corrections[-1:]
+        if rt and base and when(rt) < when(base):
+            rt = rt.browse()
+        if not base:
+            base, rt = rt, rt.browse()
+        return base, rt
+
+    @staticmethod
+    def _l10n_do_file_incomes(document):
+        """The taxable income per employee that a TSS document reports:
+        Salario ISR (the salary when the file writes zeros, DT2), other pay
+        and other employers' pay."""
+        answers = {d.code: d.option_code for d in document.decision_ids}
+        incomes = {}
+        for line in document.line_ids:
+            if not line._l10n_do_written(answers)["include"]:
+                continue
+            incomes[line.employee_id.id] = money(
+                line.salary_isr + line.other_pay + line.other_employers_pay
+            )
+        return incomes
+
+    def _l10n_do_ir3_rows(self, start):
+        """R77: one row per employee with payslips in force in the month."""
+        payslips = self._l10n_do_payslips(start, month_end(start))
+        base, rt = self._l10n_do_reference(start)
+        incomes = self._l10n_do_file_incomes(base) if base else None
+        if incomes is not None and rt:
+            incomes.update(self._l10n_do_file_incomes(rt))
+        ir4 = {
+            record.employee_id.id: record
+            for record in self.env["l10n_do.payroll.ir4"]
+            .sudo()
+            .search(
+                [
+                    ("company_id", "=", self.company_id.id),
+                    ("month", "=", start),
+                    ("employee_id", "in", payslips.employee_id.ids),
+                ]
+            )
+        }
+        rows = []
+        for employee in payslips.employee_id.sorted("name"):
+            own = payslips.filtered(
+                lambda p, employee=employee: p.employee_id == employee
+            )
+            payroll = money(
+                sum(own.mapped("l10n_do_salary_isr"))
+                + sum(own.mapped("l10n_do_other_pay_total"))
+                + sum(own.mapped("l10n_do_other_employers_pay"))
+            )
+            record = ir4.get(employee.id)
+            row = {
+                "employee_id": employee.id,
+                "employee": employee.name,
+                "month": start,
+                "payroll_income": payroll,
+                "file_income": None
+                if incomes is None
+                else incomes.get(employee.id, 0.0),
+                "isr_withheld": money(sum(own.mapped("l10n_do_isr_withheld"))),
+                "credit_ir18": money(sum(own.mapped("l10n_do_credit_ir18"))),
+                "ir4_amount": record.amount if record else None,
+                "document": base.name if base else "",
+            }
+            row["status"] = self._l10n_do_status(row)
+            rows.append(row)
+        return rows
+
+    @staticmethod
+    def _l10n_do_status(row):
+        """R77: Sin archivo, Diferencia, Crédito IR-18, Sin IR-4 or Cuadra."""
+        if row["file_income"] is None:
+            return "no_file"
+        if fmt.money(row["file_income"]) != fmt.money(row["payroll_income"]):
+            return "difference"
+        if fmt.money(row["credit_ir18"]):
+            return "credit_ir18"
+        if row["ir4_amount"] is None:
+            return "no_ir4"
+        if fmt.money(row["ir4_amount"]) != fmt.money(row["isr_withheld"]):
+            return "difference"
+        return "matches"
+
+    def _l10n_do_fill_ir3(self):
+        start = self._l10n_do_start()
+        rows = self._l10n_do_ir3_rows(start)
+        self.ir3_line_ids = [(5, 0, 0)] + [
+            (
+                0,
+                0,
+                {
+                    "employee_id": row["employee_id"],
+                    "month": row["month"],
+                    "payroll_income": row["payroll_income"],
+                    "file_income": row["file_income"] or 0.0,
+                    "has_file": row["file_income"] is not None,
+                    "document": row["document"],
+                    "isr_withheld": row["isr_withheld"],
+                    "credit_ir18": row["credit_ir18"],
+                },
+            )
+            for row in rows
+        ]
+        self.isr_withheld_total = money(sum(row["isr_withheld"] for row in rows))
+
+    def _l10n_do_ir3(self):
+        start = self._l10n_do_start()
+        rows = self._l10n_do_ir3_rows(start)
+        labels = dict(status_labels(self.env))
+        table_rows = []
+        for row in rows:
+            difference = (
+                None
+                if row["ir4_amount"] is None
+                else money(row["ir4_amount"] - row["isr_withheld"])
+            )
+            table_rows.append(
+                dict(
+                    row,
+                    status=labels[row["status"]],
+                    file_income=row["file_income"],
+                    ir4_difference=difference,
+                    note=self._l10n_do_note(row["status"]),
+                )
+            )
+        columns = [
+            ("employee", self.env._("Employee"), "text"),
+            ("payroll_income", self.env._("Taxable income per payroll"), "money"),
+            ("file_income", self.env._("Taxable income per file"), "money"),
+            ("isr_withheld", self.env._("ISR withheld"), "money"),
+            ("credit_ir18", self.env._("IR-18 credit applied"), "money"),
+            ("ir4_amount", self.env._("ISR per IR-4 (DGII)"), "money"),
+            ("ir4_difference", self.env._("IR-4 difference"), "money"),
+            ("status", self.env._("Status"), "text"),
+            ("note", self.env._("Note"), "text"),
+        ]
+        total = {
+            "employee": self.env._("Total"),
+            "isr_withheld": money(sum(row["isr_withheld"] for row in rows)),
+        }
+        base, _rt = self._l10n_do_reference(start)
+        notes = [
+            self.env._(
+                "ISR withheld in the month: %(amount)s, to compare with the total of "
+                "DGII's IR-3.",
+                amount=f"{total['isr_withheld']:,.2f}",
+            )
+        ]
+        if base:
+            notes.append(
+                self.env._("Reference TSS document: %(name)s.", name=base.name)
+            )
+        return [
+            Table(
+                self.env._("ISR check (IR-3) %(month)s", month=start.strftime("%m/%Y")),
+                columns,
+                table_rows,
+                total,
+                notes,
+            )
+        ]
+
+    def _l10n_do_note(self, status):
+        if status == "difference":
+            return self.env._("correct it with an AR or an RT")
+        if status == "credit_ir18":
+            return self.env._("DGII's figure will be higher by the credit")
+        return ""
+
+    def _l10n_do_ir13(self):
+        """R79: one row per employee with the twelve monthly statuses."""
+        year = self.year
+        labels = dict(status_labels(self.env))
+        by_employee = {}
+        for number in range(1, 13):
+            start = date(year, number, 1)
+            for row in self._l10n_do_ir3_rows(start):
+                data = by_employee.setdefault(
+                    row["employee_id"],
+                    {
+                        "employee": row["employee"],
+                        "payroll_income": 0.0,
+                        "file_income": 0.0,
+                        "exempt": 0.0,
+                        "isr_withheld": 0.0,
+                        "ir4_amount": 0.0,
+                    },
+                )
+                data[f"m{number}"] = labels[row["status"]]
+                data["payroll_income"] += row["payroll_income"]
+                data["file_income"] += row["file_income"] or 0.0
+                data["isr_withheld"] += row["isr_withheld"]
+                data["ir4_amount"] += row["ir4_amount"] or 0.0
+        payslips = self._l10n_do_payslips(date(year, 1, 1), date(year, 12, 31))
+        for payslip in payslips:
+            data = by_employee.get(payslip.employee_id.id)
+            if data is not None:
+                data["exempt"] += sum((payslip.l10n_do_exempt_income or {}).values())
+        columns = [("employee", self.env._("Employee"), "text")]
+        columns += [
+            (f"m{number}", date(year, number, 1).strftime("%m"), "text")
+            for number in range(1, 13)
+        ]
+        columns += [
+            ("payroll_income", self.env._("Taxable income per payroll"), "money"),
+            ("file_income", self.env._("Taxable income per files"), "money"),
+            ("exempt", self.env._("Exempt income"), "money"),
+            ("isr_withheld", self.env._("ISR withheld"), "money"),
+            ("ir4_amount", self.env._("ISR per IR-4 (DGII)"), "money"),
+        ]
+        rows = []
+        for data in sorted(by_employee.values(), key=lambda d: d["employee"]):
+            for key in ("payroll_income", "file_income", "exempt", "isr_withheld"):
+                data[key] = money(data[key])
+            data["ir4_amount"] = money(data["ir4_amount"])
+            rows.append(data)
+        total = {
+            key: money(sum(row[key] for row in rows))
+            for key in (
+                "payroll_income",
+                "file_income",
+                "exempt",
+                "isr_withheld",
+                "ir4_amount",
+            )
+        }
+        total["employee"] = self.env._("Total")
+        return [
+            Table(
+                self.env._("Yearly check (IR-13) %(year)s", year=year),
+                columns,
+                rows,
+                total,
+                [
+                    self.env._(
+                        "A month with payslips and no TSS document is «%(status)s»; "
+                        "only TSS files correct what DGII receives.",
+                        status=labels["no_file"],
+                    )
+                ],
+            )
+        ]
+
     # The same tables on screen, printed and as a spreadsheet --------------------
 
     def _l10n_do_tables(self):
@@ -680,3 +977,101 @@ class PayrollReport(models.TransientModel):
     def _l10n_do_file_name(self, extension):
         labels = dict(self._fields["report_type"]._description_selection(self.env))
         return f"{labels[self.report_type]}.{extension}".replace("/", "-")
+
+
+def status_labels(env):
+    """The statuses of R77 in the reader's language."""
+    Line = env["l10n_do.payroll.report.ir3.line"]
+    return Line._fields["status"]._description_selection(env)
+
+
+class PayrollReportIr3Line(models.TransientModel):
+    """R77, R78: a row of the IR-3 check, where the reader types the ISR of
+    DGII's IR-4 sheet."""
+
+    _name = "l10n_do.payroll.report.ir3.line"
+    _description = "Row of the ISR check (IR-3)"
+    _order = "employee_name, id"
+
+    report_id = fields.Many2one(
+        "l10n_do.payroll.report", required=True, ondelete="cascade"
+    )
+    employee_id = fields.Many2one("hr.employee", readonly=True)
+    employee_name = fields.Char(
+        related="employee_id.name", string="Employee name", store=True
+    )
+    month = fields.Date(readonly=True)
+    document = fields.Char(string="Reference TSS document", readonly=True)
+    payroll_income = fields.Float(
+        string="Taxable income per payroll", digits=(16, 2), readonly=True
+    )
+    has_file = fields.Boolean(readonly=True)
+    file_income = fields.Float(
+        string="Taxable income per file", digits=(16, 2), readonly=True
+    )
+    isr_withheld = fields.Float(string="ISR withheld", digits=(16, 2), readonly=True)
+    credit_ir18 = fields.Float(
+        string="IR-18 credit applied", digits=(16, 2), readonly=True
+    )
+    ir4_amount = fields.Float(
+        string="ISR per IR-4 (DGII)",
+        digits=(16, 2),
+        compute="_compute_ir4",
+        inverse="_inverse_ir4",
+    )
+    ir4_difference = fields.Float(
+        string="IR-4 difference", digits=(16, 2), compute="_compute_status"
+    )
+    status = fields.Selection(STATUSES, compute="_compute_status")
+    note = fields.Char(compute="_compute_status")
+
+    def _l10n_do_ir4_record(self):
+        self.ensure_one()
+        return (
+            self.env["l10n_do.payroll.ir4"]
+            .sudo()
+            .search(
+                [
+                    ("company_id", "=", self.report_id.company_id.id),
+                    ("month", "=", self.month),
+                    ("employee_id", "=", self.employee_id.id),
+                ],
+                limit=1,
+            )
+        )
+
+    @api.depends("employee_id", "month")
+    def _compute_ir4(self):
+        for line in self:
+            record = line._l10n_do_ir4_record() if line.employee_id else False
+            line.ir4_amount = record.amount if record else 0.0
+
+    def _inverse_ir4(self):
+        """R78: the amount typed is kept per company, month and employee."""
+        for line in self:
+            line.env["l10n_do.payroll.ir4"]._l10n_do_set(
+                line.report_id.company_id, line.month, line.employee_id, line.ir4_amount
+            )
+
+    @api.depends(
+        "payroll_income", "file_income", "has_file", "credit_ir18", "ir4_amount"
+    )
+    def _compute_status(self):
+        Report = self.env["l10n_do.payroll.report"]
+        for line in self:
+            # Typed once it is kept, or while the reader types it.
+            typed = bool(line.ir4_amount) or bool(
+                line.employee_id and line._l10n_do_ir4_record()
+            )
+            row = {
+                "file_income": line.file_income if line.has_file else None,
+                "payroll_income": line.payroll_income,
+                "credit_ir18": line.credit_ir18,
+                "ir4_amount": line.ir4_amount if typed else None,
+                "isr_withheld": line.isr_withheld,
+            }
+            line.status = Report._l10n_do_status(row)
+            line.ir4_difference = (
+                money(line.ir4_amount - line.isr_withheld) if typed else 0.0
+            )
+            line.note = Report._l10n_do_note(line.status)

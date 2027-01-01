@@ -3,7 +3,7 @@
 """Browser journeys of the payroll reports (specs/l10n_do_payroll_filings.md,
 section C), in Spanish."""
 
-from odoo.tests import HttpCase, tagged
+from odoo.tests import HttpCase, new_test_user, tagged
 
 from .common import ReportCase
 
@@ -38,3 +38,35 @@ class TestTours(ReportCase, HttpCase):
         )
         self.assertTrue(all(reports.mapped("shown")))
         self.assertFalse(any("Bruno" in str(r.html) for r in reports))
+
+    def test_50_ir3_journey(self):
+        """Test 50 (R77, R78): the accountant with payroll officer rights opens
+        the ISR check of March 2026 and types Frank's IR-4 amount; it is kept
+        with who typed it. The accountant sees only the payslips of employees
+        without a department (OCA's officer rule): Frank."""
+        accountant = new_test_user(
+            self.env,
+            login="contable_nomina",
+            name="Contable con nómina",
+            groups="base.group_user,account.group_account_user,"
+            "payroll.group_payroll_user",
+            company_id=self.company.id,
+            company_ids=[(6, 0, self.company.ids)],
+            lang="es_DO",
+            tz="America/Santo_Domingo",
+        )
+        self.march()
+        self.answers()
+        self.generated()
+        self.start_tour(
+            "/odoo", "l10n_do_payroll_reports_ir3_tour", login="contable_nomina"
+        )
+        ir4 = self.env["l10n_do.payroll.ir4"].search(
+            [("employee_id", "=", self.frank.id), ("month", "=", "2026-03-01")]
+        )
+        self.assertEqual((ir4.amount, ir4.typed_by_id), (4195.85, accountant))
+        self.assertFalse(
+            self.env["l10n_do.payroll.ir4"].search(
+                [("employee_id", "!=", self.frank.id)], limit=1
+            )
+        )

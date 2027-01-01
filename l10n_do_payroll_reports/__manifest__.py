@@ -2,8 +2,8 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 {
     "name": "Dominican payroll: reports",
-    "summary": "Payroll register, year to date, employer cost, headcount "
-    "for Dominican payroll",
+    "summary": "Payroll register, year to date, employer cost, headcount and ISR "
+    "checks for Dominican payroll",
     "version": "19.0.1.0.0",
     "category": "Payroll/Localization",
     "website": "https://github.com/wan03/open-erp-suite",
@@ -15,6 +15,7 @@
     ],
     "data": [
         "security/ir.model.access.csv",
+        "security/security.xml",
         "report/payroll_report.xml",
         "views/report_views.xml",
     ],

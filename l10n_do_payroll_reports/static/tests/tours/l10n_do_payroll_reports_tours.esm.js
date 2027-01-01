@@ -112,3 +112,64 @@ registry.category("web_tour.tours").add("l10n_do_payroll_reports_tour", {
         shows("Ventas", "Plantilla de Ventas"),
     ],
 });
+
+const FRANK =
+    ".o_field_widget[name=ir3_line_ids] .o_data_row:contains(Frank Extranjero Lima)";
+
+/* Test 50 (R77, R78): the accountant with payroll officer rights opens the ISR
+ * check of March 2026 and types the IR-4 amount of Frank. */
+registry.category("web_tour.tours").add("l10n_do_payroll_reports_ir3_tour", {
+    steps: () => [
+        ...openReport("menu_ir3", "Verificación del ISR (IR-3)"),
+        ...choose(".o_field_widget[name=month]", "Marzo", "Mes: marzo"),
+        year("year", 2026),
+        show(),
+        {
+            content: "Frank aún no tiene IR-4",
+            trigger: `${FRANK} td[name=status]:contains(Sin IR-4)`,
+        },
+        {
+            content: "El total del ISR retenido del mes",
+            trigger: ".o_field_widget[name=isr_withheld_total]:contains(4,195.85)",
+        },
+        {
+            content: "Abrir el ISR según IR-4 de Frank",
+            trigger: `${FRANK} td[name=ir4_amount]`,
+            run: "click",
+        },
+        {
+            content: "Escribir el ISR según IR-4 (DGII)",
+            trigger: `${FRANK} td[name=ir4_amount] input`,
+            run: "edit 4195.85",
+        },
+        {
+            content: "Salir de la fila",
+            trigger: ".o_form_sheet .oe_title h1",
+            run: "click",
+        },
+        {
+            content: "Frank cuadra",
+            trigger: `${FRANK} td[name=status]:contains(Cuadra)`,
+        },
+        {
+            content: "Guardar",
+            trigger: ".o_form_button_save",
+            run: "click",
+        },
+        {
+            content: "Guardado",
+            trigger:
+                ".o_form_status_indicator:not(:has(.o_form_status_indicator_buttons:not(.invisible)))",
+        },
+        show(),
+        {
+            content: "Guardado: sigue cuadrando al volver a mostrar",
+            trigger: `${FRANK} td[name=status]:contains(Cuadra)`,
+        },
+        {
+            content: "Nada sin guardar",
+            trigger:
+                ".o_form_status_indicator:not(:has(.o_form_status_indicator_buttons:not(.invisible)))",
+        },
+    ],
+});
