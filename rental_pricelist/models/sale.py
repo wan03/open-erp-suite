@@ -236,20 +236,10 @@ class SaleOrderLine(models.Model):
                             line.product_id.name,
                         )
                     )
-            elif line.sell_rental_id:
-                if line.product_uom_qty != line.sell_rental_id.rental_qty:
-                    raise ValidationError(
-                        self.env._(
-                            "On the sale order line with product %(product)s "
-                            "you are trying to sell a rented product with a "
-                            "quantity (%(sold_qty)s) that is different from "
-                            "the rented quantity (%(rented_qty)s). This is "
-                            "not supported.",
-                            product=line.product_id.name,
-                            sold_qty=line.product_uom_qty,
-                            rented_qty=line.sell_rental_id.rental_qty,
-                        )
-                    )
+            elif line.sell_rental_id and line.state in ("draft", "sent"):
+                # sale_rental: the items still with the customer or still to
+                # be delivered, not the rental quantity.
+                line._check_sell_rental_qty()
 
     @api.onchange("rental_qty", "number_of_time_unit", "product_id")
     def rental_qty_number_of_days_change(self):

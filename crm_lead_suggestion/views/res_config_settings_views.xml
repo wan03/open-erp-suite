@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R120, R121, R125: CRM > Configuration > Settings. -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.crm.lead.suggestion</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="crm.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <app name="crm" position="inside">
+                <block
+                    title="Suggestions with a language model"
+                    name="lead_suggestion_setting_container"
+                    groups="base.group_system"
+                >
+                    <setting
+                        id="lead_suggestion_enabled_setting"
+                        company_dependent="1"
+                        help="A next step, a summary and a draft reply on opportunities. Nothing is sent until a salesperson presses a button, and nothing reaches a customer until a person sends it."
+                    >
+                        <field name="lead_suggestion_enabled" />
+                        <div class="content-group mt-2">
+                            <div class="row">
+                                <label
+                                    for="lead_suggestion_provider_id"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field
+                                    name="lead_suggestion_provider_id"
+                                    options="{'no_create': True}"
+                                />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="lead_suggestion_fields_setting"
+                        string="Data that is sent"
+                        company_dependent="1"
+                        help="The salesperson is never sent."
+                    >
+                        <div class="row mt-2">
+                            <label
+                                for="lead_suggestion_field_ids"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field
+                                name="lead_suggestion_field_ids"
+                                widget="many2many_tags"
+                                options="{'no_create': True}"
+                            />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="lead_suggestion_personal_field_ids"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field
+                                name="lead_suggestion_personal_field_ids"
+                                widget="many2many_tags"
+                                options="{'no_create': True}"
+                            />
+                        </div>
+                    </setting>
+                    <setting
+                        id="lead_suggestion_messages_setting"
+                        company_dependent="1"
+                        help="The latest messages of the opportunity, without the names or addresses of their authors."
+                    >
+                        <field name="lead_suggestion_send_messages" />
+                        <div
+                            class="content-group mt-2"
+                            invisible="not lead_suggestion_send_messages"
+                        >
+                            <div class="row">
+                                <label
+                                    for="lead_suggestion_max_messages"
+                                    class="col-lg-7 o_light_label"
+                                />
+                                <field name="lead_suggestion_max_messages" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="lead_suggestion_max_message_chars"
+                                    class="col-lg-7 o_light_label"
+                                />
+                                <field name="lead_suggestion_max_message_chars" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="lead_suggestion_max_total_chars"
+                                    class="col-lg-7 o_light_label"
+                                />
+                                <field name="lead_suggestion_max_total_chars" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="lead_suggestion_include_notes"
+                                    class="col-lg-7 o_light_label"
+                                />
+                                <field name="lead_suggestion_include_notes" />
+                            </div>
+                            <div class="row">
+                                <label
+                                    for="lead_suggestion_attachment_names"
+                                    class="col-lg-7 o_light_label"
+                                />
+                                <field name="lead_suggestion_attachment_names" />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="lead_suggestion_mask_setting"
+                        company_dependent="1"
+                        help="Always on when the basis for personal data is dissociated data only."
+                    >
+                        <field name="lead_suggestion_mask_forced" invisible="1" />
+                        <field
+                            name="lead_suggestion_mask"
+                            readonly="lead_suggestion_mask_forced"
+                        />
+                    </setting>
+                    <setting id="lead_suggestion_optout_setting" company_dependent="1">
+                        <field name="lead_suggestion_mailing_optout" />
+                    </setting>
+                    <setting
+                        id="lead_suggestion_reuse_setting"
+                        string="Reuse"
+                        company_dependent="1"
+                        help="0 means never reuse."
+                    >
+                        <div class="row mt-2">
+                            <label
+                                for="lead_suggestion_reuse_days"
+                                class="col-lg-7 o_light_label"
+                            />
+                            <field name="lead_suggestion_reuse_days" />
+                        </div>
+                        <div class="row">
+                            <label
+                                for="lead_suggestion_allow_regenerate"
+                                class="col-lg-7 o_light_label"
+                            />
+                            <field name="lead_suggestion_allow_regenerate" />
+                        </div>
+                    </setting>
+                    <setting
+                        id="lead_suggestion_reply_lang_setting"
+                        company_dependent="1"
+                    >
+                        <field name="lead_suggestion_default_reply_lang" />
+                    </setting>
+                    <setting
+                        id="lead_suggestion_disclosure_setting"
+                        company_dependent="1"
+                        help="Choose according to your legal adviser's criteria. The application does not decide for you, and keeps who chose and when."
+                    >
+                        <field name="lead_suggestion_disclosure" />
+                        <div class="text-muted">
+                            <field name="lead_suggestion_disclosure_chosen" />
+                        </div>
+                        <div
+                            class="row mt-2"
+                            invisible="lead_suggestion_disclosure != 'footer'"
+                        >
+                            <label
+                                for="lead_suggestion_disclosure_text"
+                                class="col-lg-4 o_light_label"
+                            />
+                            <field name="lead_suggestion_disclosure_text" />
+                        </div>
+                    </setting>
+                    <setting
+                        id="lead_suggestion_retention_setting"
+                        company_dependent="1"
+                        help="Suggestions older than this are deleted, with their rating."
+                    >
+                        <field name="lead_suggestion_retention_days" />
+                    </setting>
+                </block>
+            </app>
+        </field>
+    </record>
+</odoo>

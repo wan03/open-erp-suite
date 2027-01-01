@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="view_move_form_crypto" model="ir.ui.view">
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="crypto_can_pay" invisible="1" />
+                <field name="crypto_can_refund" invisible="1" />
+                <button
+                    name="action_crypto_pay"
+                    type="object"
+                    string="Pay with crypto assets"
+                    invisible="not crypto_can_pay"
+                    groups="account_crypto_ledger.group_crypto_manager"
+                />
+                <button
+                    name="action_crypto_refund"
+                    type="object"
+                    string="Refund in crypto assets"
+                    invisible="not crypto_can_refund"
+                    groups="account_crypto_ledger.group_crypto_manager"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

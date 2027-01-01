@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- R129 -->
+    <template
+        id="portal_contract_page"
+        name="Contract paid by link"
+        inherit_id="contract.portal_contract_page"
+    >
+        <xpath expr="//div[@id='item_details']" position="before">
+            <t t-if="contract.contract_type == 'sale' and contract.charge_by_link">
+                <t
+                    t-set="link_invoices"
+                    t-value="contract._charge_link_portal_invoices()"
+                />
+                <div id="contract_payment_link" class="row mt-4 mb-4">
+                    <div class="col-12">
+                        <h5>Payment method: link with each invoice</h5>
+                        <p class="mb-2">
+                            We email you a link to pay each invoice online.
+                        </p>
+                        <p t-if="not link_invoices" class="mb-0 text-muted">
+                            You have no open invoices.
+                        </p>
+                        <ul t-else="" class="list-group">
+                            <li
+                                t-foreach="link_invoices"
+                                t-as="link_invoice"
+                                class="list-group-item d-flex flex-wrap gap-2 align-items-center justify-content-between"
+                            >
+                                <span>
+                                    <strong t-out="link_invoice.name" />
+                                    <span
+                                        t-if="link_invoice.invoice_date_due"
+                                        class="text-muted"
+                                    >
+                                        · due <t
+                                        t-out="link_invoice.invoice_date_due"
+                                        t-options="{'widget': 'date'}"
+                                    />
+                                    </span>
+                                </span>
+                                <span class="d-flex gap-2 align-items-center">
+                                    <strong
+                                        t-out="link_invoice.amount_residual"
+                                        t-options="{'widget': 'monetary', 'display_currency': link_invoice.currency_id}"
+                                    />
+                                    <a
+                                        t-if="link_invoice._has_to_be_paid()"
+                                        class="btn btn-primary btn-sm o_contract_link_pay"
+                                        t-att-href="link_invoice.get_portal_url(anchor='portal_pay', query_string='&amp;payment=True')"
+                                    >Pay</a>
+                                    <span
+                                        t-elif="link_invoice.transaction_ids.filtered(lambda tx: tx.state in ('pending', 'authorized'))"
+                                        class="badge text-bg-info"
+                                    >Payment in progress</span>
+                                </span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+</odoo>

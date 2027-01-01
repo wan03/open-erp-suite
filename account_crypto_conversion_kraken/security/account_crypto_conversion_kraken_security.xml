@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo noupdate="1">
+    <record id="rule_crypto_kraken_market_company" model="ir.rule">
+        <field name="name">Kraken markets: own companies</field>
+        <field name="model_id" ref="model_account_crypto_kraken_market" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

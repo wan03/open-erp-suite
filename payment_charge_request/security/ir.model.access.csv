@@ -1,0 +1,18 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_charge_salesman,charge salesman,model_payment_charge_request,sales_team.group_sale_salesman,1,1,1,0
+access_charge_invoice,charge invoicing,model_payment_charge_request,account.group_account_invoice,1,1,1,0
+access_charge_refund_salesman,charge refund salesman,model_payment_charge_refund,sales_team.group_sale_salesman,1,0,0,0
+access_charge_refund_invoice,charge refund invoicing,model_payment_charge_refund,account.group_account_invoice,1,0,1,0
+access_charge_policy_invoice,charge policy history invoicing,model_payment_charge_policy_change,account.group_account_invoice,1,0,0,0
+access_charge_channel_user,charge channel user,model_payment_charge_share_channel,base.group_user,1,0,0,0
+access_charge_wizard_salesman,charge wizard salesman,model_payment_charge_request_wizard,sales_team.group_sale_salesman,1,1,1,0
+access_charge_wizard_invoice,charge wizard invoicing,model_payment_charge_request_wizard,account.group_account_invoice,1,1,1,0
+access_charge_cancel_salesman,charge cancel salesman,model_payment_charge_cancel_wizard,sales_team.group_sale_salesman,1,1,1,0
+access_charge_cancel_invoice,charge cancel invoicing,model_payment_charge_cancel_wizard,account.group_account_invoice,1,1,1,0
+access_charge_refund_select_invoice,charge refund select invoicing,model_payment_charge_refund_select,account.group_account_invoice,1,1,1,0
+access_charge_refund_request_salesman,charge refund request salesman,model_payment_charge_refund_request,sales_team.group_sale_salesman,1,1,1,0
+access_charge_refund_request_invoice,charge refund request invoicing,model_payment_charge_refund_request,account.group_account_invoice,1,1,1,0
+access_charge_external_refund_invoice,charge external refund invoicing,model_payment_charge_external_refund,account.group_account_invoice,1,1,1,0
+access_payment_provider_charge_salesman,payment provider charge salesman,payment.model_payment_provider,sales_team.group_sale_salesman,1,0,0,0
+access_payment_provider_charge_invoice,payment provider charge invoicing,payment.model_payment_provider,account.group_account_invoice,1,0,0,0
+access_payment_transaction_charge_salesman,payment transaction charge salesman,payment.model_payment_transaction,sales_team.group_sale_salesman,1,0,0,0

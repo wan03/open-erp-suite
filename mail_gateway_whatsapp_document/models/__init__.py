@@ -7,5 +7,6 @@ from . import mail_notification
 from . import mail_thread
 from . import mail_whatsapp_template
 from . import mail_whatsapp_consent
+from . import mail_whatsapp_identity_lock
 from . import mail_gateway_whatsapp
 from . import res_partner

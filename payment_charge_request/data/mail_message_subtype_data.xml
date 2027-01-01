@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <!-- R71: one subtype per event, so users choose what notifies them. -->
+    <record id="mt_charge_opened" model="mail.message.subtype">
+        <field name="name">Charge opened</field>
+        <field name="res_model">payment.charge.request</field>
+        <field name="default" eval="False" />
+        <field name="sequence">100</field>
+    </record>
+    <record id="mt_charge_in_progress" model="mail.message.subtype">
+        <field name="name">Payment in progress</field>
+        <field name="res_model">payment.charge.request</field>
+        <field name="default" eval="False" />
+        <field name="sequence">101</field>
+    </record>
+    <record id="mt_charge_received" model="mail.message.subtype">
+        <field name="name">Payment received</field>
+        <field name="res_model">payment.charge.request</field>
+        <field name="default" eval="True" />
+        <field name="sequence">102</field>
+    </record>
+    <record id="mt_charge_paid" model="mail.message.subtype">
+        <field name="name">Charge paid</field>
+        <field name="res_model">payment.charge.request</field>
+        <field name="default" eval="True" />
+        <field name="sequence">103</field>
+    </record>
+    <record id="mt_charge_failed" model="mail.message.subtype">
+        <field name="name">Payment not completed</field>
+        <field name="res_model">payment.charge.request</field>
+        <field name="default" eval="False" />
+        <field name="sequence">104</field>
+    </record>
+    <record id="mt_charge_expired" model="mail.message.subtype">
+        <field name="name">Charge expired</field>
+        <field name="res_model">payment.charge.request</field>
+        <field name="default" eval="True" />
+        <field name="sequence">105</field>
+    </record>
+    <record id="mt_charge_refund" model="mail.message.subtype">
+        <field name="name">Refund made</field>
+        <field name="res_model">payment.charge.request</field>
+        <field name="default" eval="True" />
+        <field name="sequence">106</field>
+    </record>
+</odoo>

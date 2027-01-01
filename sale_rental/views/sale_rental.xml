@@ -38,14 +38,23 @@
                     </group>
                     <group name="transfer">
                         <group name="stock_out" string="Delivery">
-                            <field name="out_picking_id" readonly="True" />
-                            <field name="out_move_id" readonly="True" />
-                            <field name="out_state" readonly="True" />
+                            <field
+                                name="out_picking_ids"
+                                widget="many2many_tags"
+                                readonly="True"
+                            />
+                            <field name="qty_delivered" />
+                            <field name="qty_to_deliver" />
                         </group>
                         <group name="stock_in" string="Return">
-                            <field name="in_picking_id" readonly="True" />
-                            <field name="in_move_id" readonly="True" />
-                            <field name="in_state" readonly="True" />
+                            <field
+                                name="in_picking_ids"
+                                widget="many2many_tags"
+                                readonly="True"
+                            />
+                            <field name="qty_returned" />
+                            <field name="qty_scrapped" />
+                            <field name="qty_with_customer" />
                         </group>
                     </group>
                     <notebook>
@@ -74,9 +83,12 @@
                         </page>
                         <page name="sell" string="Sell Rented Product">
                             <group name="sell_move_out">
-                                <field name="sell_move_id" readonly="True" />
-                                <field name="sell_state" readonly="True" />
-                                <field name="sell_picking_id" readonly="True" />
+                                <field
+                                    name="sell_picking_ids"
+                                    widget="many2many_tags"
+                                    readonly="True"
+                                />
+                                <field name="qty_sold" />
                             </group>
                             <separator string="Selling Order Line" />
                             <field
@@ -102,10 +114,11 @@
                 <field name="rented_product_id" readonly="True" />
                 <field name="rental_qty" readonly="state != 'draft'" />
                 <field name="start_date" readonly="True" />
-                <field name="out_state" string="Delivery" readonly="True" />
+                <field name="qty_delivered" />
                 <field name="end_date" string="End Date" readonly="True" />
-                <field name="in_state" string="Return" readonly="True" />
-                <field name="sell_state" optional="hide" />
+                <field name="qty_returned" />
+                <field name="qty_with_customer" />
+                <field name="qty_sold" optional="hide" />
                 <field
                     name="company_id"
                     groups="base.group_multi_company"

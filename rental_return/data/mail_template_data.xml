@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <!-- R16: our own wording -->
+    <record id="mail_template_rental_overdue" model="mail.template">
+        <field name="name">Overdue return reminder</field>
+        <field name="model_id" ref="sale_rental.model_sale_rental" />
+        <field
+            name="subject"
+        >{{ object.company_id.name }}: return of {{ object.rented_product_id.name }} ({{ object.start_order_id.name }})</field>
+        <field name="partner_to">{{ object.start_order_id.partner_id.id }}</field>
+        <field name="lang">{{ object.start_order_id.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True" />
+        <field name="description">Sent after the due date of a rental</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.start_order_id.partner_id.name or ''" />,</p>
+                <p>
+                    Our records show that
+                    <t t-out="'%g' % object.qty_pending" />
+                    item(s) of <strong t-out="object.rented_product_id.name or ''" />
+                    rented with order
+                    <strong t-out="object.start_order_id.name or ''" /> were due back
+                    on <t t-out="format_date(object.end_date) or ''" /> and have not
+                    been returned yet.
+                </p>
+                <p>
+                    Please return them as soon as possible, or contact us to extend
+                    the rental. Late returns may be charged under the terms of your
+                    order.
+                </p>
+                <p>Thank you.</p>
+            </div>
+        </field>
+    </record>
+</odoo>

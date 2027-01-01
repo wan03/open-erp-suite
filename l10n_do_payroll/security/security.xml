@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 open-erp-suite contributors
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo noupdate="1">
+    <record id="rule_decision_answer_company" model="ir.rule">
+        <field name="name">Decision answers: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_decision_answer" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_dependant_company" model="ir.rule">
+        <field name="name">Additional dependants: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_dependant" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_withholding_agent_company" model="ir.rule">
+        <field name="name">ISR withholding agents: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_withholding_agent" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_other_employer_company" model="ir.rule">
+        <field name="name">Other employers: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_other_employer" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_isr_credit_company" model="ir.rule">
+        <field name="name">ISR credits: multi-company</field>
+        <field name="model_id" ref="model_l10n_do_payroll_isr_credit" />
+        <field name="global" eval="True" />
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <!-- R92, R93: payroll officers open pay runs (OCA payroll opens them to
+         managers only); a run belongs to its company. -->
+    <record id="rule_payslip_run_company" model="ir.rule">
+        <field name="name">Pay runs: multi-company</field>
+        <field name="model_id" ref="payroll.model_hr_payslip_run" />
+        <field name="global" eval="True" />
+        <field
+            name="domain_force"
+        >['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
